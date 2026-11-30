@@ -1,0 +1,762 @@
+(* Module for axiomatizing type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__endpoint
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type endpoint  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 6
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = endpoint,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type endpoint__ref  = { mutable endpoint__content : endpoint }
+  
+  function   endpoint__ref_endpoint__content__projection (a : endpoint__ref)
+    requires {  } ensures  {  } returns endpoint = a.endpoint__content
+  
+  meta model_projection function endpoint__ref_endpoint__content__projection
+  
+  meta inline:no function endpoint__ref_endpoint__content__projection
+  
+  function   endpoint__havoc (x : endpoint__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__endpoint__rep
+  
+  use        Policy_decision__endpoint
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__endpoint.endpoint,
+    predicate in_range = Policy_decision__endpoint.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__protocol
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type protocol  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 2
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = protocol,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type protocol__ref  = { mutable protocol__content : protocol }
+  
+  function   protocol__ref_protocol__content__projection (a : protocol__ref)
+    requires {  } ensures  {  } returns protocol = a.protocol__content
+  
+  meta model_projection function protocol__ref_protocol__content__projection
+  
+  meta inline:no function protocol__ref_protocol__content__projection
+  
+  function   protocol__havoc (x : protocol__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__protocol__rep
+  
+  use        Policy_decision__protocol
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__protocol.protocol,
+    predicate in_range = Policy_decision__protocol.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__conn_state
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type conn_state  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 3
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = conn_state,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type conn_state__ref  = { mutable conn_state__content : conn_state }
+  
+  function   conn_state__ref_conn_state__content__projection
+    (a : conn_state__ref) requires {  } ensures  {  } returns
+    conn_state = a.conn_state__content
+  
+  meta model_projection function conn_state__ref_conn_state__content__projection
+  
+  meta inline:no function conn_state__ref_conn_state__content__projection
+  
+  function   conn_state__havoc (x : conn_state__ref) requires {  } ensures 
+    {  } returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__conn_state__rep
+  
+  use        Policy_decision__conn_state
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__conn_state.conn_state,
+    predicate in_range = Policy_decision__conn_state.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__port_number
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type port_number  = <range 0 65535>
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 65535
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = port_number,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type port_number__ref  = { mutable port_number__content : port_number }
+  
+  function   port_number__ref_port_number__content__projection
+    (a : port_number__ref) requires {  } ensures  {  } returns
+    port_number = a.port_number__content
+  
+  meta model_projection function port_number__ref_port_number__content__projection
+  
+  meta inline:no function port_number__ref_port_number__content__projection
+  
+  function   port_number__havoc (x : port_number__ref) requires {  } ensures 
+    {  } returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__port_number__rep
+  
+  use        Policy_decision__port_number
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  function   to_rep (x : Policy_decision__port_number.port_number) requires
+    { True } ensures  { True } returns
+    int = (Policy_decision__port_number.port_number'int x)
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__port_number.port_number,
+    predicate in_range = Policy_decision__port_number.in_range,
+    function to_rep = to_rep
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing the record theory associated to type "request" defined at policy_decision.ads:15, created in Why.Gen.Records.Create_Rep_Record_Theory_If_Needed *)
+module Policy_decision__request__rep
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__endpoint
+  use        Policy_decision__endpoint__rep
+  use        Policy_decision__protocol
+  use        Policy_decision__protocol__rep
+  use        Policy_decision__conn_state
+  use        Policy_decision__conn_state__rep
+  use        Policy_decision__port_number
+  use        Policy_decision__port_number__rep
+  
+  type __split_fields  = { [model_trace:.874]
+                           [name:Src]rec__policy_decision__request__src : Policy_decision__endpoint.endpoint;
+                           [name:Dst]
+                           [model_trace:.879]rec__policy_decision__request__dst : Policy_decision__endpoint.endpoint;
+                           [model_trace:.883]
+                           [name:Proto]rec__policy_decision__request__proto : Policy_decision__protocol.protocol;
+                           [model_trace:.887]
+                           [name:Dst_Port]rec__policy_decision__request__dst_port : Policy_decision__port_number.port_number;
+                           [name:State]
+                           [model_trace:.891]rec__policy_decision__request__state : Policy_decision__conn_state.conn_state }
+  
+  function [model_trace:.874] [name:Src] 
+    __split_fields_rec__policy_decision__request__src__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__endpoint.endpoint = a.rec__policy_decision__request__src
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__src__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__src__projection
+  
+  function [name:Dst] [model_trace:.879] 
+    __split_fields_rec__policy_decision__request__dst__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__endpoint.endpoint = a.rec__policy_decision__request__dst
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__dst__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__dst__projection
+  
+  function [model_trace:.883] [name:Proto] 
+    __split_fields_rec__policy_decision__request__proto__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__protocol.protocol = a.rec__policy_decision__request__proto
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__proto__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__proto__projection
+  
+  function [model_trace:.887] [name:Dst_Port] 
+    __split_fields_rec__policy_decision__request__dst_port__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__port_number.port_number = a.rec__policy_decision__request__dst_port
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__dst_port__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__dst_port__projection
+  
+  function [name:State] [model_trace:.891] 
+    __split_fields_rec__policy_decision__request__state__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__conn_state.conn_state = a.rec__policy_decision__request__state
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__state__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__state__projection
+  
+  type __split_fields__ref  = { mutable __split_fields__content : __split_fields }
+  
+  function   __split_fields__ref___split_fields__content__projection
+    (a : __split_fields__ref) requires {  } ensures  {  } returns
+    __split_fields = a.__split_fields__content
+  
+  meta model_projection function __split_fields__ref___split_fields__content__projection
+  
+  meta inline:no function __split_fields__ref___split_fields__content__projection
+  
+  function   __split_fields__havoc (x : __split_fields__ref) requires {  }
+    ensures  {  } returns unit
+  
+  type __rep  = { __split_fields : __split_fields }
+  
+  function   __rep___split_fields__projection (a : __rep) requires {  }
+    ensures  {  } returns __split_fields = a.__split_fields
+  
+  meta model_projection function __rep___split_fields__projection
+  
+  meta inline:no function __rep___split_fields__projection
+  
+  function   to_base (a : __rep) requires { True } ensures  { True } returns
+    __rep = a
+  
+  function   of_base (a : __rep) requires { True } ensures  { True } returns
+    __rep = a
+  
+  function   policy_decision__request__src__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__src_ (a : __rep) requires
+    { (policy_decision__request__src__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__src) }
+    returns Policy_decision__endpoint.endpoint
+  
+  function   policy_decision__request__dst__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__dst_ (a : __rep) requires
+    { (policy_decision__request__dst__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__dst) }
+    returns Policy_decision__endpoint.endpoint
+  
+  function   policy_decision__request__proto__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__proto_ (a : __rep) requires
+    { (policy_decision__request__proto__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__proto) }
+    returns Policy_decision__protocol.protocol
+  
+  function   policy_decision__request__dst_port__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__dst_port_ (a : __rep) requires
+    { (policy_decision__request__dst_port__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__dst_port) }
+    returns Policy_decision__port_number.port_number
+  
+  function   policy_decision__request__state__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__state_ (a : __rep) requires
+    { (policy_decision__request__state__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__state) }
+    returns Policy_decision__conn_state.conn_state
+  
+  function   bool_eq (a : __rep b : __rep) requires { True } ensures 
+    { True } returns
+    bool = (if
+           (True /\
+              ((Policy_decision__endpoint__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__src)
+                 = (Policy_decision__endpoint__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__src))
+              /\
+              ((Policy_decision__endpoint__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__dst)
+                 = (Policy_decision__endpoint__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__dst))
+              /\
+              ((Policy_decision__protocol__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__proto)
+                 = (Policy_decision__protocol__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__proto))
+              /\
+              ((Policy_decision__port_number__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__dst_port)
+                 = (Policy_decision__port_number__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__dst_port))
+              /\
+              ((Policy_decision__conn_state__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__state)
+                 = (Policy_decision__conn_state__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__state)))
+           then True  else False)
+
+end
+
+(* Module for axiomatizing type "request" defined at policy_decision.ads:15, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__request
+  
+  use export Policy_decision__request__rep
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Policy_decision__request__rep
+  
+  type request  = __rep
+  
+  function   value__size () requires {  } ensures  {  } returns int
+  
+  function   object__size () requires {  } ensures  {  } returns int
+  
+  function   alignment () requires {  } ensures  {  } returns int
+  
+  axiom value__size_axiom (function value__size) : ((value__size ) >= 0)
+  
+  axiom object__size_axiom (function object__size) : ((object__size ) >= 0)
+  
+  axiom alignment_axiom (function alignment) : ((alignment ) >= 0)
+  
+  function   policy_decision__request__src__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__src__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__src__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__src__first__bit_axiom (function policy_decision__request__src__first__bit) : 
+  ((policy_decision__request__src__first__bit ) >= 0)
+  
+  axiom policy_decision__request__src__last__bit_axiom (function policy_decision__request__src__last__bit) : 
+  ((policy_decision__request__src__last__bit )
+     > (policy_decision__request__src__first__bit ))
+  
+  axiom policy_decision__request__src__position_axiom (function policy_decision__request__src__position) : 
+  ((policy_decision__request__src__position ) >= 0)
+  
+  function   policy_decision__request__dst__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__dst__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__dst__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__dst__first__bit_axiom (function policy_decision__request__dst__first__bit) : 
+  ((policy_decision__request__dst__first__bit ) >= 0)
+  
+  axiom policy_decision__request__dst__last__bit_axiom (function policy_decision__request__dst__last__bit) : 
+  ((policy_decision__request__dst__last__bit )
+     > (policy_decision__request__dst__first__bit ))
+  
+  axiom policy_decision__request__dst__position_axiom (function policy_decision__request__dst__position) : 
+  ((policy_decision__request__dst__position ) >= 0)
+  
+  function   policy_decision__request__proto__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__proto__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__proto__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__proto__first__bit_axiom (function policy_decision__request__proto__first__bit) : 
+  ((policy_decision__request__proto__first__bit ) >= 0)
+  
+  axiom policy_decision__request__proto__last__bit_axiom (function policy_decision__request__proto__last__bit) : 
+  ((policy_decision__request__proto__last__bit )
+     > (policy_decision__request__proto__first__bit ))
+  
+  axiom policy_decision__request__proto__position_axiom (function policy_decision__request__proto__position) : 
+  ((policy_decision__request__proto__position ) >= 0)
+  
+  function   policy_decision__request__dst_port__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__dst_port__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__dst_port__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__dst_port__first__bit_axiom (function policy_decision__request__dst_port__first__bit) : 
+  ((policy_decision__request__dst_port__first__bit ) >= 0)
+  
+  axiom policy_decision__request__dst_port__last__bit_axiom (function policy_decision__request__dst_port__last__bit) : 
+  ((policy_decision__request__dst_port__last__bit )
+     > (policy_decision__request__dst_port__first__bit ))
+  
+  axiom policy_decision__request__dst_port__position_axiom (function policy_decision__request__dst_port__position) : 
+  ((policy_decision__request__dst_port__position ) >= 0)
+  
+  function   policy_decision__request__state__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__state__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__state__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__state__first__bit_axiom (function policy_decision__request__state__first__bit) : 
+  ((policy_decision__request__state__first__bit ) >= 0)
+  
+  axiom policy_decision__request__state__last__bit_axiom (function policy_decision__request__state__last__bit) : 
+  ((policy_decision__request__state__last__bit )
+     > (policy_decision__request__state__first__bit ))
+  
+  axiom policy_decision__request__state__position_axiom (function policy_decision__request__state__position) : 
+  ((policy_decision__request__state__position ) >= 0)
+  
+  function   dummy () requires {  } ensures  {  } returns request
+  
+  type request__ref  = { mutable request__content : request }
+  
+  function   request__ref_request__content__projection (a : request__ref)
+    requires {  } ensures  {  } returns request = a.request__content
+  
+  meta model_projection function request__ref_request__content__projection
+  
+  meta inline:no function request__ref_request__content__projection
+  
+  function   request__havoc (x : request__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module for defining the constant "req" defined at policy_decision.ads:39, created in Gnat2Why.Decls.Translate_Constant *)
+module Policy_decision__decide__req
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  
+  function [model_projected] [name:Req] [model_trace:966]
+    [sloc:policy_decision.ads:39] req () requires {  } ensures  {  } returns
+    Policy_decision__request.request
+
+end
+
+(* Module giving axioms for type "request" defined at policy_decision.ads:15, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__request___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol]
+    [introduced] temp___expr_203) : Policy_decision__request.request
+    ([mlw:proxy_symbol] [introduced] temp___is_init_199) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_200) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_201) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_202) : bool) requires
+    { True } ensures  { True } returns  = True
+
+end
+
+(* Module giving axioms for type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__endpoint___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__endpoint
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_175) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_171) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_172) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_173) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_174) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__endpoint.dynamic_property
+          Policy_decision__endpoint.first Policy_decision__endpoint.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_175))
+
+end
+
+(* Module giving axioms for type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__protocol___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__protocol
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_182) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_178) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_179) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_180) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_181) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__protocol.dynamic_property
+          Policy_decision__protocol.first Policy_decision__protocol.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_182))
+
+end
+
+(* Module giving axioms for type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__conn_state___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__conn_state
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_189) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_185) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_186) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_187) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_188) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__conn_state.dynamic_property
+          Policy_decision__conn_state.first Policy_decision__conn_state.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_189))
+
+end
+
+(* Module giving axioms for type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__port_number___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__port_number
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_196) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_192) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_193) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_194) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_195) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__port_number.dynamic_property
+          Policy_decision__port_number.first
+          Policy_decision__port_number.last ([mlw:proxy_symbol]
+          [introduced] temp___expr_196))
+
+end
+
+(* Module for checking contracts and absence of run-time errors in subprogram "decide" defined at policy_decision.ads:39, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram *)
+module Policy_decision__decide__subprogram_def
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        _gnatprove_standard.Boolean
+  use        Policy_decision__request
+  use        Policy_decision__decide__req
+  use        Policy_decision__endpoint
+  use        Policy_decision__endpoint__rep
+  use        Policy_decision__protocol
+  use        Policy_decision__protocol__rep
+  use        Policy_decision__conn_state
+  use        Policy_decision__conn_state__rep
+  use        Policy_decision__port_number
+  use        Policy_decision__port_number__rep
+  use        Policy_decision__request___axiom
+  use import int.Int
+  use        _gnatprove_standard.Boolean
+  use        Policy_decision__request
+  use        Policy_decision__decide__req
+  use        Policy_decision__endpoint
+  use        Policy_decision__endpoint___axiom
+  use        Policy_decision__endpoint__rep
+  use        Policy_decision__protocol
+  use        Policy_decision__protocol___axiom
+  use        Policy_decision__protocol__rep
+  use        Policy_decision__conn_state
+  use        Policy_decision__conn_state___axiom
+  use        Policy_decision__conn_state__rep
+  use        Policy_decision__port_number
+  use        Policy_decision__port_number___axiom
+  use        Policy_decision__port_number__rep
+  use        Policy_decision__request__rep
+  use        Policy_decision__request___axiom
+  
+  val policy_decision__decide__result [model_projected] [name:Decide]
+  [model_trace:965@result] : int
+  
+  function  [sloc:policy_decision.ads:39] def (__void_param : unit) requires
+    { True } ensures 
+    { ([sloc:policy_decision.ads:53] ([model_vc_post]
+                                     [GP_Check:0:VC_POSTCONDITION:policy_decision.ads:53:8]
+                                     [GP_Shape:pragargs__if] (if
+                                                             (not (((((((Policy_decision__conn_state__rep.to_rep
+                                                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                                                                    = 0) /\
+                                                                    ((Policy_decision__protocol__rep.to_rep
+                                                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__proto)
+                                                                    = 2)) /\
+                                                                    ((Policy_decision__endpoint__rep.to_rep
+                                                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__src)
+                                                                    = 0)) /\
+                                                                    ((Policy_decision__endpoint__rep.to_rep
+                                                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst)
+                                                                    = 1)) /\
+                                                                    ((Policy_decision__port_number__rep.to_rep
+                                                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst_port)
+                                                                    = 0)) \/
+                                                                    (((Policy_decision__conn_state__rep.to_rep
+                                                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                                                                    = 1) \/
+                                                                    ((Policy_decision__conn_state__rep.to_rep
+                                                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                                                                    = 2))))
+                                                             then
+                                                             ([GP_Pretty_Ada:1068] (
+                                                             !policy_decision__decide__result
+                                                               = 1))
+                                                              else
+                                                             ([GP_Pretty_Ada:1212] True)))) }
+    returns
+     = (* Assume dynamic invariants of inputs of the subprogram policy_decision.ads:39 *);
+        assume
+        { (Policy_decision__request___axiom.dynamic_invariant
+             Policy_decision__decide__req.req True False True True) };
+        (* Assume moved pointers in outputs of the subprogram policy_decision.ads:39 *);
+        (* Check for RTE in the Pre of the subprogram policy_decision.ads:39 *);
+        abstract ensures
+        { True } begin  (let _ = True in ())  end;
+        (* Assume Pre of the subprogram policy_decision.ads:39 *);
+        ( policy_decision__decide__result :=
+        (if
+        (((((((Policy_decision__conn_state__rep.to_rep
+                 ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                = 0) &&
+               ((Policy_decision__protocol__rep.to_rep
+                   ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__proto)
+                  = 2)) &&
+              ((Policy_decision__endpoint__rep.to_rep
+                  ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__src)
+                 = 0)) &&
+             ((Policy_decision__endpoint__rep.to_rep
+                 ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst)
+                = 1)) &&
+            ((Policy_decision__port_number__rep.to_rep
+                ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst_port)
+               = 0)) ||
+           (((Policy_decision__conn_state__rep.to_rep
+                ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+               = 1) ||
+              ((Policy_decision__conn_state__rep.to_rep
+                  ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                 = 2)))
+        then ( 0)  else ( 1)));
+        abstract ensures
+        { True } begin  (let _ =
+                       (if
+                       (not (((((((Policy_decision__conn_state__rep.to_rep
+                                     ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                                    = 0) &&
+                                   ((Policy_decision__protocol__rep.to_rep
+                                       ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__proto)
+                                      = 2)) &&
+                                  ((Policy_decision__endpoint__rep.to_rep
+                                      ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__src)
+                                     = 0)) &&
+                                 ((Policy_decision__endpoint__rep.to_rep
+                                     ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst)
+                                    = 1)) &&
+                                ((Policy_decision__port_number__rep.to_rep
+                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst_port)
+                                   = 0)) ||
+                               (((Policy_decision__conn_state__rep.to_rep
+                                    ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                                   = 1) ||
+                                  ((Policy_decision__conn_state__rep.to_rep
+                                      ( Policy_decision__decide__req.req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                                     = 2))))
+                       then (!policy_decision__decide__result = 1)  else
+                       (_gnatprove_standard.Boolean.of_int 1)) in ())  end;
+        !policy_decision__decide__result
+
+end

@@ -1,0 +1,72 @@
+V "GNAT Lib v13"
+A -x
+A ada
+A -gnatA
+A -gnata
+A -O0
+A -g
+A -g
+A -gnatc
+P GP
+
+RN
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+
+U policy_decision%s	policy_decision.ads	d83f694a OO PK
+
+D policy_decision.ads	20261130205100 d83f694a policy_decision%s
+D system.ads		20230727081304 426dafb8 system%s
+G a Z
+X 1 policy_decision.ads
+1K9*Policy_Decision 62l5 62e20
+2E9*Endpoint 9e15 16r18 17r18
+3n7*HostA_10_9_0_5{2E9} 28r26 43r30 56r32
+4n7*Host1_192_168_60_5{2E9} 29r26 44r30 57r32
+5n7*Host2_192_168_60_6{2E9}
+6n7*Host3_192_168_60_7{2E9}
+7n7*Other_10_9{2E9}
+8n7*Other_192_168_60{2E9}
+9n7*Outside{2E9}
+11E9*Protocol 11e37 18r18
+11n22*TCP{11E9}
+11n27*UDP{11E9}
+11n32*ICMP{11E9} 27r28 42r32 55r34
+12E9*Conn_State 12e79 20r18
+12n24*New_Flow{12E9} 26r19 41r23 54r25
+12n34*Established_Flow{12E9} 35r19 47r23 60r25
+12n52*Related_Flow{12E9} 35r56 47r60 60r62
+12n66*Invalid_Flow{12E9}
+13I12*Port_Number{natural} 19r18
+15R9*Request 21e14 25r38 34r41 39r27
+16e7*Src{2E9} 28r20 43r24 56r26
+17e7*Dst{2E9} 29r20 44r24 57r26
+18e7*Proto{11E9} 27r20 42r24 55r26
+19i7*Dst_Port{13I12} 30r20 45r24 58r26
+20e7*State{12E9} 26r11 35r11 35r48 41r15 47r15 47r52 54r17 60r17 60r54
+23E9*Decision 23e34 39r43
+23n22*Allow{23E9} 48r12
+23n29*Deny{23E9} 49r12 61r30
+25V13*Is_Authorized_New{boolean} 25>32
+25r32 Req{15R9} 26r7 27r16 28r16 29r16 30r16
+34V13*Is_Authorized_Return{boolean} 34>35
+34r35 Req{15R9} 35r7 35r44
+39V13*Decide{23E9} 39>21 61r14
+39r21 Req{15R9} 41r11 42r20 43r20 44r20 45r20 47r11 47r48 54r13 55r22 56r22
+. 57r22 58r22 60r13 60r50
+
+QQ SPARKVERSION 0.0w
+GG EK_DIRECT_CALLS policy_decision__is_authorized_new 0
+GG EK_GLOBALS policy_decision__is_authorized_new local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 policy_decision proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS policy_decision__is_authorized_return 0
+GG EK_GLOBALS policy_decision__is_authorized_return local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 policy_decision proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS policy_decision__decide 0
+GG EK_GLOBALS policy_decision__decide local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 policy_decision proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS policy_decision 0
+GG EK_GLOBALS policy_decision local FALSE E_PACKAGE TRUE ORIGIN_FLOW 0 proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 initializes 0 refined_initializes 0 calls_proof 0 calls 0 calls_conditional 0 local_packages 0 local_var 0 FALSE FALSE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_FLOW_SCOPE policy_decision__is_authorized_new FALSE FALSE FALSE FALSE TRUE policy_decision VISIBLE_PART
+GG EK_FLOW_SCOPE policy_decision__decide FALSE FALSE FALSE FALSE TRUE policy_decision VISIBLE_PART
+GG EK_FLOW_SCOPE policy_decision TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_FLOW_SCOPE policy_decision__is_authorized_return FALSE FALSE FALSE FALSE TRUE policy_decision VISIBLE_PART
+GG EK_END_MARKER

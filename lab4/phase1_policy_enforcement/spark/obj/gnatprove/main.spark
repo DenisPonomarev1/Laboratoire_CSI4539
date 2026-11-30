@@ -1,0 +1,27 @@
+{
+  "spark": [
+    {
+      "name": "Main",
+      "sloc": [
+        {
+          "file": "main.adb",
+          "line": 4
+        }
+      ],
+      "spark": "no"
+    }
+  ],
+  "progress": "PROGRESS_FLOW",
+  "stop_reason": "STOP_REASON_FLOW_MODE",
+  "flow": [
+  ],
+  "assumptions": [
+  ],
+  "timings": {
+    "globals (advanced)": 7.34899984672666E-03,
+    "flow analysis": 5.70000011066440E-05,
+    "marking": 5.70000011066440E-05,
+    "properties (advanced)": 1.89999991562217E-05,
+    "globals (basic)": 4.25940006971359E-02
+  }
+}

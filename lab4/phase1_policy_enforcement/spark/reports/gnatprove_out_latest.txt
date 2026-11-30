@@ -1,0 +1,30 @@
+Summary of SPARK analysis
+=========================
+
+--------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow   Provers   Justified   Unproved
+--------------------------------------------------------------------------------
+Data Dependencies                 3           3         .           .          .
+Flow Dependencies                 .           .         .           .          .
+Initialization                    .           .         .           .          .
+Non-Aliasing                      .           .         .           .          .
+Run-time Checks                   .           .         .           .          .
+Assertions                        .           .         .           .          .
+Functional Contracts              .           .         .           .          .
+LSP Verification                  .           .         .           .          .
+Termination                       .           .         .           .          .
+Concurrency                       .           .         .           .          .
+--------------------------------------------------------------------------------
+Total                             3    3 (100%)         .           .          .
+
+
+Analyzed 2 units
+in unit main, 0 subprograms and packages out of 1 analyzed
+proof skipped for this unit (only flow analysis was requested)
+  Main at main.adb:4 skipped; SPARK_Mode => Off
+in unit policy_decision, 4 subprograms and packages out of 4 analyzed
+proof skipped for this unit (only flow analysis was requested)
+  Policy_Decision at policy_decision.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements)
+  Policy_Decision.Decide at policy_decision.ads:39 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements)
+  Policy_Decision.Is_Authorized_New at policy_decision.ads:25 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements)
+  Policy_Decision.Is_Authorized_Return at policy_decision.ads:34 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements)

@@ -1,0 +1,162 @@
+{
+  "spark": [
+    {
+      "name": "Policy_Decision",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 1
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Policy_Decision.Is_Authorized_New",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 25
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Policy_Decision.Is_Authorized_Return",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 34
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Policy_Decision.Decide",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 39
+        }
+      ],
+      "spark": "all"
+    }
+  ],
+  "progress": "PROGRESS_FLOW",
+  "stop_reason": "STOP_REASON_FLOW_MODE",
+  "flow": [
+    {
+      "file": "policy_decision.ads",
+      "line": 32,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Policy_Decision.Is_Authorized_New",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 25
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "how_proved": "flow"
+    },
+    {
+      "file": "policy_decision.ads",
+      "line": 51,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Policy_Decision.Decide",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 39
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "how_proved": "flow"
+    },
+    {
+      "file": "policy_decision.ads",
+      "line": 37,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Policy_Decision.Is_Authorized_Return",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 34
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "how_proved": "flow"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Policy_Decision.Is_Authorized_New",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Policy_Decision.Is_Authorized_Return",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 34
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Policy_Decision.Decide",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 39
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "timings": {
+    "globals (advanced)": 1.78999995114282E-04,
+    "flow analysis": 3.42399999499321E-03,
+    "marking": 7.99999979790300E-05,
+    "properties (advanced)": 1.40000001920271E-05,
+    "globals (basic)": 7.67599977552891E-03
+  }
+}

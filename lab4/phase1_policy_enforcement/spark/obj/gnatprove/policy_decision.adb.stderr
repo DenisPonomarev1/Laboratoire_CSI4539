@@ -1,0 +1,4 @@
+
+policy_decision.ads:44:14: medium: postcondition might fail, cannot prove Decide'Result = Allow
+   44 |        then Decide'Result = Allow
+      |             ^~~~~~~~~~~~~~~~~~~~~
