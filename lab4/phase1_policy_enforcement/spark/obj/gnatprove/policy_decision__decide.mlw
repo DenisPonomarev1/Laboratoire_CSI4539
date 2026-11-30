@@ -224,19 +224,19 @@ module Policy_decision__request__rep [@GNAT-comment:Module for axiomatizing the 
   use Policy_decision__port_number__rep as Policy_decision__port_number__rep
   
   type __split_fields = {
-                       rec__policy_decision__request__src [@model_trace:.874] [@name:Src] :
+                       rec__policy_decision__request__src [@model_trace:.945] [@name:Src] :
                          Policy_decision__endpoint.endpoint;
-                       rec__policy_decision__request__dst [@name:Dst] [@model_trace:.879] :
+                       rec__policy_decision__request__dst [@name:Dst] [@model_trace:.950] :
                          Policy_decision__endpoint.endpoint;
-                       rec__policy_decision__request__proto [@model_trace:.883] [@name:Proto] :
+                       rec__policy_decision__request__proto [@name:Proto] [@model_trace:.954] :
                          Policy_decision__protocol.protocol;
-                       rec__policy_decision__request__dst_port [@model_trace:.887] [@name:Dst_Port] :
+                       rec__policy_decision__request__dst_port [@model_trace:.958] [@name:Dst_Port] :
                          Policy_decision__port_number.port_number;
-                       rec__policy_decision__request__state [@name:State] [@model_trace:.891] :
+                       rec__policy_decision__request__state [@model_trace:.962] [@name:State] :
                          Policy_decision__conn_state.conn_state
                        }
   
-  function __split_fields_rec__policy_decision__request__src__projection [@model_trace:.874] [@name:Src] (a: __split_fields) : 
+  function __split_fields_rec__policy_decision__request__src__projection [@model_trace:.945] [@name:Src] (a: __split_fields) : 
     Policy_decision__endpoint.endpoint =
     a.rec__policy_decision__request__src
   
@@ -244,7 +244,7 @@ module Policy_decision__request__rep [@GNAT-comment:Module for axiomatizing the 
   
   meta "inline:no" function __split_fields_rec__policy_decision__request__src__projection
   
-  function __split_fields_rec__policy_decision__request__dst__projection [@name:Dst] [@model_trace:.879] (a: __split_fields) : 
+  function __split_fields_rec__policy_decision__request__dst__projection [@name:Dst] [@model_trace:.950] (a: __split_fields) : 
     Policy_decision__endpoint.endpoint =
     a.rec__policy_decision__request__dst
   
@@ -252,7 +252,7 @@ module Policy_decision__request__rep [@GNAT-comment:Module for axiomatizing the 
   
   meta "inline:no" function __split_fields_rec__policy_decision__request__dst__projection
   
-  function __split_fields_rec__policy_decision__request__proto__projection [@model_trace:.883] [@name:Proto] (a: __split_fields) : 
+  function __split_fields_rec__policy_decision__request__proto__projection [@name:Proto] [@model_trace:.954] (a: __split_fields) : 
     Policy_decision__protocol.protocol =
     a.rec__policy_decision__request__proto
   
@@ -260,7 +260,7 @@ module Policy_decision__request__rep [@GNAT-comment:Module for axiomatizing the 
   
   meta "inline:no" function __split_fields_rec__policy_decision__request__proto__projection
   
-  function __split_fields_rec__policy_decision__request__dst_port__projection [@model_trace:.887] [@name:Dst_Port] (a: __split_fields) : 
+  function __split_fields_rec__policy_decision__request__dst_port__projection [@model_trace:.958] [@name:Dst_Port] (a: __split_fields) : 
     Policy_decision__port_number.port_number =
     a.rec__policy_decision__request__dst_port
   
@@ -268,7 +268,7 @@ module Policy_decision__request__rep [@GNAT-comment:Module for axiomatizing the 
   
   meta "inline:no" function __split_fields_rec__policy_decision__request__dst_port__projection
   
-  function __split_fields_rec__policy_decision__request__state__projection [@name:State] [@model_trace:.891] (a: __split_fields) : 
+  function __split_fields_rec__policy_decision__request__state__projection [@model_trace:.962] [@name:State] (a: __split_fields) : 
     Policy_decision__conn_state.conn_state =
     a.rec__policy_decision__request__state
   
@@ -562,12 +562,12 @@ module Policy_decision__request [@GNAT-comment:Module for axiomatizing type "req
     writes { x }
 end
 
-module Policy_decision__decide__req [@GNAT-comment:Module for defining the constant "req" defined at policy_decision.ads:39, created in Gnat2Why.Decls.Translate_Constant]
+module Policy_decision__decide__req [@GNAT-comment:Module for defining the constant "req" defined at policy_decision.ads:44, created in Gnat2Why.Decls.Translate_Constant]
   use _gnatprove_standard.Main
   use int.Int
   use Policy_decision__request as Policy_decision__request
   
-  val function req [@model_projected] [@name:Req] [@model_trace:966] [#"policy_decision.ads" 39 0 39 0] : 
+  val function req [@model_projected] [@name:Req] [@model_trace:1055] [#"policy_decision.ads" 44 0 44 0] : 
     Policy_decision__request.request
 end
 
@@ -576,19 +576,19 @@ module Policy_decision__request___axiom [@GNAT-comment:Module giving axioms for 
   use int.Int
   use Policy_decision__request as Policy_decision__request
   
-  predicate dynamic_invariant (temp___expr_203: Policy_decision__request.request) (temp___is_init_199: bool) (temp___skip_constant_200: bool) (temp___do_toplevel_201: bool) (temp___do_typ_inv_202: bool) =
+  predicate dynamic_invariant (temp___expr_204: Policy_decision__request.request) (temp___is_init_200: bool) (temp___skip_constant_201: bool) (temp___do_toplevel_202: bool) (temp___do_typ_inv_203: bool) =
     true
   
-  val dynamic_invariant (temp___expr_203: Policy_decision__request.request) (temp___is_init_199: bool) (temp___skip_constant_200: bool) (temp___do_toplevel_201: bool) (temp___do_typ_inv_202: bool) : 
+  val dynamic_invariant (temp___expr_204: Policy_decision__request.request) (temp___is_init_200: bool) (temp___skip_constant_201: bool) (temp___do_toplevel_202: bool) (temp___do_typ_inv_203: bool) : 
     bool
     ensures { result
                 <->
                 (dynamic_invariant
-                   (temp___expr_203 : Policy_decision__request.request)
-                   (temp___is_init_199 : bool)
-                   (temp___skip_constant_200 : bool)
-                   (temp___do_toplevel_201 : bool)
-                   (temp___do_typ_inv_202 : bool)) }
+                   (temp___expr_204 : Policy_decision__request.request)
+                   (temp___is_init_200 : bool)
+                   (temp___skip_constant_201 : bool)
+                   (temp___do_toplevel_202 : bool)
+                   (temp___do_typ_inv_203 : bool)) }
 end
 
 module Policy_decision__endpoint___axiom [@GNAT-comment:Module giving axioms for type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Generate_Type_Completion]
@@ -596,23 +596,23 @@ module Policy_decision__endpoint___axiom [@GNAT-comment:Module giving axioms for
   use int.Int
   use Policy_decision__endpoint as Policy_decision__endpoint
   
-  predicate dynamic_invariant (temp___expr_175: int) (temp___is_init_171: bool) (temp___skip_constant_172: bool) (temp___do_toplevel_173: bool) (temp___do_typ_inv_174: bool) =
+  predicate dynamic_invariant (temp___expr_176: int) (temp___is_init_172: bool) (temp___skip_constant_173: bool) (temp___do_toplevel_174: bool) (temp___do_typ_inv_175: bool) =
     [@rac:call_id:40]
     (Policy_decision__endpoint.dynamic_property
        Policy_decision__endpoint.first
        Policy_decision__endpoint.last
-       temp___expr_175)
+       temp___expr_176)
   
-  val dynamic_invariant (temp___expr_175: int) (temp___is_init_171: bool) (temp___skip_constant_172: bool) (temp___do_toplevel_173: bool) (temp___do_typ_inv_174: bool) : 
+  val dynamic_invariant (temp___expr_176: int) (temp___is_init_172: bool) (temp___skip_constant_173: bool) (temp___do_toplevel_174: bool) (temp___do_typ_inv_175: bool) : 
     bool
     ensures { result
                 <->
                 (dynamic_invariant
-                   (temp___expr_175 : int)
-                   (temp___is_init_171 : bool)
-                   (temp___skip_constant_172 : bool)
-                   (temp___do_toplevel_173 : bool)
-                   (temp___do_typ_inv_174 : bool)) }
+                   (temp___expr_176 : int)
+                   (temp___is_init_172 : bool)
+                   (temp___skip_constant_173 : bool)
+                   (temp___do_toplevel_174 : bool)
+                   (temp___do_typ_inv_175 : bool)) }
 end
 
 module Policy_decision__protocol___axiom [@GNAT-comment:Module giving axioms for type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Generate_Type_Completion]
@@ -620,23 +620,23 @@ module Policy_decision__protocol___axiom [@GNAT-comment:Module giving axioms for
   use int.Int
   use Policy_decision__protocol as Policy_decision__protocol
   
-  predicate dynamic_invariant (temp___expr_182: int) (temp___is_init_178: bool) (temp___skip_constant_179: bool) (temp___do_toplevel_180: bool) (temp___do_typ_inv_181: bool) =
+  predicate dynamic_invariant (temp___expr_183: int) (temp___is_init_179: bool) (temp___skip_constant_180: bool) (temp___do_toplevel_181: bool) (temp___do_typ_inv_182: bool) =
     [@rac:call_id:41]
     (Policy_decision__protocol.dynamic_property
        Policy_decision__protocol.first
        Policy_decision__protocol.last
-       temp___expr_182)
+       temp___expr_183)
   
-  val dynamic_invariant (temp___expr_182: int) (temp___is_init_178: bool) (temp___skip_constant_179: bool) (temp___do_toplevel_180: bool) (temp___do_typ_inv_181: bool) : 
+  val dynamic_invariant (temp___expr_183: int) (temp___is_init_179: bool) (temp___skip_constant_180: bool) (temp___do_toplevel_181: bool) (temp___do_typ_inv_182: bool) : 
     bool
     ensures { result
                 <->
                 (dynamic_invariant
-                   (temp___expr_182 : int)
-                   (temp___is_init_178 : bool)
-                   (temp___skip_constant_179 : bool)
-                   (temp___do_toplevel_180 : bool)
-                   (temp___do_typ_inv_181 : bool)) }
+                   (temp___expr_183 : int)
+                   (temp___is_init_179 : bool)
+                   (temp___skip_constant_180 : bool)
+                   (temp___do_toplevel_181 : bool)
+                   (temp___do_typ_inv_182 : bool)) }
 end
 
 module Policy_decision__conn_state___axiom [@GNAT-comment:Module giving axioms for type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Generate_Type_Completion]
@@ -644,23 +644,23 @@ module Policy_decision__conn_state___axiom [@GNAT-comment:Module giving axioms f
   use int.Int
   use Policy_decision__conn_state as Policy_decision__conn_state
   
-  predicate dynamic_invariant (temp___expr_189: int) (temp___is_init_185: bool) (temp___skip_constant_186: bool) (temp___do_toplevel_187: bool) (temp___do_typ_inv_188: bool) =
+  predicate dynamic_invariant (temp___expr_190: int) (temp___is_init_186: bool) (temp___skip_constant_187: bool) (temp___do_toplevel_188: bool) (temp___do_typ_inv_189: bool) =
     [@rac:call_id:42]
     (Policy_decision__conn_state.dynamic_property
        Policy_decision__conn_state.first
        Policy_decision__conn_state.last
-       temp___expr_189)
+       temp___expr_190)
   
-  val dynamic_invariant (temp___expr_189: int) (temp___is_init_185: bool) (temp___skip_constant_186: bool) (temp___do_toplevel_187: bool) (temp___do_typ_inv_188: bool) : 
+  val dynamic_invariant (temp___expr_190: int) (temp___is_init_186: bool) (temp___skip_constant_187: bool) (temp___do_toplevel_188: bool) (temp___do_typ_inv_189: bool) : 
     bool
     ensures { result
                 <->
                 (dynamic_invariant
-                   (temp___expr_189 : int)
-                   (temp___is_init_185 : bool)
-                   (temp___skip_constant_186 : bool)
-                   (temp___do_toplevel_187 : bool)
-                   (temp___do_typ_inv_188 : bool)) }
+                   (temp___expr_190 : int)
+                   (temp___is_init_186 : bool)
+                   (temp___skip_constant_187 : bool)
+                   (temp___do_toplevel_188 : bool)
+                   (temp___do_typ_inv_189 : bool)) }
 end
 
 module Policy_decision__port_number___axiom [@GNAT-comment:Module giving axioms for type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Generate_Type_Completion]
@@ -668,28 +668,29 @@ module Policy_decision__port_number___axiom [@GNAT-comment:Module giving axioms 
   use int.Int
   use Policy_decision__port_number as Policy_decision__port_number
   
-  predicate dynamic_invariant (temp___expr_196: int) (temp___is_init_192: bool) (temp___skip_constant_193: bool) (temp___do_toplevel_194: bool) (temp___do_typ_inv_195: bool) =
+  predicate dynamic_invariant (temp___expr_197: int) (temp___is_init_193: bool) (temp___skip_constant_194: bool) (temp___do_toplevel_195: bool) (temp___do_typ_inv_196: bool) =
     [@rac:call_id:43]
     (Policy_decision__port_number.dynamic_property
        Policy_decision__port_number.first
        Policy_decision__port_number.last
-       temp___expr_196)
+       temp___expr_197)
   
-  val dynamic_invariant (temp___expr_196: int) (temp___is_init_192: bool) (temp___skip_constant_193: bool) (temp___do_toplevel_194: bool) (temp___do_typ_inv_195: bool) : 
+  val dynamic_invariant (temp___expr_197: int) (temp___is_init_193: bool) (temp___skip_constant_194: bool) (temp___do_toplevel_195: bool) (temp___do_typ_inv_196: bool) : 
     bool
     ensures { result
                 <->
                 (dynamic_invariant
-                   (temp___expr_196 : int)
-                   (temp___is_init_192 : bool)
-                   (temp___skip_constant_193 : bool)
-                   (temp___do_toplevel_194 : bool)
-                   (temp___do_typ_inv_195 : bool)) }
+                   (temp___expr_197 : int)
+                   (temp___is_init_193 : bool)
+                   (temp___skip_constant_194 : bool)
+                   (temp___do_toplevel_195 : bool)
+                   (temp___do_typ_inv_196 : bool)) }
 end
 
-module Policy_decision__decide__subprogram_def [@GNAT-comment:Module for checking contracts and absence of run-time errors in subprogram "decide" defined at policy_decision.ads:39, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram]
+module Policy_decision__decide__subprogram_def [@GNAT-comment:Module for checking contracts and absence of run-time errors in subprogram "decide" defined at policy_decision.ads:44, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram]
   use _gnatprove_standard.Main
   use int.Int
+  use _gnatprove_standard.Main as Main
   use _gnatprove_standard.Boolean as Boolean
   use Policy_decision__request as Policy_decision__request
   use Policy_decision__decide__req as Policy_decision__decide__req
@@ -708,12 +709,12 @@ module Policy_decision__decide__subprogram_def [@GNAT-comment:Module for checkin
   use Policy_decision__port_number___axiom as Policy_decision__port_number___axiom
   use Policy_decision__request__rep as Policy_decision__request__rep
   
-  val policy_decision__decide__result [@model_projected] [@name:Decide] [@model_trace:965@result] : 
+  val policy_decision__decide__result [@model_projected] [@model_trace:1054@result] [@name:Decide] : 
     int__ref
   
-  let def [#"policy_decision.ads" 39 0 39 0] (__void_param : unit)
-    requires { [#"policy_decision.ads" 39 0 39 0] true }
-    ensures { [#"policy_decision.ads" 39 0 39 0]
+  let def [#"policy_decision.ads" 44 0 44 0] (__void_param : unit)
+    requires { [#"policy_decision.ads" 44 0 44 0] true }
+    ensures { [#"policy_decision.ads" 44 0 44 0]
               [#"policy_decision.ads" 53 0 53 0]
               [@model_vc_post]
               [@GP_Check:0:VC_POSTCONDITION:policy_decision.ads:53:8]
@@ -760,12 +761,12 @@ module Policy_decision__decide__subprogram_def [@GNAT-comment:Module for checkin
                                        Policy_decision__decide__req.req).
                                      Policy_decision__request.rec__policy_decision__request__state)))
                                 = (2 : int))))) then
-                 ([@GP_Pretty_Ada:1068]
+                 ([@GP_Pretty_Ada:1133]
                   ((policy_decision__decide__result.int__content)
                      = (1 : int)))
-               else ([@GP_Pretty_Ada:1212] true)) }
+               else ([@GP_Pretty_Ada:1320] true)) }
   = [@vc:divergent]
-    (([@GNAT-comment:Assume dynamic invariants of inputs of the subprogram policy_decision.ads:39]
+    (([@GNAT-comment:Assume dynamic invariants of inputs of the subprogram policy_decision.ads:44]
       ());
      assume {
        [@rac:call_id:51]
@@ -775,55 +776,73 @@ module Policy_decision__decide__subprogram_def [@GNAT-comment:Module for checkin
           False
           True
           True) };
-     ([@GNAT-comment:Assume moved pointers in outputs of the subprogram policy_decision.ads:39]
+     ([@GNAT-comment:Assume moved pointers in outputs of the subprogram policy_decision.ads:44]
       ());
-     ([@GNAT-comment:Check for RTE in the Pre of the subprogram policy_decision.ads:39]
+     ([@GNAT-comment:Check for RTE in the Pre of the subprogram policy_decision.ads:44]
       ());
-     ([@GNAT-comment:Assume Pre of the subprogram policy_decision.ads:39] ());
-     (policy_decision__decide__result.int__content <-
-        (if ((((((([@rac:call_id:52]
-                   (Policy_decision__conn_state__rep.to_rep
-                      ((Policy_decision__request.__split_fields
-                           Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
-                    = (0 : int))
-                  &&
-                   (([@rac:call_id:53]
-                     (Policy_decision__protocol__rep.to_rep
-                        ((Policy_decision__request.__split_fields
-                             Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__proto)))
-                      = (2 : int)))
-                 &&
-                  (([@rac:call_id:54]
-                    (Policy_decision__endpoint__rep.to_rep
-                       ((Policy_decision__request.__split_fields
-                            Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__src)))
-                     = (0 : int)))
-                &&
-                 (([@rac:call_id:55]
-                   (Policy_decision__endpoint__rep.to_rep
-                      ((Policy_decision__request.__split_fields
-                           Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__dst)))
-                    = (1 : int)))
-               &&
-                (([@rac:call_id:56]
-                  (Policy_decision__port_number__rep.to_rep
-                     ((Policy_decision__request.__split_fields
-                          Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__dst_port)))
-                   = (0 : int)))
-              ||
-               ((([@rac:call_id:57]
-                  (Policy_decision__conn_state__rep.to_rep
-                     ((Policy_decision__request.__split_fields
-                          Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
-                   = (1 : int))
-                 ||
-                  (([@rac:call_id:58]
-                    (Policy_decision__conn_state__rep.to_rep
-                       ((Policy_decision__request.__split_fields
-                            Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
-                     = (2 : int)))) then
-           (0 : int)
-         else (1 : int)));
+     ([@GNAT-comment:Assume Pre of the subprogram policy_decision.ads:44] ());
+     (try
+        ([#"policy_decision.adb" 5 0 5 0]
+         (if (([#"policy_decision.adb" 5 0 5 0]
+               [#"policy_decision.adb" 5 0 5 0]
+               (([@branch_id=845] Main.spark__branch).bool__content <-
+                  ((((((([@rac:call_id:52]
+                         (Policy_decision__conn_state__rep.to_rep
+                            ((Policy_decision__request.__split_fields
+                                 Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
+                          = (0 : int))
+                        &&
+                         (([@rac:call_id:53]
+                           (Policy_decision__protocol__rep.to_rep
+                              ((Policy_decision__request.__split_fields
+                                   Policy_decision__decide__req.req).
+                                 Policy_decision__request.rec__policy_decision__request__proto)))
+                            = (2 : int)))
+                       &&
+                        (([@rac:call_id:54]
+                          (Policy_decision__endpoint__rep.to_rep
+                             ((Policy_decision__request.__split_fields
+                                  Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__src)))
+                           = (0 : int)))
+                      &&
+                       (([@rac:call_id:55]
+                         (Policy_decision__endpoint__rep.to_rep
+                            ((Policy_decision__request.__split_fields
+                                 Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__dst)))
+                          = (1 : int)))
+                     &&
+                      (([@rac:call_id:56]
+                        (Policy_decision__port_number__rep.to_rep
+                           ((Policy_decision__request.__split_fields
+                                Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__dst_port)))
+                         = (0 : int)))
+                    ||
+                     ((([@rac:call_id:57]
+                        (Policy_decision__conn_state__rep.to_rep
+                           ((Policy_decision__request.__split_fields
+                                Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
+                         = (1 : int))
+                       ||
+                        (([@rac:call_id:58]
+                          (Policy_decision__conn_state__rep.to_rep
+                             ((Policy_decision__request.__split_fields
+                                  Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
+                           = (2 : int))))));
+              (([@branch_id=845] Main.spark__branch).bool__content)) then
+            ([#"policy_decision.adb" 13 0 13 0]
+             (([#"policy_decision.adb" 13 0 13 0]
+               (policy_decision__decide__result.int__content <- (0 : int)));
+              ([#"policy_decision.adb" 13 0 13 0]
+               ((raise Return__exc) : unit))))
+          else
+            ([#"policy_decision.adb" 15 0 15 0]
+             (([#"policy_decision.adb" 15 0 15 0]
+               (policy_decision__decide__result.int__content <- (1 : int)));
+              ([#"policy_decision.adb" 15 0 15 0]
+               ((raise Return__exc) : unit))))));
+        (raise Return__exc)
+      with Return__exc -> ()
+      end);
      (begin
         ensures { true }
         [@rac:call_id:67]
