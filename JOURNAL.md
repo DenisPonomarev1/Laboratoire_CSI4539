@@ -122,3 +122,110 @@ des essais obligatoires T1-T8.
 	francaise de ce journal a partir de l'enonce, de l'historique Git et des traces
 	du depot. Denis et Vivek ont relu et adapte ensemble le contenu. Cette
 	utilisation est declaree dans le rapport.
+
+## Projet final — laboratoire 4/5 : journal d'equipe
+
+Cette section est le journal de decisions et d'essais demande pour le projet
+final. Elle consigne l'organisation, les decisions, les resultats succincts et
+les suivis; les analyses techniques detaillees et les extraits de paquets vont
+dans le rapport et les fiches d'exigences. Le PDF du projet demande egalement
+un echeancier, la repartition et la rotation des roles, le traitement d'un
+desaccord, la distinction entre contraintes reglementaires/deontologiques et
+consignes internes, ainsi que des contributions substantielles identifiables
+dans l'historique Git.
+
+### Organisation, repartition et rotation
+
+Repartition convenue et confirmee par l'equipe : Vivek Perbhoo prend R1-R4;
+Denis Ponomarev prend R5-R8. Chacun a realise de maniere autonome le travail
+de sa partie. L'historique Git contient des commits de Vivek portant sur R1-R4
+et des commits de Denis portant sur R5-R8 (voir « Contributions identifiables
+dans Git »).
+
+| Seance / date | Travail rapporte |
+|---|---|
+| 17 nov. — lancement J2 | Repartition R1-R4 / R5-R8 indiquee ci-dessus; activites precises de la seance non detaillees. |
+| 24 nov. — phase 1, seance 1 / J3 | Travaux attribues selon la repartition; roles ponctuels de conception, preuve et validation non distingues dans les informations confirmees. |
+| 1 dec. — phase 1, seance 2 / J4 | La demonstration de phase 1 n'a pas eu lieu. Les travaux realises par chaque membre sont ceux de sa partie attribuee; roles ponctuels non precises. |
+| Seances de travail supplementaires | Chacun a avance de maniere autonome sur sa partie; dates/roles precis non fournis. |
+
+Le plan emploie « J2 », « J3 » et « J4 » pour designer des jalons du projet :
+J2 est le lancement du 17 novembre; J3 est la seance de phase 1 du 24 novembre;
+J4 est la seance de phase 1 et demonstration prevue le 1er decembre. La
+rotation explicite des roles de conception, preuve et validation n'est pas
+documentee ici, faute d'information suffisante. La completer uniquement si les
+membres peuvent confirmer les roles effectivement alternes. Chaque membre doit
+avoir specifie, prouve ou diagnostique au moins une propriete.
+
+### Echeancier et etat
+
+| Echeance du projet | Cible | Etat consigne |
+|---|---|---|
+| 17 nov. — J2 | Lancement : perimetre, proprietes, matrice initiale et roles | Jalons connus; details des travaux de cette seance non consignes. |
+| 24 nov. — J3 | Banc/captures, R1-R4; validateur du laboratoire 3 integre au squelette | Les captures R1 sont presentes; annotations de rapport a completer. |
+| 1 dec. — J4 | Politique, regles, fonction de decision, conformite; demonstration phase 1 prevue | La demonstration n'a pas eu lieu. Etat des travaux a cette date non precise. |
+| 4 dec. — gel phase 1 | Etiquette Git `phase1` | A verifier; la date d'echeance est a venir au moment de cette entree. |
+| 8 dec. — demonstration phase 2 | Six scenarios du moniteur | A venir. |
+| 9 dec. — remise finale | Dossier et bilans individuels | A venir. |
+
+### Journal des decisions
+
+| Date | Decision | Motif / source | Participants et suivi |
+|---|---|---|---|
+| 28 nov. | Repartir le travail : Vivek R1-R4; Denis R5-R8. | Repartition confirmee par l'equipe; chaque membre travaille de maniere autonome sur sa partie. | Attributions soutenues par les commits R1-R4 de Vivek et R5-R8 de Denis. |
+| 28 nov. | Pour R2, realiser les scenarios ARP, ICMP redirect, TCP reset et detournement de session TCP dans les bancs SEED correspondants. | Plan de cours et enonce du projet; procedures detaillees dans les handouts SEED. | Vivek a pris en charge les essais R2 de sa partie R1-R4. |
+| 3 dec. | Selon la confirmation rapportee de l'AT, un essai pertinent reussi par scenario R2 suffit; toutes les variantes des handouts SEED ne sont pas requises. | Clarification de l'AT rapportee par l'equipe. | Appliquer cette portee aux quatre scenarios R2. |
+| 3 dec. | Choisir le TCP Reset comme anomalie a approfondir pour R3/T2. | Les essais R2 ont fourni un cas de trafic TCP a investiguer. | Vivek a realise les essais d'investigation R3 consignes ci-dessous. |
+| 3 dec. | La demonstration de phase 1 prevue le 1er decembre n'a pas eu lieu. | Confirmation de Vivek. | Motif ou nouvelle date non fournis. |
+
+Ajouter chaque decision importante avec sa date, les personnes consultees, le
+motif, les consequences et les actions. Une clarification orale doit etre
+indiquee comme rapportee par l'equipe, sauf si une confirmation ecrite est
+disponible.
+
+### Journal succinct des essais
+
+| Date | Exigence / essai | Resultat consigne | Traces a consulter |
+|---|---|---|---|
+| 29 nov. | R1/T1 — filtres protocole, hote et sous-reseau | Quatre requetes ICMP et quatre reponses observees dans les captures; annotations Wireshark/report a terminer. | `lab4/Labsetup/volumes/t1_*.pcap` |
+| 29 nov. | R2 — ARP | La capture contient des reponses forgees associant l'IP de B a la MAC de M; elle contient aussi une reponse avec la MAC reelle de B. L'etat du cache A n'est pas etabli par la capture seule. | `lab4/Labsetup_ARP/volumes/arp_poisoning.pcap` |
+| 3 dec. | R2 — TCP Reset | RST client vers serveur et trafic RST de retour observes. | `lab4/Labsetup_TCP/volumes/r2_rst.pcap`; `tcp_reset.py` |
+| 3 dec. | R2 — detournement de session TCP | La capture contient la commande Telnet rapportee comme injectee; le resultat serveur `seed` a ete rapporte. | `lab4/Labsetup_TCP/volumes/r2_hijack.pcap`; `tcp_hijack.py`; ajouter la sortie serveur et les captures d'ecran au dossier de preuves. |
+| 3 dec. | R3/T2 — validation de RST par sequence | Sequence attendue : RST client capture, puis segment client et RST serveur environ une minute plus tard. Sequence attendue +400 : ACK serveur 30 us apres le RST; session ensuite rapportee active. Sequence tres hors fenetre : pas de RST serveur observe; session ensuite rapportee active. | `lab4/Labsetup_TCP/volumes/r3_rst_{valid,in_window,out_window}.pcap`; `r3_tcp_reset.py`. Mettre les mesures exactes et l'analyse dans le rapport R3. |
+
+Ne pas transformer le journal en transcription complete des PCAP : conserver
+ici le resultat et la reference de preuve, puis placer les adresses, ports,
+horodatages, extraits et limites necessaires dans le tableau d'essais et le
+rapport technique.
+
+### Desaccords et resolution
+
+Aucun desaccord n'est signale par les membres pour le travail consigne ici.
+Si un desaccord survient par la suite, ajouter la question, les positions, les
+elements examines, la decision, son motif, les participants et le suivi convenu.
+
+### Contraintes applicables et consignes du laboratoire
+
+| Categorie | Ce qui s'applique au projet |
+|---|---|
+| Reglementaire et deontologique | Respecter le reglement universitaire A-4 et l'entente d'usage autorise signee au laboratoire 1; agir de maniere integre; les manipulations ne visent que les cibles autorisees. Declarer l'usage d'IA generative dans le dossier et etre capable d'expliquer le travail remis. |
+| Consignes internes du projet | Utiliser exclusivement le banc Docker isole fourni et les cibles du cours; ne viser aucun systeme tiers, universitaire ou service en ligne; conserver les PCAP cites; respecter les exigences R1-R8, les demonstrations, le gel `phase1`, l'organisation du depot et les echeances; l'IA est interdite pendant les demonstrations et verifications individuelles. |
+
+Les consignes internes precisent comment realiser et remettre le laboratoire;
+elles ne remplacent pas les obligations reglementaires et deontologiques.
+
+### Contributions identifiables dans Git
+
+Le PDF demande des contributions substantielles et identifiables des deux
+membres dans l'historique Git, et que chaque membre valide ses propres
+modifications sous son nom.
+
+| Membre | Contribution substantielle au projet final | Commits pertinents identifies par l'auteur Git |
+|---|---|---|
+| Denis Ponomarev | R5-R8 selon la repartition confirmee; commits de politique/pare-feu, preuve R7 et demonstration phase 1b. | `80cc61a` (bundle R5-R8); `d85c17a` (finalisation preuve R7 et demonstration phase 1b). |
+| Vivek Perbhoo | R1-R4 selon la repartition confirmee; captures, observation R2 et travail R1-R4. | `595c601` (R1 et un scenario R2); `f3d66bb` (R1-R4). |
+
+Les attributions ci-dessus suivent les noms d'auteur des commits, selon la
+regle indiquee par Vivek : commits de Vivek Perbhoo = Vivek; commits de Denis =
+Denis. Les deux membres doivent valider leurs propres modifications sous leur
+nom. Chaque membre remet aussi son bilan individuel confidentiel.
