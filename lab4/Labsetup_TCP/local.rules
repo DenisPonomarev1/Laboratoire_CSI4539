@@ -1,0 +1,1 @@
+alert tcp 10.9.0.6 any -> 10.9.0.7 23 (flags:R; msg:"TCP RST detected"; sid:1000001; rev:1;)
