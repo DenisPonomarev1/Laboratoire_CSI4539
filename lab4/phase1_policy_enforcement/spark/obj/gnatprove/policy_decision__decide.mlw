@@ -1,0 +1,905 @@
+module Policy_decision__endpoint [@GNAT-comment:Module for axiomatizing type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type endpoint
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (6 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = endpoint,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type endpoint__ref = { mutable endpoint__content : endpoint }
+  
+  function endpoint__ref_endpoint__content__projection (a: endpoint__ref) : endpoint =
+    a.endpoint__content
+  
+  meta "model_projection" function endpoint__ref_endpoint__content__projection
+  
+  meta "inline:no" function endpoint__ref_endpoint__content__projection
+  
+  val endpoint__havoc (x: endpoint__ref) : unit
+    writes { x }
+end
+
+module Policy_decision__endpoint__rep [@GNAT-comment:Module defining to_rep/of_rep for type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Translate_Type]
+  use Policy_decision__endpoint as Policy_decision__endpoint
+  use _gnatprove_standard.Main
+  use int.Int
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Policy_decision__endpoint.endpoint,
+    predicate in_range = Policy_decision__endpoint.in_range
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Policy_decision__protocol [@GNAT-comment:Module for axiomatizing type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type protocol
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (2 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = protocol,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type protocol__ref = { mutable protocol__content : protocol }
+  
+  function protocol__ref_protocol__content__projection (a: protocol__ref) : protocol =
+    a.protocol__content
+  
+  meta "model_projection" function protocol__ref_protocol__content__projection
+  
+  meta "inline:no" function protocol__ref_protocol__content__projection
+  
+  val protocol__havoc (x: protocol__ref) : unit
+    writes { x }
+end
+
+module Policy_decision__protocol__rep [@GNAT-comment:Module defining to_rep/of_rep for type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Translate_Type]
+  use Policy_decision__protocol as Policy_decision__protocol
+  use _gnatprove_standard.Main
+  use int.Int
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Policy_decision__protocol.protocol,
+    predicate in_range = Policy_decision__protocol.in_range
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Policy_decision__conn_state [@GNAT-comment:Module for axiomatizing type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type conn_state
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (3 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = conn_state,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type conn_state__ref = { mutable conn_state__content : conn_state }
+  
+  function conn_state__ref_conn_state__content__projection (a: conn_state__ref) : conn_state =
+    a.conn_state__content
+  
+  meta "model_projection" function conn_state__ref_conn_state__content__projection
+  
+  meta "inline:no" function conn_state__ref_conn_state__content__projection
+  
+  val conn_state__havoc (x: conn_state__ref) : unit
+    writes { x }
+end
+
+module Policy_decision__conn_state__rep [@GNAT-comment:Module defining to_rep/of_rep for type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Translate_Type]
+  use Policy_decision__conn_state as Policy_decision__conn_state
+  use _gnatprove_standard.Main
+  use int.Int
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Policy_decision__conn_state.conn_state,
+    predicate in_range = Policy_decision__conn_state.in_range
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Policy_decision__port_number [@GNAT-comment:Module for axiomatizing type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type port_number = <range 0 65535>
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (65535 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = port_number,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type port_number__ref = { mutable port_number__content : port_number }
+  
+  function port_number__ref_port_number__content__projection (a: port_number__ref) : port_number =
+    a.port_number__content
+  
+  meta "model_projection" function port_number__ref_port_number__content__projection
+  
+  meta "inline:no" function port_number__ref_port_number__content__projection
+  
+  val port_number__havoc (x: port_number__ref) : unit
+    writes { x }
+end
+
+module Policy_decision__port_number__rep [@GNAT-comment:Module defining to_rep/of_rep for type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Translate_Type]
+  use Policy_decision__port_number as Policy_decision__port_number
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  function to_rep (x: Policy_decision__port_number.port_number) : int =
+    [@rac:call_id:1] (Policy_decision__port_number.port_number'int x)
+  
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Policy_decision__port_number.port_number,
+    predicate in_range = Policy_decision__port_number.in_range,
+    function to_rep = to_rep
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Policy_decision__request__rep [@GNAT-comment:Module for axiomatizing the record theory associated to type "request" defined at policy_decision.ads:15, created in Why.Gen.Records.Create_Rep_Record_Theory_If_Needed]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_decision__endpoint as Policy_decision__endpoint
+  use Policy_decision__endpoint__rep as Policy_decision__endpoint__rep
+  use Policy_decision__protocol as Policy_decision__protocol
+  use Policy_decision__protocol__rep as Policy_decision__protocol__rep
+  use Policy_decision__conn_state as Policy_decision__conn_state
+  use Policy_decision__conn_state__rep as Policy_decision__conn_state__rep
+  use Policy_decision__port_number as Policy_decision__port_number
+  use Policy_decision__port_number__rep as Policy_decision__port_number__rep
+  
+  type __split_fields = {
+                       rec__policy_decision__request__src [@model_trace:.945] [@name:Src] :
+                         Policy_decision__endpoint.endpoint;
+                       rec__policy_decision__request__dst [@name:Dst] [@model_trace:.950] :
+                         Policy_decision__endpoint.endpoint;
+                       rec__policy_decision__request__proto [@name:Proto] [@model_trace:.954] :
+                         Policy_decision__protocol.protocol;
+                       rec__policy_decision__request__dst_port [@model_trace:.958] [@name:Dst_Port] :
+                         Policy_decision__port_number.port_number;
+                       rec__policy_decision__request__state [@model_trace:.962] [@name:State] :
+                         Policy_decision__conn_state.conn_state
+                       }
+  
+  function __split_fields_rec__policy_decision__request__src__projection [@model_trace:.945] [@name:Src] (a: __split_fields) : 
+    Policy_decision__endpoint.endpoint =
+    a.rec__policy_decision__request__src
+  
+  meta "model_projection" function __split_fields_rec__policy_decision__request__src__projection
+  
+  meta "inline:no" function __split_fields_rec__policy_decision__request__src__projection
+  
+  function __split_fields_rec__policy_decision__request__dst__projection [@name:Dst] [@model_trace:.950] (a: __split_fields) : 
+    Policy_decision__endpoint.endpoint =
+    a.rec__policy_decision__request__dst
+  
+  meta "model_projection" function __split_fields_rec__policy_decision__request__dst__projection
+  
+  meta "inline:no" function __split_fields_rec__policy_decision__request__dst__projection
+  
+  function __split_fields_rec__policy_decision__request__proto__projection [@name:Proto] [@model_trace:.954] (a: __split_fields) : 
+    Policy_decision__protocol.protocol =
+    a.rec__policy_decision__request__proto
+  
+  meta "model_projection" function __split_fields_rec__policy_decision__request__proto__projection
+  
+  meta "inline:no" function __split_fields_rec__policy_decision__request__proto__projection
+  
+  function __split_fields_rec__policy_decision__request__dst_port__projection [@model_trace:.958] [@name:Dst_Port] (a: __split_fields) : 
+    Policy_decision__port_number.port_number =
+    a.rec__policy_decision__request__dst_port
+  
+  meta "model_projection" function __split_fields_rec__policy_decision__request__dst_port__projection
+  
+  meta "inline:no" function __split_fields_rec__policy_decision__request__dst_port__projection
+  
+  function __split_fields_rec__policy_decision__request__state__projection [@model_trace:.962] [@name:State] (a: __split_fields) : 
+    Policy_decision__conn_state.conn_state =
+    a.rec__policy_decision__request__state
+  
+  meta "model_projection" function __split_fields_rec__policy_decision__request__state__projection
+  
+  meta "inline:no" function __split_fields_rec__policy_decision__request__state__projection
+  
+  type __split_fields__ref = {
+                            mutable __split_fields__content : __split_fields
+                            }
+  
+  function __split_fields__ref___split_fields__content__projection (a: __split_fields__ref) : __split_fields =
+    __split_fields__content a
+  
+  meta "model_projection" function __split_fields__ref___split_fields__content__projection
+  
+  meta "inline:no" function __split_fields__ref___split_fields__content__projection
+  
+  val __split_fields__havoc (x: __split_fields__ref) : unit
+    writes { x }
+  
+  type __rep = { __split_fields : __split_fields }
+  
+  function __rep___split_fields__projection (a: __rep) : __split_fields =
+    __split_fields a
+  
+  meta "model_projection" function __rep___split_fields__projection
+  
+  meta "inline:no" function __rep___split_fields__projection
+  
+  function to_base (a: __rep) : __rep = a
+  
+  val to_base (a: __rep) : __rep
+    ensures { result = (to_base (a : __rep)) }
+  
+  function of_base (a: __rep) : __rep = a
+  
+  val of_base (a: __rep) : __rep
+    ensures { result = (of_base (a : __rep)) }
+  
+  predicate policy_decision__request__src__pred (a: __rep) = true
+  
+  val policy_decision__request__src__pred (a: __rep) : bool
+    ensures { result <-> (policy_decision__request__src__pred (a : __rep)) }
+  
+  val rec__policy_decision__request__src_ (a: __rep) : Policy_decision__endpoint.endpoint
+    requires { [@rac:call_id:2] (policy_decision__request__src__pred a) }
+    ensures { (result
+                 = ((__split_fields a).rec__policy_decision__request__src)) }
+  
+  predicate policy_decision__request__dst__pred (a: __rep) = true
+  
+  val policy_decision__request__dst__pred (a: __rep) : bool
+    ensures { result <-> (policy_decision__request__dst__pred (a : __rep)) }
+  
+  val rec__policy_decision__request__dst_ (a: __rep) : Policy_decision__endpoint.endpoint
+    requires { [@rac:call_id:3] (policy_decision__request__dst__pred a) }
+    ensures { (result
+                 = ((__split_fields a).rec__policy_decision__request__dst)) }
+  
+  predicate policy_decision__request__proto__pred (a: __rep) = true
+  
+  val policy_decision__request__proto__pred (a: __rep) : bool
+    ensures { result <-> (policy_decision__request__proto__pred (a : __rep)) }
+  
+  val rec__policy_decision__request__proto_ (a: __rep) : Policy_decision__protocol.protocol
+    requires { [@rac:call_id:4] (policy_decision__request__proto__pred a) }
+    ensures { (result
+                 = ((__split_fields a).rec__policy_decision__request__proto)) }
+  
+  predicate policy_decision__request__dst_port__pred (a: __rep) = true
+  
+  val policy_decision__request__dst_port__pred (a: __rep) : bool
+    ensures { result
+                <->
+                (policy_decision__request__dst_port__pred (a : __rep)) }
+  
+  val rec__policy_decision__request__dst_port_ (a: __rep) : Policy_decision__port_number.port_number
+    requires { [@rac:call_id:5] (policy_decision__request__dst_port__pred a)
+    }
+    ensures { (result
+                 = ((__split_fields a).rec__policy_decision__request__dst_port)) }
+  
+  predicate policy_decision__request__state__pred (a: __rep) = true
+  
+  val policy_decision__request__state__pred (a: __rep) : bool
+    ensures { result <-> (policy_decision__request__state__pred (a : __rep)) }
+  
+  val rec__policy_decision__request__state_ (a: __rep) : Policy_decision__conn_state.conn_state
+    requires { [@rac:call_id:6] (policy_decision__request__state__pred a) }
+    ensures { (result
+                 = ((__split_fields a).rec__policy_decision__request__state)) }
+  
+  function bool_eq (a: __rep) (b: __rep) : bool =
+    if ((true /\
+           (([@rac:call_id:7]
+             (Policy_decision__endpoint__rep.to_rep
+                ((__split_fields a).rec__policy_decision__request__src)))
+              = ([@rac:call_id:8]
+                 (Policy_decision__endpoint__rep.to_rep
+                    ((__split_fields b).rec__policy_decision__request__src))))) /\
+          (((([@rac:call_id:9]
+              (Policy_decision__endpoint__rep.to_rep
+                 ((__split_fields a).rec__policy_decision__request__dst)))
+               = ([@rac:call_id:10]
+                  (Policy_decision__endpoint__rep.to_rep
+                     ((__split_fields b).rec__policy_decision__request__dst)))) /\
+              (([@rac:call_id:11]
+                (Policy_decision__protocol__rep.to_rep
+                   ((__split_fields a).rec__policy_decision__request__proto)))
+                 = ([@rac:call_id:12]
+                    (Policy_decision__protocol__rep.to_rep
+                       ((__split_fields b).rec__policy_decision__request__proto))))) /\
+             ((([@rac:call_id:13]
+                (Policy_decision__port_number__rep.to_rep
+                   ((__split_fields a).rec__policy_decision__request__dst_port)))
+                 = ([@rac:call_id:14]
+                    (Policy_decision__port_number__rep.to_rep
+                       ((__split_fields b).rec__policy_decision__request__dst_port)))) /\
+                (([@rac:call_id:15]
+                  (Policy_decision__conn_state__rep.to_rep
+                     ((__split_fields a).rec__policy_decision__request__state)))
+                   = ([@rac:call_id:16]
+                      (Policy_decision__conn_state__rep.to_rep
+                         ((__split_fields b).rec__policy_decision__request__state))))))) then
+      True
+    else False
+  
+  val bool_eq (a: __rep) (b: __rep) : bool
+    ensures { result = (bool_eq (a : __rep) (b : __rep)) }
+end
+
+module Policy_decision__request [@GNAT-comment:Module for axiomatizing type "request" defined at policy_decision.ads:15, created in Gnat2Why.Types.Translate_Type]
+  use export Policy_decision__request__rep
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_decision__request__rep as Policy_decision__request__rep
+  
+  type request = __rep
+  
+  val function value__size : int
+  
+  val function object__size : int
+  
+  val function alignment : int
+  
+  axiom value__size_axiom: (([@rac:call_id:17] value__size) >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom value__size_axiom [@useraxiom], function value__size
+  
+  axiom object__size_axiom: (([@rac:call_id:18] object__size) >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom object__size_axiom [@useraxiom], function object__size
+  
+  axiom alignment_axiom: (([@rac:call_id:19] alignment) >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom alignment_axiom [@useraxiom], function alignment
+  
+  val function policy_decision__request__src__first__bit : int
+  
+  val function policy_decision__request__src__last__bit : int
+  
+  val function policy_decision__request__src__position : int
+  
+  axiom policy_decision__request__src__first__bit_axiom:
+    (([@rac:call_id:20] policy_decision__request__src__first__bit)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__src__first__bit_axiom [@useraxiom], function policy_decision__request__src__first__bit
+  
+  axiom policy_decision__request__src__last__bit_axiom:
+    (([@rac:call_id:21] policy_decision__request__src__last__bit)
+       > ([@rac:call_id:22] policy_decision__request__src__first__bit))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__src__last__bit_axiom [@useraxiom], function policy_decision__request__src__last__bit
+  
+  axiom policy_decision__request__src__position_axiom:
+    (([@rac:call_id:23] policy_decision__request__src__position)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__src__position_axiom [@useraxiom], function policy_decision__request__src__position
+  
+  val function policy_decision__request__dst__first__bit : int
+  
+  val function policy_decision__request__dst__last__bit : int
+  
+  val function policy_decision__request__dst__position : int
+  
+  axiom policy_decision__request__dst__first__bit_axiom:
+    (([@rac:call_id:24] policy_decision__request__dst__first__bit)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__dst__first__bit_axiom [@useraxiom], function policy_decision__request__dst__first__bit
+  
+  axiom policy_decision__request__dst__last__bit_axiom:
+    (([@rac:call_id:25] policy_decision__request__dst__last__bit)
+       > ([@rac:call_id:26] policy_decision__request__dst__first__bit))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__dst__last__bit_axiom [@useraxiom], function policy_decision__request__dst__last__bit
+  
+  axiom policy_decision__request__dst__position_axiom:
+    (([@rac:call_id:27] policy_decision__request__dst__position)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__dst__position_axiom [@useraxiom], function policy_decision__request__dst__position
+  
+  val function policy_decision__request__proto__first__bit : int
+  
+  val function policy_decision__request__proto__last__bit : int
+  
+  val function policy_decision__request__proto__position : int
+  
+  axiom policy_decision__request__proto__first__bit_axiom:
+    (([@rac:call_id:28] policy_decision__request__proto__first__bit)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__proto__first__bit_axiom [@useraxiom], function policy_decision__request__proto__first__bit
+  
+  axiom policy_decision__request__proto__last__bit_axiom:
+    (([@rac:call_id:29] policy_decision__request__proto__last__bit)
+       > ([@rac:call_id:30] policy_decision__request__proto__first__bit))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__proto__last__bit_axiom [@useraxiom], function policy_decision__request__proto__last__bit
+  
+  axiom policy_decision__request__proto__position_axiom:
+    (([@rac:call_id:31] policy_decision__request__proto__position)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__proto__position_axiom [@useraxiom], function policy_decision__request__proto__position
+  
+  val function policy_decision__request__dst_port__first__bit : int
+  
+  val function policy_decision__request__dst_port__last__bit : int
+  
+  val function policy_decision__request__dst_port__position : int
+  
+  axiom policy_decision__request__dst_port__first__bit_axiom:
+    (([@rac:call_id:32] policy_decision__request__dst_port__first__bit)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__dst_port__first__bit_axiom [@useraxiom], function policy_decision__request__dst_port__first__bit
+  
+  axiom policy_decision__request__dst_port__last__bit_axiom:
+    (([@rac:call_id:33] policy_decision__request__dst_port__last__bit)
+       > ([@rac:call_id:34] policy_decision__request__dst_port__first__bit))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__dst_port__last__bit_axiom [@useraxiom], function policy_decision__request__dst_port__last__bit
+  
+  axiom policy_decision__request__dst_port__position_axiom:
+    (([@rac:call_id:35] policy_decision__request__dst_port__position)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__dst_port__position_axiom [@useraxiom], function policy_decision__request__dst_port__position
+  
+  val function policy_decision__request__state__first__bit : int
+  
+  val function policy_decision__request__state__last__bit : int
+  
+  val function policy_decision__request__state__position : int
+  
+  axiom policy_decision__request__state__first__bit_axiom:
+    (([@rac:call_id:36] policy_decision__request__state__first__bit)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__state__first__bit_axiom [@useraxiom], function policy_decision__request__state__first__bit
+  
+  axiom policy_decision__request__state__last__bit_axiom:
+    (([@rac:call_id:37] policy_decision__request__state__last__bit)
+       > ([@rac:call_id:38] policy_decision__request__state__first__bit))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__state__last__bit_axiom [@useraxiom], function policy_decision__request__state__last__bit
+  
+  axiom policy_decision__request__state__position_axiom:
+    (([@rac:call_id:39] policy_decision__request__state__position)
+       >= (0 : int))
+  
+  meta "remove_unused:dependency" axiom policy_decision__request__state__position_axiom [@useraxiom], function policy_decision__request__state__position
+  
+  val function dummy : request
+  
+  type request__ref = { mutable request__content : request }
+  
+  function request__ref_request__content__projection (a: request__ref) : request =
+    a.request__content
+  
+  meta "model_projection" function request__ref_request__content__projection
+  
+  meta "inline:no" function request__ref_request__content__projection
+  
+  val request__havoc (x: request__ref) : unit
+    writes { x }
+end
+
+module Policy_decision__decide__req [@GNAT-comment:Module for defining the constant "req" defined at policy_decision.ads:44, created in Gnat2Why.Decls.Translate_Constant]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_decision__request as Policy_decision__request
+  
+  val function req [@model_projected] [@name:Req] [@model_trace:1055] [#"policy_decision.ads" 44 0 44 0] : 
+    Policy_decision__request.request
+end
+
+module Policy_decision__request___axiom [@GNAT-comment:Module giving axioms for type "request" defined at policy_decision.ads:15, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_decision__request as Policy_decision__request
+  
+  predicate dynamic_invariant (temp___expr_204: Policy_decision__request.request) (temp___is_init_200: bool) (temp___skip_constant_201: bool) (temp___do_toplevel_202: bool) (temp___do_typ_inv_203: bool) =
+    true
+  
+  val dynamic_invariant (temp___expr_204: Policy_decision__request.request) (temp___is_init_200: bool) (temp___skip_constant_201: bool) (temp___do_toplevel_202: bool) (temp___do_typ_inv_203: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_204 : Policy_decision__request.request)
+                   (temp___is_init_200 : bool)
+                   (temp___skip_constant_201 : bool)
+                   (temp___do_toplevel_202 : bool)
+                   (temp___do_typ_inv_203 : bool)) }
+end
+
+module Policy_decision__endpoint___axiom [@GNAT-comment:Module giving axioms for type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_decision__endpoint as Policy_decision__endpoint
+  
+  predicate dynamic_invariant (temp___expr_176: int) (temp___is_init_172: bool) (temp___skip_constant_173: bool) (temp___do_toplevel_174: bool) (temp___do_typ_inv_175: bool) =
+    [@rac:call_id:40]
+    (Policy_decision__endpoint.dynamic_property
+       Policy_decision__endpoint.first
+       Policy_decision__endpoint.last
+       temp___expr_176)
+  
+  val dynamic_invariant (temp___expr_176: int) (temp___is_init_172: bool) (temp___skip_constant_173: bool) (temp___do_toplevel_174: bool) (temp___do_typ_inv_175: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_176 : int)
+                   (temp___is_init_172 : bool)
+                   (temp___skip_constant_173 : bool)
+                   (temp___do_toplevel_174 : bool)
+                   (temp___do_typ_inv_175 : bool)) }
+end
+
+module Policy_decision__protocol___axiom [@GNAT-comment:Module giving axioms for type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_decision__protocol as Policy_decision__protocol
+  
+  predicate dynamic_invariant (temp___expr_183: int) (temp___is_init_179: bool) (temp___skip_constant_180: bool) (temp___do_toplevel_181: bool) (temp___do_typ_inv_182: bool) =
+    [@rac:call_id:41]
+    (Policy_decision__protocol.dynamic_property
+       Policy_decision__protocol.first
+       Policy_decision__protocol.last
+       temp___expr_183)
+  
+  val dynamic_invariant (temp___expr_183: int) (temp___is_init_179: bool) (temp___skip_constant_180: bool) (temp___do_toplevel_181: bool) (temp___do_typ_inv_182: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_183 : int)
+                   (temp___is_init_179 : bool)
+                   (temp___skip_constant_180 : bool)
+                   (temp___do_toplevel_181 : bool)
+                   (temp___do_typ_inv_182 : bool)) }
+end
+
+module Policy_decision__conn_state___axiom [@GNAT-comment:Module giving axioms for type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_decision__conn_state as Policy_decision__conn_state
+  
+  predicate dynamic_invariant (temp___expr_190: int) (temp___is_init_186: bool) (temp___skip_constant_187: bool) (temp___do_toplevel_188: bool) (temp___do_typ_inv_189: bool) =
+    [@rac:call_id:42]
+    (Policy_decision__conn_state.dynamic_property
+       Policy_decision__conn_state.first
+       Policy_decision__conn_state.last
+       temp___expr_190)
+  
+  val dynamic_invariant (temp___expr_190: int) (temp___is_init_186: bool) (temp___skip_constant_187: bool) (temp___do_toplevel_188: bool) (temp___do_typ_inv_189: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_190 : int)
+                   (temp___is_init_186 : bool)
+                   (temp___skip_constant_187 : bool)
+                   (temp___do_toplevel_188 : bool)
+                   (temp___do_typ_inv_189 : bool)) }
+end
+
+module Policy_decision__port_number___axiom [@GNAT-comment:Module giving axioms for type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_decision__port_number as Policy_decision__port_number
+  
+  predicate dynamic_invariant (temp___expr_197: int) (temp___is_init_193: bool) (temp___skip_constant_194: bool) (temp___do_toplevel_195: bool) (temp___do_typ_inv_196: bool) =
+    [@rac:call_id:43]
+    (Policy_decision__port_number.dynamic_property
+       Policy_decision__port_number.first
+       Policy_decision__port_number.last
+       temp___expr_197)
+  
+  val dynamic_invariant (temp___expr_197: int) (temp___is_init_193: bool) (temp___skip_constant_194: bool) (temp___do_toplevel_195: bool) (temp___do_typ_inv_196: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_197 : int)
+                   (temp___is_init_193 : bool)
+                   (temp___skip_constant_194 : bool)
+                   (temp___do_toplevel_195 : bool)
+                   (temp___do_typ_inv_196 : bool)) }
+end
+
+module Policy_decision__decide__subprogram_def [@GNAT-comment:Module for checking contracts and absence of run-time errors in subprogram "decide" defined at policy_decision.ads:44, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram]
+  use _gnatprove_standard.Main
+  use int.Int
+  use _gnatprove_standard.Main as Main
+  use _gnatprove_standard.Boolean as Boolean
+  use Policy_decision__request as Policy_decision__request
+  use Policy_decision__decide__req as Policy_decision__decide__req
+  use Policy_decision__endpoint as Policy_decision__endpoint
+  use Policy_decision__endpoint__rep as Policy_decision__endpoint__rep
+  use Policy_decision__protocol as Policy_decision__protocol
+  use Policy_decision__protocol__rep as Policy_decision__protocol__rep
+  use Policy_decision__conn_state as Policy_decision__conn_state
+  use Policy_decision__conn_state__rep as Policy_decision__conn_state__rep
+  use Policy_decision__port_number as Policy_decision__port_number
+  use Policy_decision__port_number__rep as Policy_decision__port_number__rep
+  use Policy_decision__request___axiom as Policy_decision__request___axiom
+  use Policy_decision__endpoint___axiom as Policy_decision__endpoint___axiom
+  use Policy_decision__protocol___axiom as Policy_decision__protocol___axiom
+  use Policy_decision__conn_state___axiom as Policy_decision__conn_state___axiom
+  use Policy_decision__port_number___axiom as Policy_decision__port_number___axiom
+  use Policy_decision__request__rep as Policy_decision__request__rep
+  
+  val policy_decision__decide__result [@model_projected] [@model_trace:1054@result] [@name:Decide] : 
+    int__ref
+  
+  let def [#"policy_decision.ads" 44 0 44 0] (__void_param : unit)
+    requires { [#"policy_decision.ads" 44 0 44 0] true }
+    ensures { [#"policy_decision.ads" 44 0 44 0]
+              [#"policy_decision.ads" 53 0 53 0]
+              [@model_vc_post]
+              [@GP_Check:0:VC_POSTCONDITION:policy_decision.ads:53:8]
+              [@GP_Shape:pragargs__if]
+              (if (not ((((((([@rac:call_id:44]
+                              (Policy_decision__conn_state__rep.to_rep
+                                 ((Policy_decision__request.__split_fields
+                                      Policy_decision__decide__req.req).
+                                    Policy_decision__request.rec__policy_decision__request__state)))
+                               = (0 : int)) /\
+                              (([@rac:call_id:45]
+                                (Policy_decision__protocol__rep.to_rep
+                                   ((Policy_decision__request.__split_fields
+                                        Policy_decision__decide__req.req).
+                                      Policy_decision__request.rec__policy_decision__request__proto)))
+                                 = (2 : int))) /\
+                             (([@rac:call_id:46]
+                               (Policy_decision__endpoint__rep.to_rep
+                                  ((Policy_decision__request.__split_fields
+                                       Policy_decision__decide__req.req).
+                                     Policy_decision__request.rec__policy_decision__request__src)))
+                                = (0 : int))) /\
+                            (([@rac:call_id:47]
+                              (Policy_decision__endpoint__rep.to_rep
+                                 ((Policy_decision__request.__split_fields
+                                      Policy_decision__decide__req.req).
+                                    Policy_decision__request.rec__policy_decision__request__dst)))
+                               = (1 : int))) /\
+                           (([@rac:call_id:48]
+                             (Policy_decision__port_number__rep.to_rep
+                                ((Policy_decision__request.__split_fields
+                                     Policy_decision__decide__req.req).
+                                   Policy_decision__request.rec__policy_decision__request__dst_port)))
+                              = (0 : int))) \/
+                          ((([@rac:call_id:49]
+                             (Policy_decision__conn_state__rep.to_rep
+                                ((Policy_decision__request.__split_fields
+                                     Policy_decision__decide__req.req).
+                                   Policy_decision__request.rec__policy_decision__request__state)))
+                              = (1 : int)) \/
+                             (([@rac:call_id:50]
+                               (Policy_decision__conn_state__rep.to_rep
+                                  ((Policy_decision__request.__split_fields
+                                       Policy_decision__decide__req.req).
+                                     Policy_decision__request.rec__policy_decision__request__state)))
+                                = (2 : int))))) then
+                 ([@GP_Pretty_Ada:1133]
+                  ((policy_decision__decide__result.int__content)
+                     = (1 : int)))
+               else ([@GP_Pretty_Ada:1320] true)) }
+  = [@vc:divergent]
+    (([@GNAT-comment:Assume dynamic invariants of inputs of the subprogram policy_decision.ads:44]
+      ());
+     assume {
+       [@rac:call_id:51]
+       (Policy_decision__request___axiom.dynamic_invariant
+          Policy_decision__decide__req.req
+          True
+          False
+          True
+          True) };
+     ([@GNAT-comment:Assume moved pointers in outputs of the subprogram policy_decision.ads:44]
+      ());
+     ([@GNAT-comment:Check for RTE in the Pre of the subprogram policy_decision.ads:44]
+      ());
+     ([@GNAT-comment:Assume Pre of the subprogram policy_decision.ads:44] ());
+     (try
+        ([#"policy_decision.adb" 5 0 5 0]
+         (if (([#"policy_decision.adb" 5 0 5 0]
+               [#"policy_decision.adb" 5 0 5 0]
+               (([@branch_id=845] Main.spark__branch).bool__content <-
+                  ((((((([@rac:call_id:52]
+                         (Policy_decision__conn_state__rep.to_rep
+                            ((Policy_decision__request.__split_fields
+                                 Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
+                          = (0 : int))
+                        &&
+                         (([@rac:call_id:53]
+                           (Policy_decision__protocol__rep.to_rep
+                              ((Policy_decision__request.__split_fields
+                                   Policy_decision__decide__req.req).
+                                 Policy_decision__request.rec__policy_decision__request__proto)))
+                            = (2 : int)))
+                       &&
+                        (([@rac:call_id:54]
+                          (Policy_decision__endpoint__rep.to_rep
+                             ((Policy_decision__request.__split_fields
+                                  Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__src)))
+                           = (0 : int)))
+                      &&
+                       (([@rac:call_id:55]
+                         (Policy_decision__endpoint__rep.to_rep
+                            ((Policy_decision__request.__split_fields
+                                 Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__dst)))
+                          = (1 : int)))
+                     &&
+                      (([@rac:call_id:56]
+                        (Policy_decision__port_number__rep.to_rep
+                           ((Policy_decision__request.__split_fields
+                                Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__dst_port)))
+                         = (0 : int)))
+                    ||
+                     ((([@rac:call_id:57]
+                        (Policy_decision__conn_state__rep.to_rep
+                           ((Policy_decision__request.__split_fields
+                                Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
+                         = (1 : int))
+                       ||
+                        (([@rac:call_id:58]
+                          (Policy_decision__conn_state__rep.to_rep
+                             ((Policy_decision__request.__split_fields
+                                  Policy_decision__decide__req.req).Policy_decision__request.rec__policy_decision__request__state)))
+                           = (2 : int))))));
+              (([@branch_id=845] Main.spark__branch).bool__content)) then
+            ([#"policy_decision.adb" 13 0 13 0]
+             (([#"policy_decision.adb" 13 0 13 0]
+               (policy_decision__decide__result.int__content <- (0 : int)));
+              ([#"policy_decision.adb" 13 0 13 0]
+               ((raise Return__exc) : unit))))
+          else
+            ([#"policy_decision.adb" 15 0 15 0]
+             (([#"policy_decision.adb" 15 0 15 0]
+               (policy_decision__decide__result.int__content <- (1 : int)));
+              ([#"policy_decision.adb" 15 0 15 0]
+               ((raise Return__exc) : unit))))));
+        (raise Return__exc)
+      with Return__exc -> ()
+      end);
+     (begin
+        ensures { true }
+        [@rac:call_id:67]
+        (let _ =
+           let _ =
+             if (not ((((((([@rac:call_id:59]
+                            (Policy_decision__conn_state__rep.to_rep
+                               ((Policy_decision__request.__split_fields
+                                    Policy_decision__decide__req.req).
+                                  Policy_decision__request.rec__policy_decision__request__state)))
+                             = (0 : int))
+                           &&
+                            (([@rac:call_id:60]
+                              (Policy_decision__protocol__rep.to_rep
+                                 ((Policy_decision__request.__split_fields
+                                      Policy_decision__decide__req.req).
+                                    Policy_decision__request.rec__policy_decision__request__proto)))
+                               = (2 : int)))
+                          &&
+                           (([@rac:call_id:61]
+                             (Policy_decision__endpoint__rep.to_rep
+                                ((Policy_decision__request.__split_fields
+                                     Policy_decision__decide__req.req).
+                                   Policy_decision__request.rec__policy_decision__request__src)))
+                              = (0 : int)))
+                         &&
+                          (([@rac:call_id:62]
+                            (Policy_decision__endpoint__rep.to_rep
+                               ((Policy_decision__request.__split_fields
+                                    Policy_decision__decide__req.req).
+                                  Policy_decision__request.rec__policy_decision__request__dst)))
+                             = (1 : int)))
+                        &&
+                         (([@rac:call_id:63]
+                           (Policy_decision__port_number__rep.to_rep
+                              ((Policy_decision__request.__split_fields
+                                   Policy_decision__decide__req.req).
+                                 Policy_decision__request.rec__policy_decision__request__dst_port)))
+                            = (0 : int)))
+                       ||
+                        ((([@rac:call_id:64]
+                           (Policy_decision__conn_state__rep.to_rep
+                              ((Policy_decision__request.__split_fields
+                                   Policy_decision__decide__req.req).
+                                 Policy_decision__request.rec__policy_decision__request__state)))
+                            = (1 : int))
+                          ||
+                           (([@rac:call_id:65]
+                             (Policy_decision__conn_state__rep.to_rep
+                                ((Policy_decision__request.__split_fields
+                                     Policy_decision__decide__req.req).
+                                   Policy_decision__request.rec__policy_decision__request__state)))
+                              = (2 : int))))) then
+               ((policy_decision__decide__result.int__content) = (1 : int))
+             else ([@rac:call_id:66] (Boolean.of_int (1 : int))) in
+           () in
+         ())
+      end);
+     (policy_decision__decide__result.int__content))
+end

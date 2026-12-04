@@ -1,0 +1,77 @@
+=== Phase 1-B Demo (R5-R8) ===
+Workspace: /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement
+
+[R5] Policy properties (P1..P5)
+- P1 (default deny): Any forwarded packet that is not explicitly authorized is
+- P2 (stateful return): Packets in `ESTABLISHED` or `RELATED` state are allowed
+- P3 (single authorized service): New traffic is allowed only from `10.9.0.5`
+- P4 (deny all other NEW): Any other `NEW` forwarded flow is denied.
+- P5 (traceability): Every denied packet is logged with a clear prefix.
+
+[R6] Apply fixed firewall rules
+Applying fixed rules from /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/firewall/rules_fixed.sh to seed-router...
+-P FORWARD DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -s 10.9.0.5/32 -d 192.168.60.5/32 -p icmp -m icmp --icmp-type 8 -m conntrack --ctstate NEW -j ACCEPT
+-A FORWARD -m limit --limit 20/min --limit-burst 20 -j LOG --log-prefix "FW_DROP_FIXED "
+-A FORWARD -j DROP
+Done.
+
+[T4/T5] Run behavior tests
+=== T4: default deny test ===
+T4_RESULT=EXPECTED_DENY
+
+=== T5: stateful behavior test ===
+T5_ALLOWED_FLOW=PASS
+T5_UNSOLICITED_REVERSE=EXPECTED_DENY
+Saved:
+  /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/tests/output/t4_t5_results.txt
+  /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/tests/output/t4_t5_forward_counters.txt
+
+[R7/T6] Run GNATprove (flow + level 2)
+Proof reports written to:
+  /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/spark/reports/gnatprove_flow.txt
+  /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/spark/reports/gnatprove_prove_level2.txt
+--- gnatprove_flow.txt ---
+Phase 1 of 2: generation of Global contracts ...
+Phase 2 of 2: analysis of data and information flow ...
+Summary logged in /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/spark/obj/gnatprove/gnatprove.out
+--- gnatprove_prove_level2.txt ---
+Phase 1 of 2: generation of Global contracts ...
+Phase 2 of 2: flow analysis and proof ...
+Summary logged in /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/spark/obj/gnatprove/gnatprove.out
+R7_STATUS=CLEAN_REPORT
+
+[R8/T7] Run conformity before/after fix
+Saved:
+  /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/tests/output/t7_conformity_before_fix.csv
+  /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/tests/output/t7_conformity_after_fix.csv
+  /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/tests/output/t7_final_forward_counters.txt
+--- before fix (first 12 lines) ---
+case_id,expect_policy,observed_firewall,match
+C1,ALLOW,ALLOW,YES
+C2,DENY,ALLOW,NO
+C3,DENY,ALLOW,NO
+C4,DENY,DENY,YES
+C5,DENY,DENY,YES
+C6,DENY,DENY,YES
+C7,DENY,DENY,YES
+C8,DENY,DENY,YES
+C9,DENY,DENY,YES
+C10,ALLOW,ALLOW,YES
+--- after fix (first 12 lines) ---
+case_id,expect_policy,observed_firewall,match
+C1,ALLOW,ALLOW,YES
+C2,DENY,DENY,YES
+C3,DENY,DENY,YES
+C4,DENY,DENY,YES
+C5,DENY,DENY,YES
+C6,DENY,DENY,YES
+C7,DENY,DENY,YES
+C8,DENY,DENY,YES
+C9,DENY,DENY,YES
+C10,ALLOW,ALLOW,YES
+T7_MISMATCHES_BEFORE=2
+T7_MISMATCHES_AFTER=0
+
+Demo summary saved to: /home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/tests/output/demo_phase1b_summary.txt

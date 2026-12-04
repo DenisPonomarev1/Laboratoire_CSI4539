@@ -1,0 +1,6 @@
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        1    84 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2        1    84 ACCEPT     icmp --  *      *       10.9.0.5             192.168.60.5         icmptype 8 ctstate NEW
+3        2   168 LOG        all  --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 20/min burst 20 LOG flags 0 level 4 prefix "FW_DROP_FIXED "
+4        2   168 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           

@@ -1,0 +1,6 @@
+=== T4: default deny test ===
+T4_RESULT=EXPECTED_DENY
+
+=== T5: stateful behavior test ===
+T5_ALLOWED_FLOW=PASS
+T5_UNSOLICITED_REVERSE=EXPECTED_DENY

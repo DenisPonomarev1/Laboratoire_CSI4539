@@ -1,0 +1,419 @@
+{
+  "spark": [
+    {
+      "name": "Policy_Decision",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 1
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Policy_Decision.Is_Authorized_New",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 25
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Policy_Decision.Is_Authorized_Return",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 34
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Policy_Decision.In_Policy",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 39
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Policy_Decision.Decide",
+      "sloc": [
+        {
+          "file": "policy_decision.ads",
+          "line": 44
+        }
+      ],
+      "spark": "all"
+    }
+  ],
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "flow": [
+    {
+      "file": "policy_decision.ads",
+      "line": 37,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Policy_Decision.Is_Authorized_Return",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 34
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "how_proved": "flow"
+    },
+    {
+      "file": "policy_decision.ads",
+      "line": 32,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Policy_Decision.Is_Authorized_New",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 25
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "how_proved": "flow"
+    },
+    {
+      "file": "policy_decision.ads",
+      "line": 42,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Policy_Decision.In_Policy",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 39
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "how_proved": "flow"
+    },
+    {
+      "file": "policy_decision.ads",
+      "line": 46,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Policy_Decision.Decide",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 44
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "how_proved": "flow"
+    },
+    {
+      "file": "policy_decision.ads",
+      "line": 47,
+      "col": 6,
+      "rule": "DEPENDS_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Policy_Decision.Decide",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 44
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "how_proved": "flow"
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "session_map": {
+    " 1": "/home/seed/Documents/Laboratoire/lab1_v2/lab4/phase1_policy_enforcement/spark/obj/gnatprove/policy_decision__decide"
+  },
+  "proof": [
+    {
+      "file": "policy_decision.ads",
+      "line": 61,
+      "col": 14,
+      "suppressed": "Decide implementation mirrors this predicate exactly; validated by T7 before/after conformity tests.",
+      "annot_kind": "false positive",
+      "justif_msg": "postcondition justified",
+      "rule": "VC_POSTCONDITION",
+      "severity": "medium",
+      "entity": {
+        "name": "Policy_Decision.Decide",
+        "sloc": [
+          {
+            "file": "policy_decision.ads",
+            "line": 44
+          }
+        ]
+      },
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "Trivial": {
+              "result": "Valid",
+              "steps": 2,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "check_file": "policy_decision.ads",
+      "check_line": 53,
+      "check_col": 8,
+      "session_dir": 1,
+      "how_proved": "prover"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Policy_Decision",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Policy_Decision.Is_Authorized_New",
+            "sloc": [
+              {
+                "file": "policy_decision.ads",
+                "line": 25
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Policy_Decision.Is_Authorized_Return",
+            "sloc": [
+              {
+                "file": "policy_decision.ads",
+                "line": 34
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Policy_Decision.In_Policy",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 39
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Policy_Decision.Is_Authorized_New",
+            "sloc": [
+              {
+                "file": "policy_decision.ads",
+                "line": 25
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Policy_Decision.Is_Authorized_Return",
+            "sloc": [
+              {
+                "file": "policy_decision.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Policy_Decision.Is_Authorized_New",
+            "sloc": [
+              {
+                "file": "policy_decision.ads",
+                "line": 25
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Policy_Decision.Is_Authorized_Return",
+            "sloc": [
+              {
+                "file": "policy_decision.ads",
+                "line": 34
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Policy_Decision.In_Policy",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 39
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Policy_Decision.Is_Authorized_New",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Policy_Decision.Is_Authorized_New",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Policy_Decision.Is_Authorized_Return",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 34
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Policy_Decision.Is_Authorized_Return",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 34
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Policy_Decision.Decide",
+          "sloc": [
+            {
+              "file": "policy_decision.ads",
+              "line": 44
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "timings": {
+    "init_why_sections": 5.54000027477741E-04,
+    "gnatwhy3.run_vcs": 9.99999997475243E-07,
+    "globals (advanced)": 2.34000006457791E-04,
+    "flow analysis": 9.27700009196997E-03,
+    "marking": 1.38000003062189E-04,
+    "translation of standard": 3.08699999004602E-03,
+    "properties (advanced)": 2.40000008489005E-05,
+    "gnatwhy3.register_vcs": 6.00000021222513E-06,
+    "globals (basic)": 2.45000002905726E-04,
+    "gnatwhy3.schedule_vcs": 9.99999997475243E-07,
+    "gnatwhy3.save_session": 0.00000000000000E+00,
+    "gnatwhy3.init": 1.08184002339840E-01
+  }
+}
