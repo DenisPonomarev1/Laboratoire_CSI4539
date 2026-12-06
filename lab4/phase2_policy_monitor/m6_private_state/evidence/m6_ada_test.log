@@ -1,0 +1,9 @@
+PASS: baseline initialized
+PASS: tightened initialized
+PASS: baseline allows operator block
+PASS: tightened denies operator block
+PASS: baseline request counter
+PASS: tightened request counter
+PASS: baseline last decision
+PASS: tightened last decision
+M6 two-instance test passed.

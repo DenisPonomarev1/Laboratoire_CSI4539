@@ -1,0 +1,26 @@
+[GENERATED OBJECT FILE]
+b__m6_two_instances_test.o
+[PROJECT FILES]
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/m6_private_state.gpr
+20261206222711
+[BOUND OBJECT FILES]
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/policy_decision.o
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/validator.o
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/policy_monitor.o
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/monitor_instance.o
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/m6_two_instances_test.o
+[GENERATED SOURCE FILES]
+b__m6_two_instances_test.ads
+b__m6_two_instances_test.adb
+b__m6_two_instances_test.ali
+[RESULTING OPTIONS]
+-L/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/
+-L/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/
+-L/usr/lib/gcc/x86_64-linux-gnu/9/adalib/
+-shared
+-shared-libgcc
+-lgnat-9
+-ldl
+[RUN PATH OPTION]
+/usr/lib/gcc/x86_64-linux-gnu/9/adalib/
+/usr/lib

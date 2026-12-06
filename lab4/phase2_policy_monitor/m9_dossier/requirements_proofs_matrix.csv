@@ -1,0 +1,6 @@
+requirement,acceptance_focus,artifact,verification,evidence_path,status
+M6,private-state package and C comparison,Monitor_Instance package,Ada and C two-instance tests,m6_private_state/evidence/m6_ada_test.log; m6_private_state/evidence/m6_c_test.log,implemented
+M7,replay >=30 dangerous inputs and refusal checks,Python/C harness + corpus,replay scripts,m7_harness/evidence/m7_python_replay.csv; m7_harness/evidence/m7_c_replay.csv,partial
+M7,saturate audit queue and rate limiter,saturation tests,saturation script,m7_harness/evidence/m7_saturation_status.txt,blocked_waiting_M3_M4
+M8,linux/windows build prove run comparison,portage table + linux baseline,collect_linux_baseline.sh,m8_portage/evidence/linux_baseline.md; m8_portage/M8_PORTABILITY_TABLE.md,partial
+M9,requirement sheets and team process records,dossier templates,manual completion,m9_dossier/requirement_sheets/*.md; m9_dossier/team_coordination_template.md,in_progress

@@ -1,0 +1,6 @@
+policy_decision.ads:32:06: info: data dependencies proved
+policy_decision.ads:37:06: info: data dependencies proved
+policy_decision.ads:42:06: info: data dependencies proved
+policy_decision.ads:46:07: info: data dependencies proved
+policy_decision.ads:47:07: info: flow dependencies proved
+policy_decision.ads:49:10: info: postcondition proved

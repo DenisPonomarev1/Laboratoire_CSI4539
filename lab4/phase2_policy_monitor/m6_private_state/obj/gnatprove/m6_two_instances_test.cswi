@@ -1,0 +1,10 @@
+20261206222949
+-c
+-x
+ada
+-gnatA
+-gnata
+-O0
+-g
+-gnatc
+-gnates=/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/gnatprove/19af2049.tmp

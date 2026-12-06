@@ -1,0 +1,14 @@
+project M7_Harness is
+   for Main use ("monitor_cli.adb");
+   for Source_Dirs use
+     ("src",
+      "../src",
+      "../../phase1_policy_enforcement/spark/src",
+      "../../../lab3/validator_for_lab5/src");
+   for Object_Dir use "obj";
+   for Exec_Dir use "bin";
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnata", "-O0", "-g");
+   end Compiler;
+end M7_Harness;

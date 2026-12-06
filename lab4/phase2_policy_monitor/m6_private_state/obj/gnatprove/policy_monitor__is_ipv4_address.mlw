@@ -1,0 +1,1096 @@
+module Standard__integer [@GNAT-comment:Module for axiomatizing type "integer", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type integer = <range -2147483648 2147483647>
+  
+  val function first : int
+    ensures { result = ((- 2147483648) : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = integer,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type integer__ref = { mutable integer__content : integer }
+  
+  function integer__ref_integer__content__projection (a: integer__ref) : integer =
+    a.integer__content
+  
+  meta "model_projection" function integer__ref_integer__content__projection
+  
+  meta "inline:no" function integer__ref_integer__content__projection
+  
+  val integer__havoc (x: integer__ref) : unit
+    writes { x }
+end
+
+module Standard__natural [@GNAT-comment:Module for axiomatizing type "natural", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type natural = <range 0 2147483647>
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = natural,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type natural__ref = { mutable natural__content : natural }
+  
+  function natural__ref_natural__content__projection (a: natural__ref) : natural =
+    a.natural__content
+  
+  meta "model_projection" function natural__ref_natural__content__projection
+  
+  meta "inline:no" function natural__ref_natural__content__projection
+  
+  val natural__havoc (x: natural__ref) : unit
+    writes { x }
+end
+
+module Standard__natural___axiom [@GNAT-comment:Module giving axioms for type "natural", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__natural as Standard__natural
+  
+  predicate dynamic_invariant (temp___expr_46: int) (temp___is_init_42: bool) (temp___skip_constant_43: bool) (temp___do_toplevel_44: bool) (temp___do_typ_inv_45: bool) =
+    [@rac:call_id:1]
+    (Standard__natural.dynamic_property
+       Standard__natural.first
+       Standard__natural.last
+       temp___expr_46)
+  
+  val dynamic_invariant (temp___expr_46: int) (temp___is_init_42: bool) (temp___skip_constant_43: bool) (temp___do_toplevel_44: bool) (temp___do_typ_inv_45: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_46 : int)
+                   (temp___is_init_42 : bool)
+                   (temp___skip_constant_43 : bool)
+                   (temp___do_toplevel_44 : bool)
+                   (temp___do_typ_inv_45 : bool)) }
+end
+
+module Standard__character [@GNAT-comment:Module for axiomatizing type "character", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type character
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (255 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = character,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type character__ref = { mutable character__content : character }
+  
+  function character__ref_character__content__projection (a: character__ref) : character =
+    a.character__content
+  
+  meta "model_projection" function character__ref_character__content__projection
+  
+  meta "inline:no" function character__ref_character__content__projection
+  
+  val character__havoc (x: character__ref) : unit
+    writes { x }
+end
+
+module Standard__character__rep [@GNAT-comment:Module defining to_rep/of_rep for type "character", created in Gnat2Why.Types.Translate_Type]
+  use Standard__character as Standard__character
+  use _gnatprove_standard.Main
+  use int.Int
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Standard__character.character,
+    predicate in_range = Standard__character.in_range
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Array__Int__Standard__character [@GNAT-comment:Module for axiomatizing the array theory associated to type "string", created in Why.Gen.Arrays.Create_Rep_Array_Theory]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  
+  function index_I1_one : int = 1 : int
+  
+  type component_type = Standard__character.character
+  
+  clone export _gnatprove_standard.Array__1 with
+    axiom .,
+    type I1.t = int,
+    predicate I1.le = Int.( <= ),
+    predicate I1.lt = Int.( < ),
+    predicate I1.gt = Int.( > ),
+    function I1.add = Int.( + ),
+    function I1.sub = Int.( - ),
+    function I1.one = index_I1_one,
+    type component_type = component_type
+  
+  function bool_eq (a: map) (a__first: int) (a__last: int) (b: map) (b__first: int) (b__last: int) : bool =
+    ((if (a__first <= a__last) then
+        ((b__first <= b__last) /\
+           (([@rac:call_id:2] (a__last - a__first))
+              = ([@rac:call_id:3] (b__last - b__first))))
+      else (b__first > b__last)) /\
+       (forall temp___idx_105 : int.
+          if ((a__first <= temp___idx_105) /\ (temp___idx_105 <= a__last)) then
+            (([@rac:call_id:5]
+              (Standard__character__rep.to_rep
+                 ([@rac:call_id:4] (get a temp___idx_105))))
+               = ([@rac:call_id:9]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:8]
+                      (get
+                         b
+                         ([@rac:call_id:7]
+                          (([@rac:call_id:6] (b__first - a__first))
+                             + temp___idx_105)))))))
+          else true))
+  
+  val bool_eq (a: map) (a__first: int) (a__last: int) (b: map) (b__first: int) (b__last: int) : 
+    bool
+    ensures { result
+      =
+      (bool_eq
+         (a : map)
+         (a__first : int)
+         (a__last : int)
+         (b : map)
+         (b__first : int)
+         (b__last : int)) }
+  
+  axiom bool_eq_rev:
+    forall a : map, b : map.
+      forall a__first : int, a__last : int, b__first : int, b__last : int.
+        ((([@rac:call_id:10] (bool_eq b b__first b__last a a__first a__last))
+            = True) ->
+           ((if (a__first <= a__last) then
+               ((b__first <= b__last) /\
+                  (([@rac:call_id:11] (a__last - a__first))
+                     = ([@rac:call_id:12] (b__last - b__first))))
+             else (b__first > b__last)) /\
+              (forall temp___idx_105 : int.
+                 if ((a__first <= temp___idx_105) /\
+                       (temp___idx_105 <= a__last)) then
+                   (([@rac:call_id:14]
+                     (Standard__character__rep.to_rep
+                        ([@rac:call_id:13] (get a temp___idx_105))))
+                      = ([@rac:call_id:18]
+                         (Standard__character__rep.to_rep
+                            ([@rac:call_id:17]
+                             (get
+                                b
+                                ([@rac:call_id:16]
+                                 (([@rac:call_id:15] (b__first - a__first))
+                                    + temp___idx_105)))))))
+                 else true)))
+  
+  meta "remove_unused:dependency" axiom bool_eq_rev [@useraxiom], function bool_eq
+end
+
+module Standard__positive [@GNAT-comment:Module for axiomatizing type "positive", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type positive = <range 1 2147483647>
+  
+  val function first : int
+    ensures { result = (1 : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = positive,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type positive__ref = { mutable positive__content : positive }
+  
+  function positive__ref_positive__content__projection (a: positive__ref) : positive =
+    a.positive__content
+  
+  meta "model_projection" function positive__ref_positive__content__projection
+  
+  meta "inline:no" function positive__ref_positive__content__projection
+  
+  val positive__havoc (x: positive__ref) : unit
+    writes { x }
+end
+
+module Standard__integer__rep [@GNAT-comment:Module defining to_rep/of_rep for type "integer", created in Gnat2Why.Types.Translate_Type]
+  use Standard__integer as Standard__integer
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  function to_rep (x: Standard__integer.integer) : int =
+    [@rac:call_id:19] (Standard__integer.integer'int x)
+  
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Standard__integer.integer,
+    predicate in_range = Standard__integer.in_range,
+    function to_rep = to_rep
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Standard__string [@GNAT-comment:Module for axiomatizing type "string", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__integer as Standard__integer
+  use Standard__positive as Standard__positive
+  use Standard__character as Standard__character
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  use Standard__integer__rep as Standard__integer__rep
+  
+  type component_type = Standard__character.character
+  
+  function index_1_id (x: int) : int = x
+  
+  clone export ada__model.Unconstr_Array with
+    axiom .,
+    type map = Array__Int__Standard__character.map,
+    function array_bool_eq = Array__Int__Standard__character.bool_eq,
+    type index_base_type = Standard__integer.integer,
+    type index_rep_type = int,
+    function to_rep = Standard__integer__rep.to_rep,
+    function rep_to_int = index_1_id,
+    predicate in_range_base = Standard__integer.in_range,
+    predicate index_dynamic_property = Standard__positive.dynamic_property,
+    predicate index_rep_le = Int.( <= )
+  
+  type string__ = __t
+  
+  meta "model_projection" function to_array
+  
+  meta "inline:no" function to_array
+  
+  meta "model_projection" function first
+  
+  meta "inline:no" function first
+  
+  meta "model_projection" function last
+  
+  meta "inline:no" function last
+  
+  type string____ref = { mutable string____content : string__ }
+  
+  function string____ref_string____content__projection (a: string____ref) : string__ =
+    a.string____content
+  
+  meta "model_projection" function string____ref_string____content__projection
+  
+  meta "inline:no" function string____ref_string____content__projection
+  
+  val string____havoc (x: string____ref) : unit
+    writes { x }
+end
+
+module Standard__string___axiom [@GNAT-comment:Module giving axioms for type "string", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__positive as Standard__positive
+  use Standard__string as Standard__string
+  
+  predicate dynamic_invariant (temp___expr_110: Standard__string.string__) (temp___is_init_106: bool) (temp___skip_constant_107: bool) (temp___do_toplevel_108: bool) (temp___do_typ_inv_109: bool) =
+    if (temp___skip_constant_107 = True) then true
+    else
+      ([@rac:call_id:22]
+       (Standard__string.dynamic_property
+          Standard__positive.first
+          Standard__positive.last
+          ([@rac:call_id:20] (Standard__string.first temp___expr_110))
+          ([@rac:call_id:21] (Standard__string.last temp___expr_110))))
+  
+  val dynamic_invariant (temp___expr_110: Standard__string.string__) (temp___is_init_106: bool) (temp___skip_constant_107: bool) (temp___do_toplevel_108: bool) (temp___do_typ_inv_109: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_110 : Standard__string.string__)
+                   (temp___is_init_106 : bool)
+                   (temp___skip_constant_107 : bool)
+                   (temp___do_toplevel_108 : bool)
+                   (temp___do_typ_inv_109 : bool)) }
+end
+
+module Policy_monitor__is_ipv4_address__address [@GNAT-comment:Module for defining the constant "address" defined at policy_monitor.adb:4, created in Gnat2Why.Decls.Translate_Constant]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  val function address [@model_projected] [@model_trace:2234] [@name:Address] [#"policy_monitor.adb" 4 0 4 0] : 
+    Standard__string.string__
+end
+
+module Policy_monitor__is_ipv4_address__octet_count [@GNAT-comment:Module for defining a ref holding the value of variable "octet_count" defined at policy_monitor.adb:5, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val octet_count [@model_projected] [@model_trace:845] [@name:Octet_Count] [#"policy_monitor.adb" 5 0 5 0] : 
+    int__ref
+end
+
+module Policy_monitor__is_ipv4_address__digit_count [@GNAT-comment:Module for defining a ref holding the value of variable "digit_count" defined at policy_monitor.adb:6, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val digit_count [@name:Digit_Count] [@model_trace:855] [@model_projected] [#"policy_monitor.adb" 6 0 6 0] : 
+    int__ref
+end
+
+module Policy_monitor__is_ipv4_address__octet_value [@GNAT-comment:Module for defining a ref holding the value of variable "octet_value" defined at policy_monitor.adb:7, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val octet_value [@name:Octet_Value] [@model_projected] [@model_trace:864] [#"policy_monitor.adb" 7 0 7 0] : 
+    int__ref
+end
+
+module Policy_monitor__is_ipv4_address__L_1__i [@GNAT-comment:Module for defining a ref holding the value of variable "i" defined at policy_monitor.adb:13, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val i [@model_projected] [@model_trace:883] [@name:I] [#"policy_monitor.adb" 13 0 13 0] : 
+    int__ref
+end
+
+module Policy_monitor__is_ipv4_address__B_2__digit [@GNAT-comment:Module for defining the constant "digit" defined at policy_monitor.adb:22, created in Gnat2Why.Decls.Translate_Constant]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val function digit [@name:Digit] [@model_trace:913] [#"policy_monitor.adb" 22 0 22 0] : 
+    int
+end
+
+module Policy_monitor__is_ipv4_address__Toctet_countS [@GNAT-comment:Module for axiomatizing type "Toctet_countS" defined at policy_monitor.adb:5, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type toctet_countS = <range 0 3>
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (3 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = toctet_countS,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type toctet_countS__ref = {
+                           mutable toctet_countS__content : toctet_countS
+                           }
+  
+  function toctet_countS__ref_toctet_countS__content__projection (a: toctet_countS__ref) : toctet_countS =
+    a.toctet_countS__content
+  
+  meta "model_projection" function toctet_countS__ref_toctet_countS__content__projection
+  
+  meta "inline:no" function toctet_countS__ref_toctet_countS__content__projection
+  
+  val toctet_countS__havoc (x: toctet_countS__ref) : unit
+    writes { x }
+end
+
+module Policy_monitor__is_ipv4_address__Toctet_countS___axiom [@GNAT-comment:Module giving axioms for type "Toctet_countS" defined at policy_monitor.adb:5, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_monitor__is_ipv4_address__Toctet_countS as Policy_monitor__is_ipv4_address__Toctet_countS
+  
+  predicate dynamic_invariant (temp___expr_274: int) (temp___is_init_270: bool) (temp___skip_constant_271: bool) (temp___do_toplevel_272: bool) (temp___do_typ_inv_273: bool) =
+    [@rac:call_id:23]
+    (Policy_monitor__is_ipv4_address__Toctet_countS.dynamic_property
+       Policy_monitor__is_ipv4_address__Toctet_countS.first
+       Policy_monitor__is_ipv4_address__Toctet_countS.last
+       temp___expr_274)
+  
+  val dynamic_invariant (temp___expr_274: int) (temp___is_init_270: bool) (temp___skip_constant_271: bool) (temp___do_toplevel_272: bool) (temp___do_typ_inv_273: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_274 : int)
+                   (temp___is_init_270 : bool)
+                   (temp___skip_constant_271 : bool)
+                   (temp___do_toplevel_272 : bool)
+                   (temp___do_typ_inv_273 : bool)) }
+end
+
+module Policy_monitor__is_ipv4_address__Tdigit_countS [@GNAT-comment:Module for axiomatizing type "Tdigit_countS" defined at policy_monitor.adb:6, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type tdigit_countS = <range 0 3>
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (3 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = tdigit_countS,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type tdigit_countS__ref = {
+                           mutable tdigit_countS__content : tdigit_countS
+                           }
+  
+  function tdigit_countS__ref_tdigit_countS__content__projection (a: tdigit_countS__ref) : tdigit_countS =
+    a.tdigit_countS__content
+  
+  meta "model_projection" function tdigit_countS__ref_tdigit_countS__content__projection
+  
+  meta "inline:no" function tdigit_countS__ref_tdigit_countS__content__projection
+  
+  val tdigit_countS__havoc (x: tdigit_countS__ref) : unit
+    writes { x }
+end
+
+module Policy_monitor__is_ipv4_address__Tdigit_countS___axiom [@GNAT-comment:Module giving axioms for type "Tdigit_countS" defined at policy_monitor.adb:6, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_monitor__is_ipv4_address__Tdigit_countS as Policy_monitor__is_ipv4_address__Tdigit_countS
+  
+  predicate dynamic_invariant (temp___expr_281: int) (temp___is_init_277: bool) (temp___skip_constant_278: bool) (temp___do_toplevel_279: bool) (temp___do_typ_inv_280: bool) =
+    [@rac:call_id:24]
+    (Policy_monitor__is_ipv4_address__Tdigit_countS.dynamic_property
+       Policy_monitor__is_ipv4_address__Tdigit_countS.first
+       Policy_monitor__is_ipv4_address__Tdigit_countS.last
+       temp___expr_281)
+  
+  val dynamic_invariant (temp___expr_281: int) (temp___is_init_277: bool) (temp___skip_constant_278: bool) (temp___do_toplevel_279: bool) (temp___do_typ_inv_280: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_281 : int)
+                   (temp___is_init_277 : bool)
+                   (temp___skip_constant_278 : bool)
+                   (temp___do_toplevel_279 : bool)
+                   (temp___do_typ_inv_280 : bool)) }
+end
+
+module Policy_monitor__is_ipv4_address__Toctet_valueS [@GNAT-comment:Module for axiomatizing type "Toctet_valueS" defined at policy_monitor.adb:7, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type toctet_valueS = <range 0 255>
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (255 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = toctet_valueS,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type toctet_valueS__ref = {
+                           mutable toctet_valueS__content : toctet_valueS
+                           }
+  
+  function toctet_valueS__ref_toctet_valueS__content__projection (a: toctet_valueS__ref) : toctet_valueS =
+    a.toctet_valueS__content
+  
+  meta "model_projection" function toctet_valueS__ref_toctet_valueS__content__projection
+  
+  meta "inline:no" function toctet_valueS__ref_toctet_valueS__content__projection
+  
+  val toctet_valueS__havoc (x: toctet_valueS__ref) : unit
+    writes { x }
+end
+
+module Policy_monitor__is_ipv4_address__Toctet_valueS___axiom [@GNAT-comment:Module giving axioms for type "Toctet_valueS" defined at policy_monitor.adb:7, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_monitor__is_ipv4_address__Toctet_valueS as Policy_monitor__is_ipv4_address__Toctet_valueS
+  
+  predicate dynamic_invariant (temp___expr_288: int) (temp___is_init_284: bool) (temp___skip_constant_285: bool) (temp___do_toplevel_286: bool) (temp___do_typ_inv_287: bool) =
+    [@rac:call_id:25]
+    (Policy_monitor__is_ipv4_address__Toctet_valueS.dynamic_property
+       Policy_monitor__is_ipv4_address__Toctet_valueS.first
+       Policy_monitor__is_ipv4_address__Toctet_valueS.last
+       temp___expr_288)
+  
+  val dynamic_invariant (temp___expr_288: int) (temp___is_init_284: bool) (temp___skip_constant_285: bool) (temp___do_toplevel_286: bool) (temp___do_typ_inv_287: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_288 : int)
+                   (temp___is_init_284 : bool)
+                   (temp___skip_constant_285 : bool)
+                   (temp___do_toplevel_286 : bool)
+                   (temp___do_typ_inv_287 : bool)) }
+end
+
+module Policy_monitor__is_ipv4_address__L_1 [@GNAT-comment:Module for defining the loop exit exception for the loop "L_1" defined at policy_monitor.adb:13, created in Gnat2Why.Decls.Translate_Loop_Entity]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  exception L_1
+end
+
+module Standard__positive___axiom [@GNAT-comment:Module giving axioms for type "positive", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__positive as Standard__positive
+  
+  predicate dynamic_invariant (temp___expr_53: int) (temp___is_init_49: bool) (temp___skip_constant_50: bool) (temp___do_toplevel_51: bool) (temp___do_typ_inv_52: bool) =
+    [@rac:call_id:26]
+    (Standard__positive.dynamic_property
+       Standard__positive.first
+       Standard__positive.last
+       temp___expr_53)
+  
+  val dynamic_invariant (temp___expr_53: int) (temp___is_init_49: bool) (temp___skip_constant_50: bool) (temp___do_toplevel_51: bool) (temp___do_typ_inv_52: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_53 : int)
+                   (temp___is_init_49 : bool)
+                   (temp___skip_constant_50 : bool)
+                   (temp___do_toplevel_51 : bool)
+                   (temp___do_typ_inv_52 : bool)) }
+end
+
+module Standard__character___axiom [@GNAT-comment:Module giving axioms for type "character", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  
+  predicate dynamic_invariant (temp___expr_88: int) (temp___is_init_84: bool) (temp___skip_constant_85: bool) (temp___do_toplevel_86: bool) (temp___do_typ_inv_87: bool) =
+    [@rac:call_id:27]
+    (Standard__character.dynamic_property
+       Standard__character.first
+       Standard__character.last
+       temp___expr_88)
+  
+  val dynamic_invariant (temp___expr_88: int) (temp___is_init_84: bool) (temp___skip_constant_85: bool) (temp___do_toplevel_86: bool) (temp___do_typ_inv_87: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_88 : int)
+                   (temp___is_init_84 : bool)
+                   (temp___skip_constant_85 : bool)
+                   (temp___do_toplevel_86 : bool)
+                   (temp___do_typ_inv_87 : bool)) }
+end
+
+module Policy_monitor__is_ipv4_address__B_2__digit___axiom [@GNAT-comment:Module for defining the value of constant "digit" defined at policy_monitor.adb:22, created in Gnat2Why.Decls.Translate_Constant_Value]
+  use _gnatprove_standard.Main
+  use int.Int
+end
+
+module Policy_monitor__is_ipv4_address__subprogram_def [@GNAT-comment:Module for checking contracts and absence of run-time errors in subprogram "is_ipv4_address" defined at policy_monitor.adb:4, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram]
+  use _gnatprove_standard.Main
+  use int.Int
+  use _gnatprove_standard.Main as Main
+  use _gnatprove_standard.Boolean as Boolean
+  use Standard__integer as Standard__integer
+  use Standard__natural as Standard__natural
+  use Standard__natural___axiom as Standard__natural___axiom
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  use Standard__string as Standard__string
+  use Standard__string___axiom as Standard__string___axiom
+  use Policy_monitor__is_ipv4_address__address as Policy_monitor__is_ipv4_address__address
+  use Policy_monitor__is_ipv4_address__octet_count as Policy_monitor__is_ipv4_address__octet_count
+  use Policy_monitor__is_ipv4_address__digit_count as Policy_monitor__is_ipv4_address__digit_count
+  use Policy_monitor__is_ipv4_address__octet_value as Policy_monitor__is_ipv4_address__octet_value
+  use Policy_monitor__is_ipv4_address__L_1__i as Policy_monitor__is_ipv4_address__L_1__i
+  use Policy_monitor__is_ipv4_address__B_2__digit as Policy_monitor__is_ipv4_address__B_2__digit
+  use Policy_monitor__is_ipv4_address__Toctet_countS as Policy_monitor__is_ipv4_address__Toctet_countS
+  use Policy_monitor__is_ipv4_address__Toctet_countS___axiom as Policy_monitor__is_ipv4_address__Toctet_countS___axiom
+  use Policy_monitor__is_ipv4_address__Tdigit_countS as Policy_monitor__is_ipv4_address__Tdigit_countS
+  use Policy_monitor__is_ipv4_address__Tdigit_countS___axiom as Policy_monitor__is_ipv4_address__Tdigit_countS___axiom
+  use Policy_monitor__is_ipv4_address__Toctet_valueS as Policy_monitor__is_ipv4_address__Toctet_valueS
+  use Policy_monitor__is_ipv4_address__Toctet_valueS___axiom as Policy_monitor__is_ipv4_address__Toctet_valueS___axiom
+  use Policy_monitor__is_ipv4_address__L_1 as Policy_monitor__is_ipv4_address__L_1
+  use Standard__positive as Standard__positive
+  use Standard__positive___axiom as Standard__positive___axiom
+  use Standard__character___axiom as Standard__character___axiom
+  use Standard__integer__rep as Standard__integer__rep
+  use Policy_monitor__is_ipv4_address__B_2__digit___axiom as Policy_monitor__is_ipv4_address__B_2__digit___axiom
+  
+  val policy_monitor__is_ipv4_address__result [@name:Is_IPv4_Address] [@model_projected] [@model_trace:2233@result] : 
+    bool__ref
+  
+  let def [#"policy_monitor.adb" 4 0 4 0] (__void_param : unit)
+    requires { [#"policy_monitor.adb" 4 0 4 0] true }
+  = [@vc:divergent]
+    (([@GNAT-comment:Assume dynamic invariants of inputs of the subprogram policy_monitor.adb:4]
+      ());
+     ([#"policy_monitor.adb" 4 0 4 0]
+      assume {
+        [#"policy_monitor.adb" 4 0 4 0]
+        [@rac:call_id:28]
+        (Standard__string___axiom.dynamic_invariant
+           Policy_monitor__is_ipv4_address__address.address
+           True
+           False
+           True
+           True) });
+     ([@GNAT-comment:Assume moved pointers in outputs of the subprogram policy_monitor.adb:4]
+      ());
+     ([@GNAT-comment:Check for RTE in the Pre of the subprogram policy_monitor.adb:4]
+      ());
+     ([#"policy_monitor.adb" 4 0 4 0] ());
+     ([@GNAT-comment:Assume Pre of the subprogram policy_monitor.adb:4] ());
+     ([#"policy_monitor.adb" 4 0 4 0]
+      (try
+         ([#"policy_monitor.adb" 4 0 4 0] ());
+         ([#"policy_monitor.adb" 5 0 5 0] ());
+         ([#"policy_monitor.adb" 5 0 5 0]
+          (([#"policy_monitor.adb" 5 0 5 0]
+            (Policy_monitor__is_ipv4_address__octet_count.octet_count.int__content <-
+               (0 : int)));
+           ([#"policy_monitor.adb" 5 0 5 0]
+            assume {
+              [#"policy_monitor.adb" 5 0 5 0]
+              [@rac:call_id:29]
+              (Policy_monitor__is_ipv4_address__Toctet_countS___axiom.dynamic_invariant
+                 (Policy_monitor__is_ipv4_address__octet_count.octet_count.int__content)
+                 True
+                 False
+                 True
+                 True) })));
+         ([#"policy_monitor.adb" 6 0 6 0] ());
+         ([#"policy_monitor.adb" 6 0 6 0]
+          (([#"policy_monitor.adb" 6 0 6 0]
+            (Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content <-
+               (0 : int)));
+           ([#"policy_monitor.adb" 6 0 6 0]
+            assume {
+              [#"policy_monitor.adb" 6 0 6 0]
+              [@rac:call_id:30]
+              (Policy_monitor__is_ipv4_address__Tdigit_countS___axiom.dynamic_invariant
+                 (Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content)
+                 True
+                 False
+                 True
+                 True) })));
+         ([#"policy_monitor.adb" 7 0 7 0] ());
+         ([#"policy_monitor.adb" 7 0 7 0]
+          (([#"policy_monitor.adb" 7 0 7 0]
+            (Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content <-
+               (0 : int)));
+           ([#"policy_monitor.adb" 7 0 7 0]
+            assume {
+              [#"policy_monitor.adb" 7 0 7 0]
+              [@rac:call_id:31]
+              (Policy_monitor__is_ipv4_address__Toctet_valueS___axiom.dynamic_invariant
+                 (Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content)
+                 True
+                 False
+                 True
+                 True) })));
+         ([#"policy_monitor.adb" 21 0 21 0] ());
+         ([#"policy_monitor.adb" 13 0 13 0] ());
+         ([#"policy_monitor.adb" 9 0 9 0]
+          (if (([#"policy_monitor.adb" 9 0 9 0]
+                [#"policy_monitor.adb" 9 0 9 0]
+                (([@branch_id=874] Main.spark__branch).bool__content <-
+                   (([@rac:call_id:32]
+                     (Standard__string.length
+                        Policy_monitor__is_ipv4_address__address.address))
+                      = (0 : int))));
+               (([@branch_id=874] Main.spark__branch).bool__content)) then
+             ([#"policy_monitor.adb" 10 0 10 0]
+              (([#"policy_monitor.adb" 10 0 10 0]
+                (policy_monitor__is_ipv4_address__result.bool__content <-
+                   ([@rac:call_id:33] (Boolean.of_int (0 : int)))));
+               ([#"policy_monitor.adb" 10 0 10 0]
+                ((raise Return__exc) : unit))))
+           else ()));
+         ([#"policy_monitor.adb" 13 0 13 0]
+          (let temp___350 [@mlw:proxy_symbol] [@introduced] =
+             [@rac:call_id:34]
+             (Standard__string.first
+                Policy_monitor__is_ipv4_address__address.address) in
+           let temp___351 [@mlw:proxy_symbol] [@introduced] =
+             [@rac:call_id:35]
+             (Standard__string.last
+                Policy_monitor__is_ipv4_address__address.address) in
+           ([#"policy_monitor.adb" 13 0 13 0]
+            (Policy_monitor__is_ipv4_address__L_1__i.i.int__content <-
+               temp___350));
+           ([@GNAT-comment:Translation of an Ada loop from policy_monitor.adb:13]
+            ());
+           (if ([@rac:call_id:36]
+                (Boolean.andb
+                   (temp___350
+                      <= (Policy_monitor__is_ipv4_address__L_1__i.i.int__content))
+                   ((Policy_monitor__is_ipv4_address__L_1__i.i.int__content)
+                      <= temp___351))) then
+              ([#"policy_monitor.adb" 13 0 13 0]
+               (try
+                  ([@GNAT-comment:While loop translating the Ada loop from policy_monitor.adb:13]
+                   ());
+                  ([#"policy_monitor.adb" 13 0 13 0]
+                   [#"policy_monitor.adb" 13 0 13 0]
+                   (([@GNAT-comment:Check for absence of RTE in the loop invariant and variant]
+                     ());
+                    while True do
+                      ([@GNAT-comment:gnat_ast_to_ptree: code after the loop invariant]
+                       (([@GNAT-comment:Assume implicit invariants from the loop policy_monitor.adb:13]
+                         ());
+                        ([#"policy_monitor.adb" 13 0 13 0]
+                         assume {
+                           [#"policy_monitor.adb" 13 0 13 0]
+                           [@rac:call_id:42]
+                           (Boolean.andb
+                              ((((((true /\
+                                      ([@rac:call_id:37]
+                                       (Policy_monitor__is_ipv4_address__Tdigit_countS___axiom.dynamic_invariant
+                                          (Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content)
+                                          True
+                                          True
+                                          True
+                                          True))) /\
+                                     (true /\ true)) /\
+                                    ([@rac:call_id:38]
+                                     (Policy_monitor__is_ipv4_address__Toctet_valueS___axiom.dynamic_invariant
+                                        (Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content)
+                                        True
+                                        True
+                                        True
+                                        True))) /\
+                                   (true /\ true)) /\
+                                  ([@rac:call_id:39]
+                                   (Policy_monitor__is_ipv4_address__Toctet_countS___axiom.dynamic_invariant
+                                      (Policy_monitor__is_ipv4_address__octet_count.octet_count.int__content)
+                                      True
+                                      True
+                                      True
+                                      True))) /\
+                                 (true /\ true))
+                              ((([@rac:call_id:40]
+                                 (Standard__string.first
+                                    Policy_monitor__is_ipv4_address__address.address))
+                                  <= (Policy_monitor__is_ipv4_address__L_1__i.i.int__content)) /\
+                                 ((Policy_monitor__is_ipv4_address__L_1__i.i.int__content)
+                                    <= ([@rac:call_id:41]
+                                        (Standard__string.last
+                                           Policy_monitor__is_ipv4_address__address.address))))) });
+                        ([@GNAT-comment:Continuation of loop after loop invariant and variant]
+                         ());
+                        ([#"policy_monitor.adb" 14 0 14 0]
+                         (if (([#"policy_monitor.adb" 14 0 14 0]
+                               [#"policy_monitor.adb" 14 0 14 0]
+                               (([@branch_id=890] Main.spark__branch).bool__content <-
+                                  (let temp___357 [@mlw:proxy_symbol] [@introduced] =
+                                     [@rac:call_id:45]
+                                     (Standard__character__rep.to_rep
+                                        ([@rac:call_id:44]
+                                         (Array__Int__Standard__character.get
+                                            ([@rac:call_id:43]
+                                             (Standard__string.to_array
+                                                Policy_monitor__is_ipv4_address__address.address))
+                                            (Policy_monitor__is_ipv4_address__L_1__i.i.int__content)))) in
+                                   [@rac:call_id:46]
+                                   (Boolean.andb
+                                      ((48 : int) <= temp___357)
+                                      (temp___357 <= (57 : int))))));
+                              (([@branch_id=890] Main.spark__branch).bool__content)) then
+                            (([#"policy_monitor.adb" 15 0 15 0] ());
+                             ([#"policy_monitor.adb" 15 0 15 0]
+                              (if (([#"policy_monitor.adb" 15 0 15 0]
+                                    [#"policy_monitor.adb" 15 0 15 0]
+                                    (([@branch_id=898] Main.spark__branch).bool__content <-
+                                       (((Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content)
+                                           = (3 : int))
+                                         ||
+                                          (((Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content)
+                                              > (0 : int))
+                                            &&
+                                             ((Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content)
+                                                = (0 : int))))));
+                                   (([@branch_id=898] Main.spark__branch).bool__content)) then
+                                 ([#"policy_monitor.adb" 18 0 18 0]
+                                  (([#"policy_monitor.adb" 18 0 18 0]
+                                    (policy_monitor__is_ipv4_address__result.bool__content <-
+                                       ([@rac:call_id:47]
+                                        (Boolean.of_int (0 : int)))));
+                                   ([#"policy_monitor.adb" 18 0 18 0]
+                                    ((raise Return__exc) : unit))))
+                               else ()));
+                             ([#"policy_monitor.adb" 21 0 21 0]
+                              (([#"policy_monitor.adb" 22 0 22 0]
+                                ((let policy_monitor__is_ipv4_address__B_2__digit__assume =
+                                    [#"policy_monitor.adb" 23 0 23 0]
+                                    [@vc:annotation]
+                                    [@GP_Check:11:VC_RANGE_CHECK:policy_monitor.adb:23:46]
+                                    [@GP_Shape:L_1_while__if__B_2_declblk__digit_decl__sub]
+                                    [@rac:call_id:52]
+                                    (Standard__natural.range_check_
+                                       ([@rac:call_id:51]
+                                        (([@rac:call_id:50]
+                                          (Standard__character__rep.to_rep
+                                             ([@rac:call_id:49]
+                                              (Array__Int__Standard__character.get
+                                                 ([@rac:call_id:48]
+                                                  (Standard__string.to_array
+                                                     Policy_monitor__is_ipv4_address__address.address))
+                                                 (Policy_monitor__is_ipv4_address__L_1__i.i.int__content)))))
+                                           - (48 : int)))) in
+                                  assume {
+                                    (policy_monitor__is_ipv4_address__B_2__digit__assume
+                                       = Policy_monitor__is_ipv4_address__B_2__digit.digit) });
+                                 assume {
+                                   [@rac:call_id:53]
+                                   (Standard__natural___axiom.dynamic_invariant
+                                      Policy_monitor__is_ipv4_address__B_2__digit.digit
+                                      True
+                                      False
+                                      True
+                                      True) }));
+                               ([#"policy_monitor.adb" 25 0 25 0] ());
+                               ([#"policy_monitor.adb" 25 0 25 0]
+                                (if (([#"policy_monitor.adb" 25 0 25 0]
+                                      [#"policy_monitor.adb" 25 0 25 0]
+                                      (([@branch_id=929] Main.spark__branch).bool__content <-
+                                         (((Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content)
+                                             > (25 : int))
+                                           ||
+                                            (((Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content)
+                                                = (25 : int))
+                                              &&
+                                               (Policy_monitor__is_ipv4_address__B_2__digit.digit
+                                                  > (5 : int))))));
+                                     (([@branch_id=929] Main.spark__branch).bool__content)) then
+                                   ([#"policy_monitor.adb" 28 0 28 0]
+                                    (([#"policy_monitor.adb" 28 0 28 0]
+                                      (policy_monitor__is_ipv4_address__result.bool__content <-
+                                         ([@rac:call_id:54]
+                                          (Boolean.of_int (0 : int)))));
+                                     ([#"policy_monitor.adb" 28 0 28 0]
+                                      ((raise Return__exc) : unit))))
+                                 else ()));
+                               ([#"policy_monitor.adb" 30 0 30 0] ());
+                               ([#"policy_monitor.adb" 30 0 30 0] ());
+                               ([#"policy_monitor.adb" 30 0 30 0]
+                                [#"policy_monitor.adb" 30 0 30 0]
+                                (Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content <-
+                                   ([#"policy_monitor.adb" 30 0 30 0]
+                                    [@GP_Check:9:VC_RANGE_CHECK:policy_monitor.adb:30:48]
+                                    [@GP_Shape:L_1_while__if__B_2_declblk__octet_value_assign__add]
+                                    [@vc:annotation]
+                                    [@rac:call_id:58]
+                                    (Policy_monitor__is_ipv4_address__Toctet_valueS.range_check_
+                                       ([#"policy_monitor.adb" 30 0 30 0]
+                                        [@GP_Shape:L_1_while__if__B_2_declblk__octet_value_assign__add]
+                                        [@vc:annotation]
+                                        [@GP_Check:8:VC_OVERFLOW_CHECK:policy_monitor.adb:30:48]
+                                        [@rac:call_id:57]
+                                        (Standard__integer.range_check_
+                                           ([@rac:call_id:56]
+                                            (([@rac:call_id:55]
+                                              ((Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content)
+                                                 * (10 : int)))
+                                               + Policy_monitor__is_ipv4_address__B_2__digit.digit))))))));
+                               ([#"policy_monitor.adb" 31 0 31 0] ());
+                               ([#"policy_monitor.adb" 31 0 31 0] ());
+                               ([#"policy_monitor.adb" 31 0 31 0]
+                                [#"policy_monitor.adb" 31 0 31 0]
+                                (Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content <-
+                                   ([#"policy_monitor.adb" 31 0 31 0]
+                                    [@GP_Check:10:VC_RANGE_CHECK:policy_monitor.adb:31:43]
+                                    [@vc:annotation]
+                                    [@GP_Shape:L_1_while__if__B_2_declblk__digit_count_assign__add]
+                                    [@rac:call_id:60]
+                                    (Policy_monitor__is_ipv4_address__Tdigit_countS.range_check_
+                                       ([@rac:call_id:59]
+                                        ((Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content)
+                                           + (1 : int))))))))))
+                          else
+                            (if (([#"policy_monitor.adb" 33 0 33 0]
+                                  [#"policy_monitor.adb" 33 0 33 0]
+                                  (([@branch_id=957] Main.spark__branch).bool__content <-
+                                     (([@rac:call_id:63]
+                                       (Standard__character__rep.to_rep
+                                          ([@rac:call_id:62]
+                                           (Array__Int__Standard__character.get
+                                              ([@rac:call_id:61]
+                                               (Standard__string.to_array
+                                                  Policy_monitor__is_ipv4_address__address.address))
+                                              (Policy_monitor__is_ipv4_address__L_1__i.i.int__content)))))
+                                        = (46 : int))));
+                                 (([@branch_id=957] Main.spark__branch).bool__content)) then
+                               (([#"policy_monitor.adb" 34 0 34 0] ());
+                                ([#"policy_monitor.adb" 34 0 34 0]
+                                 (if (([#"policy_monitor.adb" 34 0 34 0]
+                                       [#"policy_monitor.adb" 34 0 34 0]
+                                       (([@branch_id=962] Main.spark__branch).bool__content <-
+                                          (((Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content)
+                                              = (0 : int))
+                                            ||
+                                             ((Policy_monitor__is_ipv4_address__octet_count.octet_count.int__content)
+                                                = (3 : int)))));
+                                      (([@branch_id=962] Main.spark__branch).bool__content)) then
+                                    ([#"policy_monitor.adb" 35 0 35 0]
+                                     (([#"policy_monitor.adb" 35 0 35 0]
+                                       (policy_monitor__is_ipv4_address__result.bool__content <-
+                                          ([@rac:call_id:64]
+                                           (Boolean.of_int (0 : int)))));
+                                      ([#"policy_monitor.adb" 35 0 35 0]
+                                       ((raise Return__exc) : unit))))
+                                  else ()));
+                                ([#"policy_monitor.adb" 37 0 37 0] ());
+                                ([#"policy_monitor.adb" 37 0 37 0] ());
+                                ([#"policy_monitor.adb" 37 0 37 0]
+                                 [#"policy_monitor.adb" 37 0 37 0]
+                                 (Policy_monitor__is_ipv4_address__octet_count.octet_count.int__content <-
+                                    ([#"policy_monitor.adb" 37 0 37 0]
+                                     [@GP_Shape:L_1_while__if__octet_count_assign__add]
+                                     [@vc:annotation]
+                                     [@GP_Check:12:VC_RANGE_CHECK:policy_monitor.adb:37:40]
+                                     [@rac:call_id:66]
+                                     (Policy_monitor__is_ipv4_address__Toctet_countS.range_check_
+                                        ([@rac:call_id:65]
+                                         ((Policy_monitor__is_ipv4_address__octet_count.octet_count.int__content)
+                                            + (1 : int)))))));
+                                ([#"policy_monitor.adb" 38 0 38 0] ());
+                                ([#"policy_monitor.adb" 38 0 38 0]
+                                 [#"policy_monitor.adb" 38 0 38 0]
+                                 (Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content <-
+                                    (0 : int)));
+                                ([#"policy_monitor.adb" 39 0 39 0] ());
+                                ([#"policy_monitor.adb" 39 0 39 0]
+                                 [#"policy_monitor.adb" 39 0 39 0]
+                                 (Policy_monitor__is_ipv4_address__octet_value.octet_value.int__content <-
+                                    (0 : int))))
+                             else
+                               ([#"policy_monitor.adb" 41 0 41 0]
+                                (([#"policy_monitor.adb" 41 0 41 0]
+                                  (policy_monitor__is_ipv4_address__result.bool__content <-
+                                     ([@rac:call_id:67]
+                                      (Boolean.of_int (0 : int)))));
+                                 ([#"policy_monitor.adb" 41 0 41 0]
+                                  ((raise Return__exc) : unit)))))));
+                        ([@GNAT-comment:Check for the exit condition and loop statements appearing before the loop invariant of loop policy_monitor.adb:13]
+                         ());
+                        (if ((Policy_monitor__is_ipv4_address__L_1__i.i.int__content)
+                               = temp___351) then
+                           (raise Policy_monitor__is_ipv4_address__L_1.L_1)
+                         else ());
+                        ([#"policy_monitor.adb" 13 0 13 0]
+                         [#"policy_monitor.adb" 13 0 13 0]
+                         (Policy_monitor__is_ipv4_address__L_1__i.i.int__content <-
+                            ([@rac:call_id:68]
+                             ((Policy_monitor__is_ipv4_address__L_1__i.i.int__content)
+                                + (1 : int)))))));
+                      ([@GNAT-comment:gnat_ast_to_ptree: code before the loop invariant]
+                       [@GNAT-comment:Check for absence of RTE in the loop invariant and variant]
+                       ());
+                      ([@GNAT-comment:gnat_ast_to_ptree: code checking the variants]
+                       ())
+                    done))
+                with Policy_monitor__is_ipv4_address__L_1.L_1 -> ()
+                end))
+            else ())));
+         ([#"policy_monitor.adb" 45 0 45 0] ());
+         ([#"policy_monitor.adb" 45 0 45 0]
+          (([#"policy_monitor.adb" 45 0 45 0]
+            (policy_monitor__is_ipv4_address__result.bool__content <-
+               (((Policy_monitor__is_ipv4_address__octet_count.octet_count.int__content)
+                   = (3 : int))
+                 &&
+                  ((Policy_monitor__is_ipv4_address__digit_count.digit_count.int__content)
+                     > (0 : int)))));
+           ([#"policy_monitor.adb" 45 0 45 0] ((raise Return__exc) : unit))));
+         (raise Return__exc)
+       with Return__exc -> ()
+       end));
+     (policy_monitor__is_ipv4_address__result.bool__content))
+end

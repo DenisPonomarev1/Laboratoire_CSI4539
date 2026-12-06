@@ -1,0 +1,3 @@
+SATURATION_TEST=BLOCKED
+REASON=M3 (audit circular queue) and/or M4 (rate limiter) APIs are not implemented yet in src/.
+IMPACT=Replay denial checks can run now; queue/rate saturation acceptance checks must be completed after M3/M4 integration.

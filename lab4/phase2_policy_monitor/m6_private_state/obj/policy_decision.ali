@@ -1,0 +1,65 @@
+V "GNAT Lib v9"
+A -O0
+A -gnatA
+A -gnata
+A -g
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV SPARK_05
+
+U policy_decision%b	policy_decision.adb	76de7af4 NE OO PK
+Z system.assertions%s	s-assert.adb		s-assert.ali
+
+U policy_decision%s	policy_decision.ads	8f524bf6 EE NE OO PK
+
+D ada.ads		20210601075304 76789da1 ada%s
+D a-unccon.ads		20210601075304 0e9b276f ada.unchecked_conversion%s
+D policy_decision.ads	20261206222413 8f524bf6 policy_decision%s
+D policy_decision.adb	20261206222413 f98c3102 policy_decision%b
+D system.ads		20210601075304 4635ec04 system%s
+D s-assert.ads		20210601075304 cd8d2c94 system.assertions%s
+D s-exctab.ads		20210601075304 54135002 system.exception_table%s
+D s-stalib.ads		20210601075304 09bd3940 system.standard_library%s
+X 3 policy_decision.ads
+1K9*Policy_Decision 52l5 52e20 4|1b14 12l5 12t20
+2E9*Endpoint 9e15 16r18 17r18
+3n7*HostA_10_9_0_5{2E9} 28r26
+4n7*Host1_192_168_60_5{2E9} 29r26
+5n7*Host2_192_168_60_6{2E9}
+6n7*Host3_192_168_60_7{2E9}
+7n7*Other_10_9{2E9}
+8n7*Other_192_168_60{2E9}
+9n7*Outside{2E9}
+11E9*Protocol 11e37 18r18
+11n22*TCP{11E9}
+11n27*UDP{11E9}
+11n32*ICMP{11E9} 27r28
+12E9*Conn_State 12e79 20r18
+12n24*New_Flow{12E9} 26r19
+12n34*Established_Flow{12E9} 35r19
+12n52*Related_Flow{12E9} 35r56
+12n66*Invalid_Flow{12E9}
+13I12*Port_Number{natural} 19r18
+15R9*Request 21e14 25r38 34r41 39r30 44r27 4|3r27
+16e7*Src{2E9} 28r20
+17e7*Dst{2E9} 29r20
+18e7*Proto{11E9} 27r20
+19i7*Dst_Port{13I12} 30r20
+20e7*State{12E9} 26r11 35r11 35r48
+23E9*Decision 23e34 44r43 4|3r43
+23n22*Allow{23E9} 50r31 4|6r17
+23n29*Deny{23E9} 51r31 4|8r17
+25V13*Is_Authorized_New{boolean} 25>32 40s7
+25r32 Req{15R9} 26r7 27r16 28r16 29r16 30r16
+34V13*Is_Authorized_Return{boolean} 34>35 40s39
+34r35 Req{15R9} 35r7 35r44
+39V13*In_Policy{boolean} 39>24 49s14 4|5s10
+39r24 Req{15R9} 40r26 40r61
+44V13*Decide{23E9} 44>21 47r19 50r15 51r15 4|3b13 10l8 10t14
+44r21 Req{15R9} 47r36 49r25 4|3b21 5r21
+

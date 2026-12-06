@@ -1,0 +1,1348 @@
+{
+  "spark": [
+    {
+      "name": "Monitor_Instance",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 6
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Monitor_Instance.Instance_State",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 9
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Monitor_Instance.Is_Initialized",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 22
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Monitor_Instance.Current_Profile",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 26
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Monitor_Instance.Requests_Processed",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 30
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Monitor_Instance.Last_Decision",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 34
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Monitor_Instance.Initialize",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 11
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Monitor_Instance.Set_Profile",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 39
+        }
+      ],
+      "spark": "all"
+    },
+    {
+      "name": "Monitor_Instance.Evaluate",
+      "sloc": [
+        {
+          "file": "monitor_instance.ads",
+          "line": 48
+        }
+      ],
+      "spark": "all"
+    }
+  ],
+  "progress": "PROGRESS_PROOF",
+  "stop_reason": "STOP_REASON_NONE",
+  "flow": [
+    {
+      "file": "monitor_instance.ads",
+      "line": 43,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Set_Profile",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 39
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 0,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 44,
+      "col": 6,
+      "rule": "DEPENDS_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Set_Profile",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 39
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 1,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 24,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Is_Initialized",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 22
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 2,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 28,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Current_Profile",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 26
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 3,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 12,
+      "col": 7,
+      "rule": "UNINITIALIZED",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Initialize",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 11
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 4,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 15,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Initialize",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 11
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 5,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 32,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Requests_Processed",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 30
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 6,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 55,
+      "col": 7,
+      "rule": "UNINITIALIZED",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Evaluate",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 48
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 7,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 57,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Evaluate",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 48
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 8,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 58,
+      "col": 6,
+      "rule": "DEPENDS_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Evaluate",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 48
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 9,
+      "how_proved": "flow"
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 37,
+      "col": 6,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Last_Decision",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 34
+          }
+        ]
+      },
+      "check_tree": {
+      },
+      "msg_id": 10,
+      "how_proved": "flow"
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "session_map": {
+    " 1": "/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/gnatprove/monitor_instance__initialize",
+    " 2": "/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/gnatprove/monitor_instance__set_profile",
+    " 3": "/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m6_private_state/obj/gnatprove/monitor_instance__evaluate"
+  },
+  "proof": [
+    {
+      "file": "monitor_instance.ads",
+      "line": 17,
+      "col": 8,
+      "rule": "VC_POSTCONDITION",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Initialize",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 11
+          }
+        ]
+      },
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "check_file": "monitor_instance.ads",
+      "check_line": 17,
+      "check_col": 8,
+      "msg_id": 11,
+      "session_dir": 1,
+      "how_proved": "prover",
+      "stats": {
+        "CVC5": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 9.99999977648258E-03
+        }
+      }
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 46,
+      "col": 14,
+      "rule": "VC_POSTCONDITION",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Set_Profile",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 39
+          }
+        ]
+      },
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "check_file": "monitor_instance.ads",
+      "check_line": 46,
+      "check_col": 14,
+      "msg_id": 12,
+      "session_dir": 2,
+      "how_proved": "prover",
+      "stats": {
+        "CVC5": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 9.99999977648258E-03
+        }
+      }
+    },
+    {
+      "file": "monitor_instance.adb",
+      "line": 72,
+      "col": 45,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Evaluate",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 48
+          }
+        ]
+      },
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 2.00000000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.00000000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "check_file": "monitor_instance.adb",
+      "check_line": 72,
+      "check_col": 45,
+      "msg_id": 13,
+      "session_dir": 3,
+      "how_proved": "prover",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 2.99999993294477E-02
+        }
+      }
+    },
+    {
+      "file": "monitor_instance.ads",
+      "line": 62,
+      "col": 8,
+      "rule": "VC_POSTCONDITION",
+      "severity": "info",
+      "entity": {
+        "name": "Monitor_Instance.Evaluate",
+        "sloc": [
+          {
+            "file": "monitor_instance.ads",
+            "line": 48
+          }
+        ]
+      },
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "Trivial": {
+              "result": "Valid",
+              "steps": 2,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.00000000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.00000000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "check_file": "monitor_instance.ads",
+      "check_line": 62,
+      "check_col": 8,
+      "msg_id": 14,
+      "session_dir": 3,
+      "how_proved": "prover",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 2.99999993294477E-02
+        },
+        "Trivial": {
+          "count": 1,
+          "max_steps": 2,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance.Last_Decision",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 34
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_POST",
+        "arg": {
+          "name": "Monitor_Instance.Set_Profile",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 39
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Monitor_Instance.Set_Profile",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 39
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance.Set_Profile",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 39
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Monitor_Instance.Requests_Processed",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance.Requests_Processed",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance.Instance_State",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Monitor_Instance.Current_Profile",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 26
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance.Current_Profile",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 26
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Last_Decision",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Requests_Processed",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 30
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Last_Decision",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Requests_Processed",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 30
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_POST",
+        "arg": {
+          "name": "Monitor_Instance.Initialize",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Last_Decision",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Requests_Processed",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 30
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Current_Profile",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 26
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Last_Decision",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Requests_Processed",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 30
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance.Initialize",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Monitor_Instance.Is_Initialized",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance.Is_Initialized",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_POST",
+          "arg": {
+            "name": "Policy_Monitor.Process_Request",
+            "sloc": [
+              {
+                "file": "policy_monitor.ads",
+                "line": 60
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Last_Decision",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Policy_Monitor.Process_Request",
+            "sloc": [
+              {
+                "file": "policy_monitor.ads",
+                "line": 60
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Last_Decision",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Policy_Monitor.Process_Request",
+            "sloc": [
+              {
+                "file": "policy_monitor.ads",
+                "line": 60
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_POST",
+        "arg": {
+          "name": "Monitor_Instance.Evaluate",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 48
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "predicate": "CLAIM_POST",
+          "arg": {
+            "name": "Policy_Monitor.Process_Request",
+            "sloc": [
+              {
+                "file": "policy_monitor.ads",
+                "line": 60
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Monitor_Instance.Last_Decision",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_EFFECTS",
+          "arg": {
+            "name": "Policy_Monitor.Process_Request",
+            "sloc": [
+              {
+                "file": "policy_monitor.ads",
+                "line": 60
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Is_Initialized",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 22
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Monitor_Instance.Last_Decision",
+            "sloc": [
+              {
+                "file": "monitor_instance.ads",
+                "line": 34
+              }
+            ]
+          }
+        },
+        {
+          "predicate": "CLAIM_AORTE",
+          "arg": {
+            "name": "Policy_Monitor.Process_Request",
+            "sloc": [
+              {
+                "file": "policy_monitor.ads",
+                "line": 60
+              }
+            ]
+          }
+        }
+      ],
+      "claim": {
+        "predicate": "CLAIM_AORTE",
+        "arg": {
+          "name": "Monitor_Instance.Evaluate",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 48
+            }
+          ]
+        }
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "predicate": "CLAIM_EFFECTS",
+        "arg": {
+          "name": "Monitor_Instance.Last_Decision",
+          "sloc": [
+            {
+              "file": "monitor_instance.ads",
+              "line": 34
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "timings": {
+    "gnatwhy3.transformations.inline_trivial": 3.52500006556511E-03,
+    "init_why_sections": 6.22000021394342E-04,
+    "gnatwhy3.transformations.detect_polymorphism": 2.20000001718290E-05,
+    "gnatwhy3.transformations.eliminate_literal": 1.40000003739260E-04,
+    "gnatwhy3.run_vcs": 1.41300004906952E-03,
+    "globals (advanced)": 5.54999976884574E-04,
+    "gnatwhy3.transformations.eliminate_algebraic_if_poly": 1.55000001541339E-04,
+    "flow analysis": 7.10000004619360E-03,
+    "gnatwhy3.transformations.simplify_formula": 2.64000002061948E-04,
+    "marking": 1.71000006957911E-04,
+    "translation of standard": 5.78599981963634E-03,
+    "properties (advanced)": 6.80000011925586E-05,
+    "gnatwhy3.transformations.eliminate_definition_conditionally": 1.06999999843538E-04,
+    "gnatwhy3.register_vcs": 2.13130004703999E-02,
+    "gnatwhy3.transformations.eliminate_epsilon": 1.50000007124618E-04,
+    "globals (basic)": 3.72000009519979E-04,
+    "gnatwhy3.transformations.remove_unused_keep_constants": 3.52000002749264E-03,
+    "gnatwhy3.schedule_vcs": 0.00000000000000E+00,
+    "gnatwhy3.transformations.prepare_for_counterexmp": 3.99999998990097E-06,
+    "gnatwhy3.save_session": 1.24300003517419E-03,
+    "gnatwhy3.transformations.eliminate_inductive": 1.38999996124767E-04,
+    "gnatwhy3.transformations.encoding_smt_if_poly": 1.99999999495049E-06,
+    "gnatwhy3.transformations.eliminate_unused_hypo": 8.20000015664846E-04,
+    "gnatwhy3.transformations.eliminate_builtin": 1.34999994770624E-04,
+    "gnatwhy3.transformations.discriminate_if_poly": 1.99999999495049E-06,
+    "gnatwhy3.init": 5.03035008907318E-01
+  }
+}

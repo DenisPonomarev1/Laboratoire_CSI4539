@@ -1,0 +1,117 @@
+V "GNAT Lib v9"
+M P W=b
+A -O0
+A -gnatA
+A -gnata
+A -g
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_EXCEPTIONS
+RV NO_IO
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_DEFAULT_INITIALIZATION
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV SPARK_05
+
+U m6_two_instances_test%b  m6_two_instances_test.adb  1f687347 NE OO SU
+W ada%s			ada.ads			ada.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+Z ada.tags%s		a-tags.adb		a-tags.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W monitor_instance%s	monitor_instance.adb	monitor_instance.ali
+W policy_decision%s	policy_decision.adb	policy_decision.ali
+W policy_monitor%s	policy_monitor.adb	policy_monitor.ali
+Z system.concat_2%s	s-conca2.adb		s-conca2.ali
+
+D ada.ads		20210601075304 76789da1 ada%s
+D a-except.ads		20210601075304 291912d5 ada.exceptions%s
+D a-ioexce.ads		20210601075304 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20210601075304 119b8fb3 ada.streams%s
+D a-tags.ads		20210601075304 491b781d ada.tags%s
+D a-textio.ads		20210601075304 881db35a ada.text_io%s
+D a-unccon.ads		20210601075304 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20210601075304 5ab55268 interfaces%s
+D i-cstrea.ads		20210601075304 e53d8b8e interfaces.c_streams%s
+D m6_two_instances_test.adb  20261206222933 ae8328ae m6_two_instances_test%b
+D monitor_instance.ads	20261206222932 62b52107 monitor_instance%s
+D policy_decision.ads	20261206222413 8f524bf6 policy_decision%s
+D policy_monitor.ads	20261206222413 d4118242 policy_monitor%s
+D system.ads		20210601075304 4635ec04 system%s
+D s-assert.ads		20210601075304 cd8d2c94 system.assertions%s
+D s-conca2.ads		20210601075304 02a0d7d0 system.concat_2%s
+D s-crtl.ads		20210601075304 0ebbdb71 system.crtl%s
+D s-exctab.ads		20210601075304 54135002 system.exception_table%s
+D s-ficobl.ads		20210601075304 078245e4 system.file_control_block%s
+D s-parame.ads		20210601075304 48ec542b system.parameters%s
+D s-secsta.ads		20210601075304 20bbe636 system.secondary_stack%s
+D s-soflin.ads		20210601075304 a7318a92 system.soft_links%s
+D s-stache.ads		20210601075304 a37c21ec system.stack_checking%s
+D s-stalib.ads		20210601075304 09bd3940 system.standard_library%s
+D s-stoele.ads		20210601075304 2dc34a04 system.storage_elements%s
+D s-traent.ads		20210601075304 005bf670 system.traceback_entries%s
+D s-unstyp.ads		20210601075304 34867c83 system.unsigned_types%s
+D s-wchcon.ads		20210601075304 1b7d22d2 system.wch_con%s
+D validator.ads		20261206222413 fd9b2167 validator%s
+X 1 ada.ads
+16K9*Ada 20e8 10|1r6 1r23
+X 6 a-textio.ads
+49K13*Text_IO 471e16 10|1w10 1r27
+263U14*Put_Line 10|24s7 76s4
+X 10 m6_two_instances_test.adb
+8U11*M6_Two_Instances_Test 8b11 77l5 77t26
+9r4 Baseline_State{11|9R9} 31m16 36r44 42m20 42r20 64r48 70r39
+10r4 Tightened_State{11|9R9} 33m16 38r44 51m20 51r20 66r48 73r39
+12r4 Allowed_Request{12|15R9} 47r20 56r20
+19U14 Check 19b14 19>21 19>42 25l8 25t13 36s4 38s4 59s4 61s4 64s4 66s4 69s4
+. 72s4
+19b21 Condition{boolean} 21r14
+19a42 Label{string} 22r54 24r28
+27e4 Baseline_Result{12|23E9} 48m20 59r11
+28e4 Tightened_Result{12|23E9} 57m20 61r11
+X 11 monitor_instance.ads
+6K9*Monitor_Instance 10|4w6 9r21 10r22 30r4 31r43 32r4 34r18 36r11 38r11
+. 41r4 50r4 64r11 66r11 70r7 73r7 11|74e21
+7n28*Baseline_Profile{7E9} 10|31r60
+7n46*Tightened_Block_Admin_Only{7E9} 10|34r35
+9R9*Instance_State 10|9r38 10r39 11|73e14
+11U14*Initialize 10|30s21 32s21
+12r7 State{9R9} 10|31r7 33r7
+13e7 Profile{7E9} 10|31r32 34r7
+22V13*Is_Initialized{boolean} 10|36s28 38s28
+30V13*Requests_Processed{natural} 10|64s28 66s28
+34V13*Last_Decision{12|23E9} 10|70s24 73s24
+48U14*Evaluate 10|41s21 50s21
+49r7 State{9R9} 10|42r7 51r7
+50a7 Raw_Input{string} 10|43r7 52r7
+51e7 Role{13|7E9} 10|44r7 53r7
+52e7 Cmd{13|8E9} 10|45r7 54r7
+53e7 Opt{13|11E9} 10|46r7 55r7
+54r7 Req{12|15R9} 10|47r7 56r7
+55e7 Result{12|23E9} 10|48r7 57r7
+X 12 policy_decision.ads
+1K9*Policy_Decision 10|2w6 6r10 12r31 13r19 14r19 15r19 17r19 27r23 28r23
+. 59r29 61r30 70r57 73r58 12|52e20
+3n7*HostA_10_9_0_5{2E9} 10|13r35
+4n7*Host1_192_168_60_5{2E9} 10|14r35
+11n32*ICMP{11E9} 10|15r35
+12n24*New_Flow{12E9} 10|17r35
+13I12*Port_Number{natural}
+15R9*Request 10|12r47 12|21e14
+16e7*Src{2E9} 10|13m7
+17e7*Dst{2E9} 10|14m7
+18e7*Proto{11E9} 10|15m7
+19i7*Dst_Port{13I12} 10|16m7
+20e7*State{12E9} 10|17m7
+23E9*Decision 10|6r26 27r39 28r39 12|23e34
+23n22*Allow{23E9} 10|59r45 70r73
+23n29*Deny{23E9} 10|61r46 73r74
+X 13 policy_monitor.ads
+6K9*Policy_Monitor 10|3w6 44r20 45r20 46r20 53r20 54r20 55r20 13|77e19
+7n30*Operator{7E9} 10|44r35 53r35
+9n38*Block_Command{8E9} 10|45r35 54r35
+15n7*Block_IP_Option{11E9} 10|46r35 55r35
+
