@@ -28,3 +28,9 @@ fi
   2>&1 | tee "$EVIDENCE_DIR/gnatprove-prove-level2.log"
 cp "$ROOT_DIR/obj/gnatprove/gnatprove.out" \
   "$EVIDENCE_DIR/gnatprove-summary.txt"
+
+if grep -Eiq 'unproved|might fail|warning:|error:' \
+  "$EVIDENCE_DIR/gnatprove-prove-level2.log"; then
+  echo "GNATprove reported a warning or unproved check; inspect the saved report." >&2
+  exit 1
+fi

@@ -4,24 +4,34 @@ Summary of SPARK analysis
 ---------------------------------------------------------------------------------------------------
 SPARK Analysis results        Total        Flow                      Provers   Justified   Unproved
 ---------------------------------------------------------------------------------------------------
-Data Dependencies                 4           4                            .           .          .
-Flow Dependencies                 1           1                            .           .          .
+Data Dependencies                10          10                            .           .          .
+Flow Dependencies                 3           3                            .           .          .
 Initialization                    3           3                            .           .          .
 Non-Aliasing                      .           .                            .           .          .
-Run-time Checks                  11           .    11 (CVC5 93%, Trivial 7%)           .          .
+Run-time Checks                  14           .    14 (CVC5 94%, Trivial 6%)           .          .
 Assertions                        .           .                            .           .          .
-Functional Contracts              2           .                     2 (CVC5)           .          .
+Functional Contracts              5           .     5 (CVC5 93%, Trivial 7%)           .          .
 LSP Verification                  .           .                            .           .          .
-Termination                       3           3                            .           .          .
+Termination                       9           9                            .           .          .
 Concurrency                       .           .                            .           .          .
 ---------------------------------------------------------------------------------------------------
-Total                            24    11 (46%)                     13 (54%)           .          .
+Total                            44    25 (57%)                     19 (43%)           .          .
 
 
 max steps used for successful proof: 2
 
-Analyzed 2 units
+Analyzed 4 units
 in unit m1_validation_test, 0 subprograms and packages out of 0 analyzed
+in unit policy_decision, 5 subprograms and packages out of 5 analyzed
+  Policy_Decision at policy_decision.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Decision.Decide at policy_decision.ads:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Policy_Decision.In_Policy at policy_decision.ads:39 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Decision.Is_Authorized_New at policy_decision.ads:25 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Decision.Is_Authorized_Return at policy_decision.ads:34 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+in unit policy_monitor, 3 subprograms and packages out of 3 analyzed
+  Policy_Monitor at policy_monitor.ads:6 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Monitor.Is_Valid_Input at policy_monitor.ads:7 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  Policy_Monitor.Process_Request at policy_monitor.ads:17 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
 in unit validator, 5 subprograms and packages out of 5 analyzed
   Validator at validator.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
   Validator.Fits_Buffer at validator.ads:8 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)

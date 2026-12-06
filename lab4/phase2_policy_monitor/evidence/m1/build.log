@@ -1,1 +1,7 @@
-gprbuild: "m1_validation_test" up to date
+Compile
+   [Ada]          m1_validation_test.adb
+Bind
+   [gprbind]      m1_validation_test.bexch
+   [Ada]          m1_validation_test.ali
+Link
+   [link]         m1_validation_test.adb

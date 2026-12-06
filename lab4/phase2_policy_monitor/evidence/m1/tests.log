@@ -3,4 +3,8 @@ Allowed input: ACCEPT
 Exactly 256 characters: ACCEPT
 257 characters: REJECT
 Disallowed semicolon: REJECT
+Valid request reaches R7 decision: ALLOW
+256-character request passes validation: ALLOW
+Invalid characters rejected before R7 decision: DENY
+Overlong request rejected before R7 decision: DENY
 M1 validation tests passed.

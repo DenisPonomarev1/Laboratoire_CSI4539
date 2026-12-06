@@ -30,10 +30,8 @@ package Validator with SPARK_Mode => On is
         Copied_Length => Input,
         Output        => Input),
      Post =>
-       (if Accepted then
-           Copied_Length = Input'Length
-           and then Fits_Buffer (Input)
-           and then Is_Allowed_Input (Input)
-        else
-           Copied_Length = 0);
+       Accepted = (Fits_Buffer (Input) and then Is_Allowed_Input (Input))
+       and then
+         (if Accepted then Copied_Length = Input'Length
+          else Copied_Length = 0);
 end Validator;

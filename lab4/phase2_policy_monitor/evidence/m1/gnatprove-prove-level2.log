@@ -1,6 +1,26 @@
 Phase 1 of 3: generation of data representation information ...
 Phase 2 of 3: generation of Global contracts ...
 Phase 3 of 3: flow analysis and proof ...
+policy_decision.ads:25:13: info: implicit aspect Always_Terminates on "Is_Authorized_New" has been proved, subprogram will terminate
+policy_decision.ads:32:06: info: data dependencies proved
+policy_decision.ads:34:13: info: implicit aspect Always_Terminates on "Is_Authorized_Return" has been proved, subprogram will terminate
+policy_decision.ads:37:06: info: data dependencies proved
+policy_decision.ads:39:13: info: implicit aspect Always_Terminates on "In_Policy" has been proved, subprogram will terminate
+policy_decision.ads:42:06: info: data dependencies proved
+policy_decision.ads:44:13: info: implicit aspect Always_Terminates on "Decide" has been proved, subprogram will terminate
+policy_decision.ads:46:07: info: data dependencies proved
+policy_decision.ads:47:07: info: flow dependencies proved
+policy_decision.ads:49:10: info: postcondition proved
+policy_monitor.ads:7:13: info: implicit aspect Always_Terminates on "Is_Valid_Input" has been proved, subprogram will terminate
+policy_monitor.ads:9:16: info: range check proved
+policy_monitor.ads:12:06: info: data dependencies proved
+policy_monitor.ads:13:14: info: postcondition proved
+policy_monitor.ads:14:18: info: range check proved
+policy_monitor.ads:17:13: info: implicit aspect Always_Terminates on "Process_Request" has been proved, subprogram will terminate
+policy_monitor.ads:22:06: info: data dependencies proved
+policy_monitor.ads:23:06: info: flow dependencies proved
+policy_monitor.ads:25:08: info: postcondition proved
+policy_monitor.ads:25:21: info: range check proved
 validator.adb:5:19: info: range check proved
 validator.adb:50:29: info: range check proved
 validator.adb:53:10: info: range check proved
@@ -23,5 +43,5 @@ validator.ads:25:07: info: initialization of "Output" proved
 validator.ads:27:06: info: data dependencies proved
 validator.ads:28:06: info: flow dependencies proved
 validator.ads:33:08: info: postcondition proved
-validator.ads:34:33: info: range check proved
+validator.ads:35:49: info: range check proved
 Summary logged in /home/seed/Documents/Laboratoire_CSI4539/lab4/phase2_policy_monitor/obj/gnatprove/gnatprove.out
