@@ -1,0 +1,27 @@
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+validator.adb:5:19: info: range check proved
+validator.adb:50:29: info: range check proved
+validator.adb:53:10: info: range check proved
+validator.adb:53:18: info: index check proved
+validator.adb:53:28: info: range check proved
+validator.adb:53:28: info: index check proved
+validator.adb:53:37: info: length check proved
+validator.adb:53:40: info: length check proved
+validator.ads:8:13: info: implicit aspect Always_Terminates on "Fits_Buffer" has been proved, subprogram will terminate
+validator.ads:10:06: info: data dependencies proved
+validator.ads:11:14: info: postcondition proved
+validator.ads:11:41: info: range check proved
+validator.ads:13:13: info: implicit aspect Always_Terminates on "Is_Allowed_Char" has been proved, subprogram will terminate
+validator.ads:15:06: info: data dependencies proved
+validator.ads:17:13: info: implicit aspect Always_Terminates on "Is_Allowed_Input" has been proved, subprogram will terminate
+validator.ads:19:06: info: data dependencies proved
+validator.ads:23:07: info: initialization of "Accepted" proved
+validator.ads:24:07: info: initialization of "Copied_Length" proved
+validator.ads:25:07: info: initialization of "Output" proved
+validator.ads:27:06: info: data dependencies proved
+validator.ads:28:06: info: flow dependencies proved
+validator.ads:33:08: info: postcondition proved
+validator.ads:34:33: info: range check proved
+Summary logged in /home/seed/Documents/Laboratoire_CSI4539/lab4/phase2_policy_monitor/obj/gnatprove/gnatprove.out

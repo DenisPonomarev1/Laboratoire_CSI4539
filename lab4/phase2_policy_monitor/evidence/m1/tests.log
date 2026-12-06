@@ -1,0 +1,6 @@
+Empty input: ACCEPT
+Allowed input: ACCEPT
+Exactly 256 characters: ACCEPT
+257 characters: REJECT
+Disallowed semicolon: REJECT
+M1 validation tests passed.

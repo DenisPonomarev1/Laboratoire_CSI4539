@@ -1,5 +1,5 @@
 package Validator with SPARK_Mode => On is
-   Max_Length : constant Positive := 100;
+   Max_Length : constant Positive := 256;
 
    subtype Buffer_Index is Positive range 1 .. Max_Length;
    subtype Buffer_String is String (Buffer_Index);

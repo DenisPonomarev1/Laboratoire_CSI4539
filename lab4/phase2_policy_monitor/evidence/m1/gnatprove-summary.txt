@@ -1,0 +1,30 @@
+Summary of SPARK analysis
+=========================
+
+---------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow                      Provers   Justified   Unproved
+---------------------------------------------------------------------------------------------------
+Data Dependencies                 4           4                            .           .          .
+Flow Dependencies                 1           1                            .           .          .
+Initialization                    3           3                            .           .          .
+Non-Aliasing                      .           .                            .           .          .
+Run-time Checks                  11           .    11 (CVC5 93%, Trivial 7%)           .          .
+Assertions                        .           .                            .           .          .
+Functional Contracts              2           .                     2 (CVC5)           .          .
+LSP Verification                  .           .                            .           .          .
+Termination                       3           3                            .           .          .
+Concurrency                       .           .                            .           .          .
+---------------------------------------------------------------------------------------------------
+Total                            24    11 (46%)                     13 (54%)           .          .
+
+
+max steps used for successful proof: 2
+
+Analyzed 2 units
+in unit m1_validation_test, 0 subprograms and packages out of 0 analyzed
+in unit validator, 5 subprograms and packages out of 5 analyzed
+  Validator at validator.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Validator.Fits_Buffer at validator.ads:8 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  Validator.Is_Allowed_Char at validator.ads:13 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Validator.Is_Allowed_Input at validator.ads:17 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Validator.Validate_And_Copy at validator.ads:21 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (10 checks)
