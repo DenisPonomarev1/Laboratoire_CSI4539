@@ -4,18 +4,18 @@ Summary of SPARK analysis
 ---------------------------------------------------------------------------------------------------
 SPARK Analysis results        Total        Flow                      Provers   Justified   Unproved
 ---------------------------------------------------------------------------------------------------
-Data Dependencies                10          10                            .           .          .
+Data Dependencies                12          12                            .           .          .
 Flow Dependencies                 3           3                            .           .          .
 Initialization                    3           3                            .           .          .
 Non-Aliasing                      .           .                            .           .          .
-Run-time Checks                  14           .    14 (CVC5 94%, Trivial 6%)           .          .
+Run-time Checks                  13           .    13 (CVC5 94%, Trivial 6%)           .          .
 Assertions                        .           .                            .           .          .
 Functional Contracts              5           .     5 (CVC5 93%, Trivial 7%)           .          .
 LSP Verification                  .           .                            .           .          .
-Termination                       9           9                            .           .          .
+Termination                      11          11                            .           .          .
 Concurrency                       .           .                            .           .          .
 ---------------------------------------------------------------------------------------------------
-Total                            44    25 (57%)                     19 (43%)           .          .
+Total                            47    29 (62%)                     18 (38%)           .          .
 
 
 max steps used for successful proof: 2
@@ -28,10 +28,12 @@ in unit policy_decision, 5 subprograms and packages out of 5 analyzed
   Policy_Decision.In_Policy at policy_decision.ads:39 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
   Policy_Decision.Is_Authorized_New at policy_decision.ads:25 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
   Policy_Decision.Is_Authorized_Return at policy_decision.ads:34 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
-in unit policy_monitor, 3 subprograms and packages out of 3 analyzed
+in unit policy_monitor, 5 subprograms and packages out of 5 analyzed
   Policy_Monitor at policy_monitor.ads:6 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
-  Policy_Monitor.Is_Valid_Input at policy_monitor.ads:7 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
-  Policy_Monitor.Process_Request at policy_monitor.ads:17 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
+  Policy_Monitor.Is_Valid_Input at policy_monitor.ads:20 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  Policy_Monitor.Is_Whitelisted at policy_monitor.ads:30 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Monitor.Process_Request at policy_monitor.ads:55 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Policy_Monitor.Role_Is_Authorized at policy_monitor.ads:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
 in unit validator, 5 subprograms and packages out of 5 analyzed
   Validator at validator.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
   Validator.Fits_Buffer at validator.ads:8 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)

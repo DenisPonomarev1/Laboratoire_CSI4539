@@ -4,6 +4,19 @@ with Validator;
 use type Policy_Decision.Decision;
 
 package Policy_Monitor with SPARK_Mode => On is
+   type User_Role is (Admin, Operator, Viewer, Unknown_Role);
+   type Command is
+     (Status_Command, Audit_Command, Block_Command, Policy_Command,
+      Unknown_Command);
+   type Command_Option is
+     (No_Option,
+      Audit_Last_10,
+      Audit_Last_20,
+      Block_IP_Option,
+      Policy_Show,
+      Policy_Update,
+      Invalid_Option);
+
    function Is_Valid_Input (Raw_Input : String) return Boolean
    is
      (Raw_Input'Length <= Validator.Max_Length
@@ -14,15 +27,51 @@ package Policy_Monitor with SPARK_Mode => On is
        (Raw_Input'Length <= Validator.Max_Length
         and then Validator.Is_Allowed_Input (Raw_Input));
 
+   function Is_Whitelisted
+     (Cmd : Command; Opt : Command_Option) return Boolean
+   is
+     ((Cmd = Status_Command and then Opt = No_Option)
+       or else
+       (Cmd = Audit_Command
+        and then (Opt = Audit_Last_10 or else Opt = Audit_Last_20))
+       or else (Cmd = Block_Command and then Opt = Block_IP_Option)
+       or else
+       (Cmd = Policy_Command
+        and then (Opt = Policy_Show or else Opt = Policy_Update)))
+   with
+     Global => null;
+
+   function Matches_Enum
+     (Raw_Input : String; Cmd : Command; Opt : Command_Option) return Boolean
+   with
+     Global => null;
+
+   function Role_Is_Authorized
+     (Role : User_Role; Cmd : Command) return Boolean
+   is
+     (Role = Admin
+       or else
+         ((Cmd = Status_Command or else Cmd = Audit_Command)
+          and then (Role = Operator or else Role = Viewer))
+       or else (Cmd = Block_Command and then Role = Operator))
+   with
+     Global => null;
+
    function Process_Request
      (Raw_Input : String;
-      Req       : Policy_Decision.Request)
-      return Policy_Decision.Decision
+       Role      : User_Role;
+       Cmd       : Command;
+       Opt       : Command_Option;
+       Req       : Policy_Decision.Request)
+       return Policy_Decision.Decision
    with
      Global => null,
-     Depends => (Process_Request'Result => (Raw_Input, Req)),
+     Depends =>
+        (Process_Request'Result => (Raw_Input, Role, Cmd, Opt, Req)),
      Post =>
-       (if Raw_Input'Length > Validator.Max_Length
-          or else not Is_Valid_Input (Raw_Input)
-        then Process_Request'Result = Policy_Decision.Deny);
+        (if not Is_Valid_Input (Raw_Input)
+           or else not Matches_Enum (Raw_Input, Cmd, Opt)
+           or else not Is_Whitelisted (Cmd, Opt)
+           or else not Role_Is_Authorized (Role, Cmd)
+         then Process_Request'Result = Policy_Decision.Deny);
 end Policy_Monitor;

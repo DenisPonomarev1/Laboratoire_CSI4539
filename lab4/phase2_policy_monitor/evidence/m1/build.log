@@ -1,5 +1,6 @@
 Compile
    [Ada]          m1_validation_test.adb
+   [Ada]          policy_monitor.adb
 Bind
    [gprbind]      m1_validation_test.bexch
    [Ada]          m1_validation_test.ali

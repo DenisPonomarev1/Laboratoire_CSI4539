@@ -1,0 +1,45 @@
+Summary of SPARK analysis
+=========================
+
+---------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow                      Provers   Justified   Unproved
+---------------------------------------------------------------------------------------------------
+Data Dependencies                13          13                            .           .          .
+Flow Dependencies                 3           3                            .           .          .
+Initialization                    3           3                            .           .          .
+Non-Aliasing                      .           .                            .           .          .
+Run-time Checks                  22           .    22 (CVC5 96%, Trivial 4%)           .          .
+Assertions                        .           .                            .           .          .
+Functional Contracts              5           .     5 (CVC5 93%, Trivial 7%)           .          .
+LSP Verification                  .           .                            .           .          .
+Termination                      13          13                            .           .          .
+Concurrency                       .           .                            .           .          .
+---------------------------------------------------------------------------------------------------
+Total                            59    32 (54%)                     27 (46%)           .          .
+
+
+max steps used for successful proof: 2
+
+Analyzed 5 units
+in unit m1_validation_test, 0 subprograms and packages out of 0 analyzed
+in unit policy_decision, 5 subprograms and packages out of 5 analyzed
+  Policy_Decision at policy_decision.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Decision.Decide at policy_decision.ads:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Policy_Decision.In_Policy at policy_decision.ads:39 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Decision.Is_Authorized_New at policy_decision.ads:25 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Decision.Is_Authorized_Return at policy_decision.ads:34 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+in unit policy_monitor, 7 subprograms and packages out of 7 analyzed
+  Policy_Monitor at policy_monitor.ads:6 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Monitor.Is_IPv4_Address at policy_monitor.adb:4 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (5 checks)
+  Policy_Monitor.Is_Valid_Input at policy_monitor.ads:20 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  Policy_Monitor.Is_Whitelisted at policy_monitor.ads:30 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Policy_Monitor.Matches_Enum at policy_monitor.ads:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (4 checks)
+  Policy_Monitor.Process_Request at policy_monitor.ads:60 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Policy_Monitor.Role_Is_Authorized at policy_monitor.ads:49 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+in unit policy_monitor_test, 0 subprograms and packages out of 0 analyzed
+in unit validator, 5 subprograms and packages out of 5 analyzed
+  Validator at validator.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Validator.Fits_Buffer at validator.ads:8 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  Validator.Is_Allowed_Char at validator.ads:13 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Validator.Is_Allowed_Input at validator.ads:17 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Validator.Validate_And_Copy at validator.ads:21 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (10 checks)

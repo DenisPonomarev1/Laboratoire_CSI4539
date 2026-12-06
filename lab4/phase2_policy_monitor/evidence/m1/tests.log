@@ -3,8 +3,16 @@ Allowed input: ACCEPT
 Exactly 256 characters: ACCEPT
 257 characters: REJECT
 Disallowed semicolon: REJECT
-Valid request reaches R7 decision: ALLOW
-256-character request passes validation: ALLOW
-Invalid characters rejected before R7 decision: DENY
-Overlong request rejected before R7 decision: DENY
-M1 validation tests passed.
+Admin status: ALLOW
+Viewer status: ALLOW
+Admin audit last 10: ALLOW
+Operator audit last 20: ALLOW
+Admin block IP: ALLOW
+Operator block IP: ALLOW
+Viewer block IP denied: DENY
+Admin policy update: ALLOW
+Operator policy update denied: DENY
+Unknown audit option denied: DENY
+Invalid characters denied first: DENY
+Overlong request denied first: DENY
+M1/M2 monitor tests passed.

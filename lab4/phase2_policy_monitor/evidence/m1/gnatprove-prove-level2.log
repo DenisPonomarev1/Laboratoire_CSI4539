@@ -11,16 +11,19 @@ policy_decision.ads:44:13: info: implicit aspect Always_Terminates on "Decide" h
 policy_decision.ads:46:07: info: data dependencies proved
 policy_decision.ads:47:07: info: flow dependencies proved
 policy_decision.ads:49:10: info: postcondition proved
-policy_monitor.ads:7:13: info: implicit aspect Always_Terminates on "Is_Valid_Input" has been proved, subprogram will terminate
-policy_monitor.ads:9:16: info: range check proved
-policy_monitor.ads:12:06: info: data dependencies proved
-policy_monitor.ads:13:14: info: postcondition proved
-policy_monitor.ads:14:18: info: range check proved
-policy_monitor.ads:17:13: info: implicit aspect Always_Terminates on "Process_Request" has been proved, subprogram will terminate
-policy_monitor.ads:22:06: info: data dependencies proved
-policy_monitor.ads:23:06: info: flow dependencies proved
-policy_monitor.ads:25:08: info: postcondition proved
-policy_monitor.ads:25:21: info: range check proved
+policy_monitor.ads:20:13: info: implicit aspect Always_Terminates on "Is_Valid_Input" has been proved, subprogram will terminate
+policy_monitor.ads:22:16: info: range check proved
+policy_monitor.ads:25:06: info: data dependencies proved
+policy_monitor.ads:26:14: info: postcondition proved
+policy_monitor.ads:27:18: info: range check proved
+policy_monitor.ads:30:13: info: implicit aspect Always_Terminates on "Is_Whitelisted" has been proved, subprogram will terminate
+policy_monitor.ads:42:06: info: data dependencies proved
+policy_monitor.ads:44:13: info: implicit aspect Always_Terminates on "Role_Is_Authorized" has been proved, subprogram will terminate
+policy_monitor.ads:53:06: info: data dependencies proved
+policy_monitor.ads:55:13: info: implicit aspect Always_Terminates on "Process_Request" has been proved, subprogram will terminate
+policy_monitor.ads:63:06: info: data dependencies proved
+policy_monitor.ads:64:06: info: flow dependencies proved
+policy_monitor.ads:67:09: info: postcondition proved
 validator.adb:5:19: info: range check proved
 validator.adb:50:29: info: range check proved
 validator.adb:53:10: info: range check proved
