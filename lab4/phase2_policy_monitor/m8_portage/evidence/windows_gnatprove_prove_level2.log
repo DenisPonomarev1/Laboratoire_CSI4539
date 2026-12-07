@@ -1,0 +1,291 @@
+﻿Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+gnatprove :  info: initialization of "Tail" proved
+At line:35 char:97
++ ... og') -Cmd { gnatprove -P phase2_policy_monitor.gpr --mode=prove --lev ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( info: initialization of "Tail" proved:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--> audit_log.adb:15:07
+
+ info: division check proved
+--> audit_log.adb:18:53
+
+ info: range check proved
+--> audit_log.adb:20:33
+
+ info: division check proved
+--> audit_log.adb:24:49
+
+ info: initialization of "Index" proved
+--> audit_log.adb:41:07
+
+ info: division check proved
+--> audit_log.adb:47:50
+
+ info: implicit aspect Always_Terminates on "Size" has been proved, subprogram will terminate
+--> audit_log.ads:30:13
+
+ info: data dependencies proved
+--> audit_log.ads:32:06
+
+ info: implicit aspect Always_Terminates on "Overflowed" has been proved, subprogram will terminate
+--> audit_log.ads:34:13
+
+ info: data dependencies proved
+--> audit_log.ads:36:06
+
+ info: initialization of "Log" proved
+--> audit_log.ads:38:26
+
+ info: data dependencies proved
+--> audit_log.ads:40:06
+
+ info: postcondition proved
+--> audit_log.ads:41:14
+
+ info: initialization of "Outcome" proved
+--> audit_log.ads:46:07
+
+ info: data dependencies proved
+--> audit_log.ads:48:06
+
+ info: flow dependencies proved
+--> audit_log.ads:49:06
+
+ info: postcondition proved
+--> audit_log.ads:51:08
+
+ info: initialization of "Item" proved
+--> audit_log.ads:59:07
+
+ info: initialization of "Found" proved
+--> audit_log.ads:60:07
+
+ info: data dependencies proved
+--> audit_log.ads:62:06
+
+ info: flow dependencies proved
+--> audit_log.ads:63:06
+
+ info: postcondition proved
+--> audit_log.ads:65:14
+ info: implicit aspect Always_Terminates on "Is_Authorized_New" has been proved, subprogram will terminate
+--> policy_decision.ads:25:13
+
+ info: data dependencies proved
+--> policy_decision.ads:32:06
+
+ info: implicit aspect Always_Terminates on "Is_Authorized_Return" has been proved, subprogram will terminate
+--> policy_decision.ads:34:13
+
+ info: data dependencies proved
+--> policy_decision.ads:37:06
+
+ info: implicit aspect Always_Terminates on "In_Policy" has been proved, subprogram will terminate
+--> policy_decision.ads:39:13
+
+ info: data dependencies proved
+--> policy_decision.ads:42:06
+
+ info: implicit aspect Always_Terminates on "Decide" has been proved, subprogram will terminate
+--> policy_decision.ads:44:13
+
+ info: data dependencies proved
+--> policy_decision.ads:46:07
+
+ info: flow dependencies proved
+--> policy_decision.ads:47:07
+
+ info: postcondition proved
+--> policy_decision.ads:49:10
+ info: implicit aspect Always_Terminates on "Is_IPv4_Address" has been proved, subprogram will terminate
+--> policy_monitor.adb:8:13
+
+ info: cannot unroll loop (too many loop iterations) [info-unrolling-inlining]
+--> policy_monitor.adb:17:30
+
+ info: range check proved
+--> policy_monitor.adb:27:46
+
+ info: overflow check proved
+--> policy_monitor.adb:34:48
+
+ info: range check proved
+--> policy_monitor.adb:34:48
+
+ info: range check proved
+--> policy_monitor.adb:35:43
+
+ info: range check proved
+--> policy_monitor.adb:41:40
+
+ info: range check proved
+--> policy_monitor.adb:68:24
+
+ info: overflow check proved
+--> policy_monitor.adb:70:36
+
+ info: no contextual analysis of "Is_IPv4_Address" (in potentially unevaluated context)
+--> policy_monitor.adb:71:24
+
+ info: range check proved
+--> policy_monitor.adb:72:18
+
+ info: overflow check proved
+--> policy_monitor.adb:73:37
+
+ info: initialization of "Reason" proved
+--> policy_monitor.adb:99:07
+
+ info: implicit aspect Always_Terminates on "Is_Valid_Input" has been proved, subprogram will terminate
+--> policy_monitor.ads:23:13
+
+ info: range check proved
+--> policy_monitor.ads:25:16
+
+ info: data dependencies proved
+--> policy_monitor.ads:28:06
+
+ info: postcondition proved
+--> policy_monitor.ads:29:14
+
+ info: range check proved
+--> policy_monitor.ads:30:18
+
+ info: implicit aspect Always_Terminates on "Is_Whitelisted" has been proved, subprogram will terminate
+--> policy_monitor.ads:33:13
+
+ info: data dependencies proved
+--> policy_monitor.ads:45:06
+
+ info: implicit aspect Always_Terminates on "Matches_Enum" has been proved, subprogram will terminate
+--> policy_monitor.ads:47:13
+
+ info: data dependencies proved
+--> policy_monitor.ads:50:06
+
+ info: implicit aspect Always_Terminates on "Role_Is_Authorized" has been proved, subprogram will terminate
+--> policy_monitor.ads:52:13
+
+ info: data dependencies proved
+--> policy_monitor.ads:61:06
+
+ info: initialization of "Result" proved
+--> policy_monitor.ads:73:08
+
+ info: initialization of "Rate_Result" proved
+--> policy_monitor.ads:74:08
+
+ info: initialization of "Log_Result" proved
+--> policy_monitor.ads:75:08
+
+ info: data dependencies proved
+--> policy_monitor.ads:77:06
+
+ info: flow dependencies proved
+--> policy_monitor.ads:78:06
+
+ info: postcondition proved
+--> policy_monitor.ads:87:09
+ info: cannot unroll loop (too many loop iterations) [info-unrolling-inlining]
+--> rate_limiter.adb:18:27
+
+ info: overflow check proved
+--> rate_limiter.adb:34:21
+
+ info: overflow check proved
+--> rate_limiter.adb:47:19
+
+ info: range check proved
+--> rate_limiter.adb:56:53
+
+ info: initialization of "Limiter" proved
+--> rate_limiter.ads:14:26
+
+ info: data dependencies proved
+--> rate_limiter.ads:16:06
+
+ info: initialization of "Outcome" proved
+--> rate_limiter.ads:22:07
+
+ info: data dependencies proved
+--> rate_limiter.ads:24:06
+
+ info: flow dependencies proved
+--> rate_limiter.ads:25:06
+ info: range check proved
+--> validator.adb:5:19
+
+ info: cannot unroll loop (too many loop iterations) [info-unrolling-inlining]
+--> validator.adb:22:28
+
+ info: range check proved
+--> validator.adb:50:29
+
+ info: range check proved
+--> validator.adb:53:10
+
+ info: index check proved
+--> validator.adb:53:18
+
+ info: range check proved
+--> validator.adb:53:28
+
+ info: index check proved
+--> validator.adb:53:28
+
+ info: length check proved
+--> validator.adb:53:37
+
+ info: length check proved
+--> validator.adb:53:40
+
+ info: implicit aspect Always_Terminates on "Fits_Buffer" has been proved, subprogram will terminate
+--> validator.ads:8:13
+
+ info: data dependencies proved
+--> validator.ads:10:06
+
+ info: postcondition proved
+--> validator.ads:11:14
+
+ info: range check proved
+--> validator.ads:11:41
+
+ info: implicit aspect Always_Terminates on "Is_Allowed_Char" has been proved, subprogram will terminate
+--> validator.ads:13:13
+
+ info: data dependencies proved
+--> validator.ads:15:06
+
+ info: implicit aspect Always_Terminates on "Is_Allowed_Input" has been proved, subprogram will terminate
+--> validator.ads:17:13
+
+ info: data dependencies proved
+--> validator.ads:19:06
+
+ info: initialization of "Accepted" proved
+--> validator.ads:23:07
+
+ info: initialization of "Copied_Length" proved
+--> validator.ads:24:07
+
+ info: initialization of "Output" proved
+--> validator.ads:25:07
+
+ info: data dependencies proved
+--> validator.ads:27:06
+
+ info: flow dependencies proved
+--> validator.ads:28:06
+
+ info: postcondition proved
+--> validator.ads:33:08
+
+ info: range check proved
+--> validator.ads:35:49
+Success: all checks proved (93 checks).
+Summary logged in C:\Users\denis\Documents\Fall 2026\CSI 4799\ProjetFinal\Laboratoire_CSI4539\lab4\phase2_policy_monitor\obj\gnatprove\gnatprove.out

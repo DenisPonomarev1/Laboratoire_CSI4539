@@ -1,0 +1,13 @@
+﻿Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: analysis of data and information flow ...
+gnatprove :  info: no contextual analysis of "Is_IPv4_Address" (in potentially unevaluated context)
+At line:31 char:88
++ ... og') -Cmd { gnatprove -P phase2_policy_monitor.gpr --mode=flow --outp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( info: no conte...luated context):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--> policy_monitor.adb:71:24
+Success: all checks proved (55 checks).
+Summary logged in C:\Users\denis\Documents\Fall 2026\CSI 4799\ProjetFinal\Laboratoire_CSI4539\lab4\phase2_policy_monitor\obj\gnatprove\gnatprove.out
