@@ -1,5 +1,8 @@
 with Audit_Log;
+with Rate_Limiter;
 with Validator;
+
+use type Rate_Limiter.Check_Result;
 
 package body Policy_Monitor with SPARK_Mode => On is
    function Is_IPv4_Address (Address : String) return Boolean is
@@ -85,14 +88,29 @@ package body Policy_Monitor with SPARK_Mode => On is
       Cmd       : Command;
       Opt       : Command_Option;
       Req       : Policy_Decision.Request;
+      Client    : Rate_Limiter.Client_IP;
       Timestamp_Ms : Natural;
+      Limiter   : in out Rate_Limiter.State;
       Log       : in out Audit_Log.Queue;
       Result    : out Policy_Decision.Decision;
+      Rate_Result : out Rate_Limiter.Check_Result;
       Log_Result : out Audit_Log.Append_Result)
    is
-      Reason : Audit_Log.Decision_Reason;
+      Reason         : Audit_Log.Decision_Reason;
    begin
-      if not Is_Valid_Input (Raw_Input) then
+      Rate_Limiter.Check_Request
+        (Limiter, Client, Timestamp_Ms, Rate_Result);
+
+      if Rate_Result = Rate_Limiter.Limit_Exceeded then
+         Result := Policy_Decision.Deny;
+         Reason := Audit_Log.Denied_Rate_Limit;
+      elsif Rate_Result = Rate_Limiter.Clock_Reversed then
+         Result := Policy_Decision.Deny;
+         Reason := Audit_Log.Denied_Rate_Clock;
+      elsif Rate_Result = Rate_Limiter.Client_Table_Full then
+         Result := Policy_Decision.Deny;
+         Reason := Audit_Log.Denied_Client_Table_Full;
+      elsif not Is_Valid_Input (Raw_Input) then
          Result := Policy_Decision.Deny;
          Reason := Audit_Log.Denied_Invalid_Input;
       elsif not Matches_Enum (Raw_Input, Cmd, Opt) then

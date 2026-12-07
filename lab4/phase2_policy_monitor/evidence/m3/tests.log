@@ -31,4 +31,7 @@ Invalid characters denied first: DENY
 Overlong request denied first: DENY
 R7 denial remains effective: DENY
 Audit queue: 256 entries retained; 257th append signaled overflow.
-M1/M2/M3 monitor tests passed.
+Client A request 11 in the window: DENY (rate-limit reason logged)
+Client B request in the same interval: ALLOW (separate quota)
+Client A after one-second window: ALLOW (quota reset)
+M1-M4 monitor tests passed.

@@ -7,22 +7,22 @@ audit_log.adb:20:33: info: range check proved
 audit_log.adb:24:49: info: division check proved
 audit_log.adb:41:07: info: initialization of "Index" proved
 audit_log.adb:47:50: info: division check proved
-audit_log.ads:27:13: info: implicit aspect Always_Terminates on "Size" has been proved, subprogram will terminate
-audit_log.ads:29:06: info: data dependencies proved
-audit_log.ads:31:13: info: implicit aspect Always_Terminates on "Overflowed" has been proved, subprogram will terminate
-audit_log.ads:33:06: info: data dependencies proved
-audit_log.ads:35:26: info: initialization of "Log" proved
-audit_log.ads:37:06: info: data dependencies proved
-audit_log.ads:38:14: info: postcondition proved
-audit_log.ads:43:07: info: initialization of "Outcome" proved
-audit_log.ads:45:06: info: data dependencies proved
-audit_log.ads:46:06: info: flow dependencies proved
-audit_log.ads:48:08: info: postcondition proved
-audit_log.ads:56:07: info: initialization of "Item" proved
-audit_log.ads:57:07: info: initialization of "Found" proved
-audit_log.ads:59:06: info: data dependencies proved
-audit_log.ads:60:06: info: flow dependencies proved
-audit_log.ads:62:14: info: postcondition proved
+audit_log.ads:30:13: info: implicit aspect Always_Terminates on "Size" has been proved, subprogram will terminate
+audit_log.ads:32:06: info: data dependencies proved
+audit_log.ads:34:13: info: implicit aspect Always_Terminates on "Overflowed" has been proved, subprogram will terminate
+audit_log.ads:36:06: info: data dependencies proved
+audit_log.ads:38:26: info: initialization of "Log" proved
+audit_log.ads:40:06: info: data dependencies proved
+audit_log.ads:41:14: info: postcondition proved
+audit_log.ads:46:07: info: initialization of "Outcome" proved
+audit_log.ads:48:06: info: data dependencies proved
+audit_log.ads:49:06: info: flow dependencies proved
+audit_log.ads:51:08: info: postcondition proved
+audit_log.ads:59:07: info: initialization of "Item" proved
+audit_log.ads:60:07: info: initialization of "Found" proved
+audit_log.ads:62:06: info: data dependencies proved
+audit_log.ads:63:06: info: flow dependencies proved
+audit_log.ads:65:14: info: postcondition proved
 policy_decision.ads:25:13: info: implicit aspect Always_Terminates on "Is_Authorized_New" has been proved, subprogram will terminate
 policy_decision.ads:32:06: info: data dependencies proved
 policy_decision.ads:34:13: info: implicit aspect Always_Terminates on "Is_Authorized_Return" has been proved, subprogram will terminate
@@ -33,33 +33,42 @@ policy_decision.ads:44:13: info: implicit aspect Always_Terminates on "Decide" h
 policy_decision.ads:46:07: info: data dependencies proved
 policy_decision.ads:47:07: info: flow dependencies proved
 policy_decision.ads:49:10: info: postcondition proved
-policy_monitor.adb:5:13: info: implicit aspect Always_Terminates on "Is_IPv4_Address" has been proved, subprogram will terminate
-policy_monitor.adb:24:46: info: range check proved
-policy_monitor.adb:31:48: info: overflow check proved
-policy_monitor.adb:31:48: info: range check proved
-policy_monitor.adb:32:43: info: range check proved
-policy_monitor.adb:38:40: info: range check proved
-policy_monitor.adb:65:24: info: range check proved
-policy_monitor.adb:67:36: info: overflow check proved
-policy_monitor.adb:69:18: info: range check proved
-policy_monitor.adb:70:37: info: overflow check proved
-policy_monitor.adb:93:07: info: initialization of "Reason" proved
-policy_monitor.ads:21:13: info: implicit aspect Always_Terminates on "Is_Valid_Input" has been proved, subprogram will terminate
-policy_monitor.ads:23:16: info: range check proved
-policy_monitor.ads:26:06: info: data dependencies proved
-policy_monitor.ads:27:14: info: postcondition proved
-policy_monitor.ads:28:18: info: range check proved
-policy_monitor.ads:31:13: info: implicit aspect Always_Terminates on "Is_Whitelisted" has been proved, subprogram will terminate
-policy_monitor.ads:43:06: info: data dependencies proved
-policy_monitor.ads:45:13: info: implicit aspect Always_Terminates on "Matches_Enum" has been proved, subprogram will terminate
-policy_monitor.ads:48:06: info: data dependencies proved
-policy_monitor.ads:50:13: info: implicit aspect Always_Terminates on "Role_Is_Authorized" has been proved, subprogram will terminate
-policy_monitor.ads:59:06: info: data dependencies proved
-policy_monitor.ads:69:08: info: initialization of "Result" proved
-policy_monitor.ads:70:08: info: initialization of "Log_Result" proved
-policy_monitor.ads:72:06: info: data dependencies proved
-policy_monitor.ads:73:06: info: flow dependencies proved
-policy_monitor.ads:78:09: info: postcondition proved
+policy_monitor.adb:8:13: info: implicit aspect Always_Terminates on "Is_IPv4_Address" has been proved, subprogram will terminate
+policy_monitor.adb:27:46: info: range check proved
+policy_monitor.adb:34:48: info: overflow check proved
+policy_monitor.adb:34:48: info: range check proved
+policy_monitor.adb:35:43: info: range check proved
+policy_monitor.adb:41:40: info: range check proved
+policy_monitor.adb:68:24: info: range check proved
+policy_monitor.adb:70:36: info: overflow check proved
+policy_monitor.adb:72:18: info: range check proved
+policy_monitor.adb:73:37: info: overflow check proved
+policy_monitor.adb:99:07: info: initialization of "Reason" proved
+policy_monitor.ads:23:13: info: implicit aspect Always_Terminates on "Is_Valid_Input" has been proved, subprogram will terminate
+policy_monitor.ads:25:16: info: range check proved
+policy_monitor.ads:28:06: info: data dependencies proved
+policy_monitor.ads:29:14: info: postcondition proved
+policy_monitor.ads:30:18: info: range check proved
+policy_monitor.ads:33:13: info: implicit aspect Always_Terminates on "Is_Whitelisted" has been proved, subprogram will terminate
+policy_monitor.ads:45:06: info: data dependencies proved
+policy_monitor.ads:47:13: info: implicit aspect Always_Terminates on "Matches_Enum" has been proved, subprogram will terminate
+policy_monitor.ads:50:06: info: data dependencies proved
+policy_monitor.ads:52:13: info: implicit aspect Always_Terminates on "Role_Is_Authorized" has been proved, subprogram will terminate
+policy_monitor.ads:61:06: info: data dependencies proved
+policy_monitor.ads:73:08: info: initialization of "Result" proved
+policy_monitor.ads:74:08: info: initialization of "Rate_Result" proved
+policy_monitor.ads:75:08: info: initialization of "Log_Result" proved
+policy_monitor.ads:77:06: info: data dependencies proved
+policy_monitor.ads:78:06: info: flow dependencies proved
+policy_monitor.ads:87:09: info: postcondition proved
+rate_limiter.adb:34:21: info: overflow check proved
+rate_limiter.adb:47:19: info: overflow check proved
+rate_limiter.adb:56:53: info: range check proved
+rate_limiter.ads:14:26: info: initialization of "Limiter" proved
+rate_limiter.ads:16:06: info: data dependencies proved
+rate_limiter.ads:22:07: info: initialization of "Outcome" proved
+rate_limiter.ads:24:06: info: data dependencies proved
+rate_limiter.ads:25:06: info: flow dependencies proved
 validator.adb:5:19: info: range check proved
 validator.adb:50:29: info: range check proved
 validator.adb:53:10: info: range check proved

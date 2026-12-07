@@ -1,8 +1,10 @@
 with Audit_Log;
 with Policy_Decision;
+with Rate_Limiter;
 with Validator;
 
 use type Policy_Decision.Decision;
+use type Rate_Limiter.Check_Result;
 
 package Policy_Monitor with SPARK_Mode => On is
    type User_Role is (Admin, Operator, Viewer, Unknown_Role);
@@ -64,20 +66,28 @@ package Policy_Monitor with SPARK_Mode => On is
        Cmd       : Command;
        Opt       : Command_Option;
        Req       : Policy_Decision.Request;
+       Client    : Rate_Limiter.Client_IP;
        Timestamp_Ms : Natural;
+       Limiter   : in out Rate_Limiter.State;
        Log       : in out Audit_Log.Queue;
        Result    : out Policy_Decision.Decision;
+       Rate_Result : out Rate_Limiter.Check_Result;
        Log_Result : out Audit_Log.Append_Result)
    with
      Global => null,
      Depends =>
-        (Log => (Log, Raw_Input, Role, Cmd, Opt, Req, Timestamp_Ms),
-         Result => (Raw_Input, Role, Cmd, Opt, Req),
-         Log_Result => Log),
+       (Limiter => (Limiter, Client, Timestamp_Ms),
+        Log =>
+          (Log, Limiter, Raw_Input, Role, Cmd, Opt, Req, Timestamp_Ms, Client),
+        Result =>
+          (Limiter, Raw_Input, Role, Cmd, Opt, Req, Client, Timestamp_Ms),
+        Rate_Result => (Limiter, Client, Timestamp_Ms),
+        Log_Result => Log),
      Post =>
-        (if not Is_Valid_Input (Raw_Input)
-           or else not Matches_Enum (Raw_Input, Cmd, Opt)
-           or else not Is_Whitelisted (Cmd, Opt)
-           or else not Role_Is_Authorized (Role, Cmd)
+        (if Rate_Result /= Rate_Limiter.Within_Limit
+         or else not Is_Valid_Input (Raw_Input)
+         or else not Matches_Enum (Raw_Input, Cmd, Opt)
+         or else not Is_Whitelisted (Cmd, Opt)
+         or else not Role_Is_Authorized (Role, Cmd)
          then Result = Policy_Decision.Deny);
 end Policy_Monitor;

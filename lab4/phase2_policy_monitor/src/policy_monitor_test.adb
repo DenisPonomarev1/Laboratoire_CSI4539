@@ -1,12 +1,15 @@
 with Ada.Text_IO; use Ada.Text_IO;
 with Audit_Log;
+with Rate_Limiter;
 with Validator;
 with Policy_Decision;
 with Policy_Monitor;
 
 use type Policy_Decision.Decision;
 use type Audit_Log.Decision_Kind;
+use type Audit_Log.Decision_Reason;
 use type Audit_Log.Append_Result;
+use type Rate_Limiter.Check_Result;
 
 procedure Policy_Monitor_Test with SPARK_Mode => Off is
    Valid_256 : constant String (1 .. 256) := (others => 'A');
@@ -58,27 +61,35 @@ procedure Policy_Monitor_Test with SPARK_Mode => Off is
       Cmd      : Policy_Monitor.Command;
       Opt      : Policy_Monitor.Command_Option;
       Expected : Policy_Decision.Decision;
-      Req      : Policy_Decision.Request := Allowed_Request)
+      Req      : Policy_Decision.Request := Allowed_Request;
+      Client   : Rate_Limiter.Client_IP := (10, 9, 0, 5))
    is
       Log        : Audit_Log.Queue;
+      Limiter    : Rate_Limiter.State;
       Result     : Policy_Decision.Decision;
+      Rate_Result : Rate_Limiter.Check_Result;
       Log_Result : Audit_Log.Append_Result;
       Audit_Record : Audit_Log.Audit_Entry;
       Found      : Boolean;
    begin
       Audit_Log.Initialize (Log);
+      Rate_Limiter.Initialize (Limiter);
       Policy_Monitor.Process_Request
         (Raw_Input    => Input,
          Role         => Role,
          Cmd          => Cmd,
          Opt          => Opt,
          Req          => Req,
+         Client       => Client,
          Timestamp_Ms => 123,
+         Limiter      => Limiter,
          Log          => Log,
          Result       => Result,
+         Rate_Result  => Rate_Result,
          Log_Result   => Log_Result);
 
       pragma Assert (Result = Expected);
+      pragma Assert (Rate_Result = Rate_Limiter.Within_Limit);
       pragma Assert (Log_Result = Audit_Log.Stored);
       pragma Assert (Audit_Log.Size (Log) = 1);
       Audit_Log.Read_At (Log, 1, Audit_Record, Found);
@@ -94,12 +105,15 @@ procedure Policy_Monitor_Test with SPARK_Mode => Off is
 
    procedure Check_Audit_Saturation is
       Log        : Audit_Log.Queue;
+      Limiter    : Rate_Limiter.State;
       Result     : Policy_Decision.Decision;
+      Rate_Result : Rate_Limiter.Check_Result;
       Log_Result : Audit_Log.Append_Result;
       Audit_Record : Audit_Log.Audit_Entry;
       Found      : Boolean;
    begin
       Audit_Log.Initialize (Log);
+      Rate_Limiter.Initialize (Limiter);
       for I in 1 .. Audit_Log.Capacity + 1 loop
          Policy_Monitor.Process_Request
            (Raw_Input    => "status",
@@ -107,12 +121,16 @@ procedure Policy_Monitor_Test with SPARK_Mode => Off is
             Cmd          => Policy_Monitor.Status_Command,
             Opt          => Policy_Monitor.No_Option,
             Req          => Allowed_Request,
-            Timestamp_Ms => I,
+            Client       => (10, 9, 0, 5),
+            Timestamp_Ms => I * Rate_Limiter.Window_Length_Ms,
+            Limiter      => Limiter,
             Log          => Log,
             Result       => Result,
+            Rate_Result  => Rate_Result,
             Log_Result   => Log_Result);
 
          pragma Assert (Result = Policy_Decision.Allow);
+         pragma Assert (Rate_Result = Rate_Limiter.Within_Limit);
          if I <= Audit_Log.Capacity then
             pragma Assert (Log_Result = Audit_Log.Stored);
          else
@@ -123,15 +141,79 @@ procedure Policy_Monitor_Test with SPARK_Mode => Off is
       pragma Assert (Audit_Log.Size (Log) = Audit_Log.Capacity);
       pragma Assert (Audit_Log.Overflowed (Log));
       Audit_Log.Read_At (Log, 1, Audit_Record, Found);
-      pragma Assert (Found and then Audit_Record.Timestamp_Ms = 2);
+      pragma Assert
+        (Found and then
+           Audit_Record.Timestamp_Ms = 2 * Rate_Limiter.Window_Length_Ms);
       Audit_Log.Read_At
         (Log, Audit_Log.Capacity, Audit_Record, Found);
       pragma Assert
         (Found and then
-           Audit_Record.Timestamp_Ms = Audit_Log.Capacity + 1);
+           Audit_Record.Timestamp_Ms =
+             (Audit_Log.Capacity + 1) * Rate_Limiter.Window_Length_Ms);
       Put_Line
         ("Audit queue: 256 entries retained; 257th append signaled overflow.");
    end Check_Audit_Saturation;
+
+   procedure Check_Rate_Limit is
+      Log          : Audit_Log.Queue;
+      Limiter      : Rate_Limiter.State;
+      Result       : Policy_Decision.Decision;
+      Rate_Result  : Rate_Limiter.Check_Result;
+      Log_Result   : Audit_Log.Append_Result;
+      Rate_Record  : Audit_Log.Audit_Entry;
+      Found        : Boolean;
+      Client_A     : constant Rate_Limiter.Client_IP := (10, 9, 0, 5);
+      Client_B     : constant Rate_Limiter.Client_IP := (10, 9, 0, 6);
+
+      procedure Submit
+        (Client : Rate_Limiter.Client_IP;
+         At_Ms  : Natural)
+      is
+      begin
+         Policy_Monitor.Process_Request
+           (Raw_Input    => "status",
+            Role         => Policy_Monitor.Admin,
+            Cmd          => Policy_Monitor.Status_Command,
+            Opt          => Policy_Monitor.No_Option,
+            Req          => Allowed_Request,
+            Client       => Client,
+            Timestamp_Ms => At_Ms,
+            Limiter      => Limiter,
+            Log          => Log,
+            Result       => Result,
+            Rate_Result  => Rate_Result,
+            Log_Result   => Log_Result);
+      end Submit;
+   begin
+      Audit_Log.Initialize (Log);
+      Rate_Limiter.Initialize (Limiter);
+
+      for I in 1 .. Rate_Limiter.Requests_Per_Second loop
+         Submit (Client_A, 100 + I);
+         pragma Assert (Result = Policy_Decision.Allow);
+         pragma Assert (Rate_Result = Rate_Limiter.Within_Limit);
+      end loop;
+
+      Submit (Client_A, 999);
+      pragma Assert (Result = Policy_Decision.Deny);
+      pragma Assert (Rate_Result = Rate_Limiter.Limit_Exceeded);
+      pragma Assert (Log_Result = Audit_Log.Stored);
+      Audit_Log.Read_At (Log, 11, Rate_Record, Found);
+      pragma Assert
+        (Found and then Rate_Record.Reason = Audit_Log.Denied_Rate_Limit);
+      Put_Line ("Client A request 11 in the window: DENY (rate-limit reason logged)");
+
+      Submit (Client_B, 999);
+      pragma Assert (Result = Policy_Decision.Allow);
+      pragma Assert (Rate_Result = Rate_Limiter.Within_Limit);
+      Put_Line ("Client B request in the same interval: ALLOW (separate quota)");
+
+      Submit (Client_A, 1_101);
+      pragma Assert (Result = Policy_Decision.Allow);
+      pragma Assert (Rate_Result = Rate_Limiter.Within_Limit);
+      Put_Line
+        ("Client A after one-second window: ALLOW (quota reset)");
+   end Check_Rate_Limit;
 begin
    Check ("Empty input", "", True);
    Check ("Allowed input", "PING 192.168.60.5", True);
@@ -249,5 +331,6 @@ begin
       Policy_Decision.Deny, R7_Denied_Request);
 
    Check_Audit_Saturation;
-   Put_Line ("M1/M2/M3 monitor tests passed.");
+   Check_Rate_Limit;
+   Put_Line ("M1-M4 monitor tests passed.");
 end Policy_Monitor_Test;

@@ -12,6 +12,9 @@ package Audit_Log with SPARK_Mode => On is
       Denied_Command_Mismatch,
       Denied_Not_Whitelisted,
       Denied_Unauthorized_Role,
+      Denied_Rate_Limit,
+      Denied_Rate_Clock,
+      Denied_Client_Table_Full,
       Denied_By_R7);
 
    type Audit_Entry is record
