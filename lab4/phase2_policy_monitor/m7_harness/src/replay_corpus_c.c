@@ -5,9 +5,38 @@
 
 #define MAX_LINE 4096
 
+static const char *detect_decision(const char *output_path) {
+    static char line[MAX_LINE];
+    FILE *fp = fopen(output_path, "r");
+
+    if (fp == NULL) {
+        return "ERROR";
+    }
+
+    while (fgets(line, sizeof(line), fp)) {
+        if (strncmp(line, "DECISION=DENY", 13) == 0) {
+            fclose(fp);
+            return "DENY";
+        }
+        if (strncmp(line, "DECISION=ALLOW", 14) == 0) {
+            fclose(fp);
+            return "ALLOW";
+        }
+        if (strncmp(line, "DECISION=ERROR", 14) == 0) {
+            fclose(fp);
+            return "ERROR";
+        }
+    }
+
+    fclose(fp);
+    return "ERROR";
+}
+
 static int run_one_case(const char *cli_path, const char *input_line, FILE *report, int case_id) {
     char tmp_path[128];
+    char out_path[128];
     snprintf(tmp_path, sizeof(tmp_path), "/tmp/m7_input_case_%d.txt", case_id);
+    snprintf(out_path, sizeof(out_path), "/tmp/m7_cli_out_case_%d.txt", case_id);
 
     FILE *tmp = fopen(tmp_path, "w");
     if (tmp == NULL) {
@@ -18,17 +47,28 @@ static int run_one_case(const char *cli_path, const char *input_line, FILE *repo
     fclose(tmp);
 
     char cmd[MAX_LINE + 256];
-    snprintf(cmd, sizeof(cmd), "%s < %s > /tmp/m7_cli_out.txt 2>&1", cli_path, tmp_path);
+    snprintf(cmd, sizeof(cmd), "%s < %s > %s 2>&1", cli_path, tmp_path, out_path);
 
     int status = system(cmd);
-    int observed_deny = 0;
+    const char *decision = detect_decision(out_path);
+    int observed_deny = strcmp(decision, "DENY") == 0;
     if (status != -1 && WIFEXITED(status)) {
-        observed_deny = (WEXITSTATUS(status) != 0);
+        if (!observed_deny && WEXITSTATUS(status) == 0 && strcmp(decision, "ALLOW") != 0) {
+            decision = "ERROR";
+        }
+    } else {
+        decision = "ERROR";
+        observed_deny = 0;
     }
 
-    fprintf(report, "M7_C_%02d,%s,%s\n", case_id, observed_deny ? "DENY" : "ALLOW", observed_deny ? "YES" : "NO");
+        fprintf(report, "M7_C_%02d,%s,%s,%s\n",
+            case_id,
+            decision,
+            observed_deny ? "YES" : "NO",
+            observed_deny ? "DENY" : (strcmp(decision, "ALLOW") == 0 ? "ALLOW" : "ERROR"));
 
     remove(tmp_path);
+    remove(out_path);
     return observed_deny ? 0 : 1;
 }
 
@@ -55,7 +95,7 @@ int main(int argc, char **argv) {
         return 2;
     }
 
-    fprintf(report, "case_id,observed,match\n");
+    fprintf(report, "case_id,decision,match,observed\n");
 
     while (fgets(line, sizeof(line), corpus)) {
         size_t len = strlen(line);

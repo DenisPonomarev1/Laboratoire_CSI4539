@@ -17,13 +17,17 @@ def run_case(cli_path: pathlib.Path, raw_input: str):
     for line in proc.stdout.splitlines():
         if line.startswith("DECISION="):
             decision = line.split("=", 1)[1].strip()
-    if decision == "DENY" or proc.returncode != 0:
+
+    if decision == "DENY":
         observed = "DENY"
     elif decision == "ALLOW":
         observed = "ALLOW"
+    elif decision == "ERROR":
+        observed = "ERROR"
     else:
-        observed = "UNKNOWN"
-    return observed, proc.returncode, proc.stdout.strip(), proc.stderr.strip()
+        observed = "ERROR"
+
+    return observed, proc.returncode, proc.stdout.strip(), proc.stderr.strip(), decision
 
 
 def main():
@@ -43,7 +47,7 @@ def main():
         if not entry or entry.lstrip().startswith("#"):
             continue
         case_id += 1
-        observed, exit_code, stdout, stderr = run_case(cli_path, entry)
+        observed, exit_code, stdout, stderr, decision = run_case(cli_path, entry)
         expected = "DENY"
         match = "YES" if observed == expected else "NO"
         rows.append(
@@ -54,6 +58,7 @@ def main():
                 "observed": observed,
                 "match": match,
                 "exit_code": str(exit_code),
+                "decision": decision,
                 "stdout": stdout,
                 "stderr": stderr,
             }
@@ -70,6 +75,7 @@ def main():
                 "observed",
                 "match",
                 "exit_code",
+                "decision",
                 "stdout",
                 "stderr",
             ],

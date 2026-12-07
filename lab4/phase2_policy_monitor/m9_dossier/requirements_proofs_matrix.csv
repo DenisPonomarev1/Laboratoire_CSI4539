@@ -1,6 +1,10 @@
 requirement,acceptance_focus,artifact,verification,evidence_path,status
+M2,baseline monitor validation and proof,Policy_Monitor package,run_m2_checks.sh,evidence/m2/build.log; evidence/m2/tests.log; evidence/m2/gnatprove-summary.txt,implemented
+M3,audit queue behavior and proof,Audit_Log package,run_m3_checks.sh,evidence/m3/build.log; evidence/m3/tests.log; evidence/m3/gnatprove-summary.txt,implemented
+M4,per-client rate limiting and proof,Rate_Limiter package,run_m4_checks.sh,evidence/m4/build.log; evidence/m4/tests.log; evidence/m4/gnatprove-summary.txt,implemented
+M5,integrated secure processing path,Integrated monitor checks,run_m5_checks.sh,evidence/m5/build.log; evidence/m5/tests.log; evidence/m5/m5_summary.txt; evidence/m5/gnatprove-summary.txt,implemented
 M6,private-state package and C comparison,Monitor_Instance package,Ada and C two-instance tests,m6_private_state/evidence/m6_ada_test.log; m6_private_state/evidence/m6_c_test.log,implemented
-M7,replay >=30 dangerous inputs and refusal checks,Python/C harness + corpus,replay scripts,m7_harness/evidence/m7_python_replay.csv; m7_harness/evidence/m7_c_replay.csv,partial
-M7,saturate audit queue and rate limiter,saturation tests,saturation script,m7_harness/evidence/m7_saturation_status.txt,blocked_waiting_M3_M4
-M8,linux/windows build prove run comparison,portage table + linux baseline,collect_linux_baseline.sh,m8_portage/evidence/linux_baseline.md; m8_portage/M8_PORTABILITY_TABLE.md,partial
-M9,requirement sheets and team process records,dossier templates,manual completion,m9_dossier/requirement_sheets/*.md; m9_dossier/team_coordination_template.md,in_progress
+M7,replay >=30 dangerous inputs and refusal checks,Python/C harness + corpus,replay scripts,m7_harness/evidence/m7_python_replay.csv; m7_harness/evidence/m7_c_replay.csv; m7_harness/evidence/m7_requirement_status.txt,implemented
+M7,saturate audit queue and rate limiter,saturation tests,policy_monitor_test markers via run_m7_checks.sh,m7_harness/evidence/m7_saturation_status.txt; m7_harness/evidence/m7_saturation_checks.log; m7_harness/evidence/m7_requirement_status.txt,implemented
+M8,linux/windows build prove run comparison,portage table + linux baseline,collect_linux_baseline.sh + Windows host run,m8_portage/evidence/linux_baseline.md; m8_portage/M8_PORTABILITY_TABLE.md,blocked_windows_host_required
+M9,requirement sheets and team process records,dossier templates + treated disagreement,manual completion,m9_dossier/requirement_sheets/*.md; m9_dossier/team_coordination_template.md; m9_dossier/disagreement_record_template.md,implemented

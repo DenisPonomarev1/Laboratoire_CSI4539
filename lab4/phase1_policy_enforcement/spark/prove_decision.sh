@@ -18,6 +18,7 @@ cd "$ROOT_DIR"
 
 # Then run proof at level 2.
 "$GNATPROVE_BIN" -P phase1_decision.gpr --level=2 \
+  --prover=cvc5,z3,altergo \
   --output-msg-only > "$REPORT_DIR/gnatprove_prove_level2.txt" 2>&1
 
 echo "Proof reports written to:"

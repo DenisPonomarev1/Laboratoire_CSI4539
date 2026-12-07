@@ -1,5 +1,7 @@
+with Audit_Log;
 with Policy_Decision;
 with Policy_Monitor;
+with Rate_Limiter;
 
 use type Policy_Monitor.Command;
 use type Policy_Monitor.User_Role;
@@ -60,12 +62,29 @@ package body Monitor_Instance with SPARK_Mode => On is
       then
          Result := Policy_Decision.Deny;
       else
-         Result := Policy_Monitor.Process_Request
-           (Raw_Input => Raw_Input,
-            Role      => Role,
-            Cmd       => Cmd,
-            Opt       => Opt,
-            Req       => Req);
+         declare
+            Limiter : Rate_Limiter.State;
+            Log : Audit_Log.Queue;
+            Rate_Result : Rate_Limiter.Check_Result;
+            Log_Result : Audit_Log.Append_Result;
+         begin
+            Rate_Limiter.Initialize (Limiter);
+            Audit_Log.Initialize (Log);
+
+            Policy_Monitor.Process_Request
+              (Raw_Input    => Raw_Input,
+               Role         => Role,
+               Cmd          => Cmd,
+               Opt          => Opt,
+               Req          => Req,
+               Client       => (10, 9, 0, 5),
+               Timestamp_Ms => 123,
+               Limiter      => Limiter,
+               Log          => Log,
+               Result       => Result,
+               Rate_Result  => Rate_Result,
+               Log_Result   => Log_Result);
+         end;
       end if;
 
       if State.Processed < Natural'Last then

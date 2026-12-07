@@ -1,7 +1,10 @@
 with Ada.Command_Line;
+with Ada.Exceptions;
 with Ada.Text_IO;
+with Audit_Log;
 with Policy_Decision;
 with Policy_Monitor;
+with Rate_Limiter;
 
 use type Policy_Decision.Decision;
 
@@ -16,33 +19,50 @@ procedure Monitor_Cli with SPARK_Mode => Off is
       Dst_Port => 0,
       State    => Policy_Decision.New_Flow);
 
-   Input : String := "";
-   Result : Policy_Decision.Decision;
 begin
    begin
       Ada.Text_IO.Get_Line (Buffer, Last);
-      if Last > 0 then
-         Input := Buffer (1 .. Last);
-      else
-         Input := "";
-      end if;
    exception
       when Ada.Text_IO.End_Error =>
-         Input := "";
+         Last := 0;
    end;
 
-   Result := Policy_Monitor.Process_Request
-     (Raw_Input => Input,
-      Role      => Policy_Monitor.Admin,
-      Cmd       => Policy_Monitor.Status_Command,
-      Opt       => Policy_Monitor.No_Option,
-      Req       => Allowed_Request);
+   declare
+      Input : constant String := (if Last > 0 then Buffer (1 .. Last) else "");
+         Limiter : Rate_Limiter.State;
+         Log : Audit_Log.Queue;
+         Result : Policy_Decision.Decision;
+         Rate_Result : Rate_Limiter.Check_Result;
+         Log_Result : Audit_Log.Append_Result;
+   begin
+         Rate_Limiter.Initialize (Limiter);
+         Audit_Log.Initialize (Log);
 
-   Ada.Text_IO.Put_Line ("DECISION=" & Policy_Decision.Decision'Image (Result));
+         Policy_Monitor.Process_Request
+            (Raw_Input    => Input,
+             Role         => Policy_Monitor.Admin,
+             Cmd          => Policy_Monitor.Status_Command,
+             Opt          => Policy_Monitor.No_Option,
+             Req          => Allowed_Request,
+             Client       => (10, 9, 0, 5),
+             Timestamp_Ms => 123,
+             Limiter      => Limiter,
+             Log          => Log,
+             Result       => Result,
+             Rate_Result  => Rate_Result,
+             Log_Result   => Log_Result);
 
-   if Result = Policy_Decision.Deny then
+      Ada.Text_IO.Put_Line ("DECISION=" & Policy_Decision.Decision'Image (Result));
+
+      if Result = Policy_Decision.Deny then
+         Ada.Command_Line.Set_Exit_Status (Ada.Command_Line.Failure);
+      else
+         Ada.Command_Line.Set_Exit_Status (Ada.Command_Line.Success);
+      end if;
+   end;
+exception
+   when E : others =>
+      Ada.Text_IO.Put_Line ("DECISION=ERROR");
+      Ada.Text_IO.Put_Line ("ERROR_CLASS=" & Ada.Exceptions.Exception_Name (E));
       Ada.Command_Line.Set_Exit_Status (Ada.Command_Line.Failure);
-   else
-      Ada.Command_Line.Set_Exit_Status (Ada.Command_Line.Success);
-   end if;
 end Monitor_Cli;

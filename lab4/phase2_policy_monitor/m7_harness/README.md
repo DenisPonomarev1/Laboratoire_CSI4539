@@ -19,8 +19,14 @@ cd lab4/phase2_policy_monitor/m7_harness
 
 Outputs are written to `evidence/`.
 
-## Limitation note
+## Saturation note
 
-Queue/rate saturation acceptance checks require M3/M4 APIs. The script writes
-`evidence/m7_saturation_status.txt` with an explicit BLOCKED reason when those
-APIs are not yet present.
+When M3/M4 modules are present (`src/audit_log.ads` and
+`src/rate_limiter.ads`), the script runs saturation validation through
+`policy_monitor_test` and records results in:
+
+- `evidence/m7_saturation_status.txt`
+- `evidence/m7_saturation_checks.log`
+
+If the modules are not present, the script writes an explicit `BLOCKED` status
+to keep requirement tracking accurate.
