@@ -1,0 +1,11 @@
+Compile
+   [Ada]          policy_monitor_test.adb
+   [Ada]          audit_log.adb
+   [Ada]          policy_decision.adb
+   [Ada]          policy_monitor.adb
+   [Ada]          validator.adb
+Bind
+   [gprbind]      policy_monitor_test.bexch
+   [Ada]          policy_monitor_test.ali
+Link
+   [link]         policy_monitor_test.adb

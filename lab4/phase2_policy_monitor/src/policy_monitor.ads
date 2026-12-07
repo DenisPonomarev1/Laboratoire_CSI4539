@@ -1,3 +1,4 @@
+with Audit_Log;
 with Policy_Decision;
 with Validator;
 
@@ -57,21 +58,26 @@ package Policy_Monitor with SPARK_Mode => On is
    with
      Global => null;
 
-   function Process_Request
+   procedure Process_Request
      (Raw_Input : String;
        Role      : User_Role;
        Cmd       : Command;
        Opt       : Command_Option;
-       Req       : Policy_Decision.Request)
-       return Policy_Decision.Decision
+       Req       : Policy_Decision.Request;
+       Timestamp_Ms : Natural;
+       Log       : in out Audit_Log.Queue;
+       Result    : out Policy_Decision.Decision;
+       Log_Result : out Audit_Log.Append_Result)
    with
      Global => null,
      Depends =>
-        (Process_Request'Result => (Raw_Input, Role, Cmd, Opt, Req)),
+        (Log => (Log, Raw_Input, Role, Cmd, Opt, Req, Timestamp_Ms),
+         Result => (Raw_Input, Role, Cmd, Opt, Req),
+         Log_Result => Log),
      Post =>
         (if not Is_Valid_Input (Raw_Input)
            or else not Matches_Enum (Raw_Input, Cmd, Opt)
            or else not Is_Whitelisted (Cmd, Opt)
            or else not Role_Is_Authorized (Role, Cmd)
-         then Process_Request'Result = Policy_Decision.Deny);
+         then Result = Policy_Decision.Deny);
 end Policy_Monitor;

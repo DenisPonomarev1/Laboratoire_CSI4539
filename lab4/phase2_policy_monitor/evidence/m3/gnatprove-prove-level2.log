@@ -1,0 +1,86 @@
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+audit_log.adb:15:07: info: initialization of "Tail" proved
+audit_log.adb:18:53: info: division check proved
+audit_log.adb:20:33: info: range check proved
+audit_log.adb:24:49: info: division check proved
+audit_log.adb:41:07: info: initialization of "Index" proved
+audit_log.adb:47:50: info: division check proved
+audit_log.ads:27:13: info: implicit aspect Always_Terminates on "Size" has been proved, subprogram will terminate
+audit_log.ads:29:06: info: data dependencies proved
+audit_log.ads:31:13: info: implicit aspect Always_Terminates on "Overflowed" has been proved, subprogram will terminate
+audit_log.ads:33:06: info: data dependencies proved
+audit_log.ads:35:26: info: initialization of "Log" proved
+audit_log.ads:37:06: info: data dependencies proved
+audit_log.ads:38:14: info: postcondition proved
+audit_log.ads:43:07: info: initialization of "Outcome" proved
+audit_log.ads:45:06: info: data dependencies proved
+audit_log.ads:46:06: info: flow dependencies proved
+audit_log.ads:48:08: info: postcondition proved
+audit_log.ads:56:07: info: initialization of "Item" proved
+audit_log.ads:57:07: info: initialization of "Found" proved
+audit_log.ads:59:06: info: data dependencies proved
+audit_log.ads:60:06: info: flow dependencies proved
+audit_log.ads:62:14: info: postcondition proved
+policy_decision.ads:25:13: info: implicit aspect Always_Terminates on "Is_Authorized_New" has been proved, subprogram will terminate
+policy_decision.ads:32:06: info: data dependencies proved
+policy_decision.ads:34:13: info: implicit aspect Always_Terminates on "Is_Authorized_Return" has been proved, subprogram will terminate
+policy_decision.ads:37:06: info: data dependencies proved
+policy_decision.ads:39:13: info: implicit aspect Always_Terminates on "In_Policy" has been proved, subprogram will terminate
+policy_decision.ads:42:06: info: data dependencies proved
+policy_decision.ads:44:13: info: implicit aspect Always_Terminates on "Decide" has been proved, subprogram will terminate
+policy_decision.ads:46:07: info: data dependencies proved
+policy_decision.ads:47:07: info: flow dependencies proved
+policy_decision.ads:49:10: info: postcondition proved
+policy_monitor.adb:5:13: info: implicit aspect Always_Terminates on "Is_IPv4_Address" has been proved, subprogram will terminate
+policy_monitor.adb:24:46: info: range check proved
+policy_monitor.adb:31:48: info: overflow check proved
+policy_monitor.adb:31:48: info: range check proved
+policy_monitor.adb:32:43: info: range check proved
+policy_monitor.adb:38:40: info: range check proved
+policy_monitor.adb:65:24: info: range check proved
+policy_monitor.adb:67:36: info: overflow check proved
+policy_monitor.adb:69:18: info: range check proved
+policy_monitor.adb:70:37: info: overflow check proved
+policy_monitor.adb:93:07: info: initialization of "Reason" proved
+policy_monitor.ads:21:13: info: implicit aspect Always_Terminates on "Is_Valid_Input" has been proved, subprogram will terminate
+policy_monitor.ads:23:16: info: range check proved
+policy_monitor.ads:26:06: info: data dependencies proved
+policy_monitor.ads:27:14: info: postcondition proved
+policy_monitor.ads:28:18: info: range check proved
+policy_monitor.ads:31:13: info: implicit aspect Always_Terminates on "Is_Whitelisted" has been proved, subprogram will terminate
+policy_monitor.ads:43:06: info: data dependencies proved
+policy_monitor.ads:45:13: info: implicit aspect Always_Terminates on "Matches_Enum" has been proved, subprogram will terminate
+policy_monitor.ads:48:06: info: data dependencies proved
+policy_monitor.ads:50:13: info: implicit aspect Always_Terminates on "Role_Is_Authorized" has been proved, subprogram will terminate
+policy_monitor.ads:59:06: info: data dependencies proved
+policy_monitor.ads:69:08: info: initialization of "Result" proved
+policy_monitor.ads:70:08: info: initialization of "Log_Result" proved
+policy_monitor.ads:72:06: info: data dependencies proved
+policy_monitor.ads:73:06: info: flow dependencies proved
+policy_monitor.ads:78:09: info: postcondition proved
+validator.adb:5:19: info: range check proved
+validator.adb:50:29: info: range check proved
+validator.adb:53:10: info: range check proved
+validator.adb:53:18: info: index check proved
+validator.adb:53:28: info: range check proved
+validator.adb:53:28: info: index check proved
+validator.adb:53:37: info: length check proved
+validator.adb:53:40: info: length check proved
+validator.ads:8:13: info: implicit aspect Always_Terminates on "Fits_Buffer" has been proved, subprogram will terminate
+validator.ads:10:06: info: data dependencies proved
+validator.ads:11:14: info: postcondition proved
+validator.ads:11:41: info: range check proved
+validator.ads:13:13: info: implicit aspect Always_Terminates on "Is_Allowed_Char" has been proved, subprogram will terminate
+validator.ads:15:06: info: data dependencies proved
+validator.ads:17:13: info: implicit aspect Always_Terminates on "Is_Allowed_Input" has been proved, subprogram will terminate
+validator.ads:19:06: info: data dependencies proved
+validator.ads:23:07: info: initialization of "Accepted" proved
+validator.ads:24:07: info: initialization of "Copied_Length" proved
+validator.ads:25:07: info: initialization of "Output" proved
+validator.ads:27:06: info: data dependencies proved
+validator.ads:28:06: info: flow dependencies proved
+validator.ads:33:08: info: postcondition proved
+validator.ads:35:49: info: range check proved
+Summary logged in /home/seed/Documents/Laboratoire_CSI4539/lab4/phase2_policy_monitor/obj/gnatprove/gnatprove.out

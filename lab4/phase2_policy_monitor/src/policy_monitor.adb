@@ -1,3 +1,4 @@
+with Audit_Log;
 with Validator;
 
 package body Policy_Monitor with SPARK_Mode => On is
@@ -78,31 +79,48 @@ package body Policy_Monitor with SPARK_Mode => On is
       end case;
    end Matches_Enum;
 
-   function Process_Request
+   procedure Process_Request
      (Raw_Input : String;
       Role      : User_Role;
       Cmd       : Command;
       Opt       : Command_Option;
-      Req       : Policy_Decision.Request)
-      return Policy_Decision.Decision
+      Req       : Policy_Decision.Request;
+      Timestamp_Ms : Natural;
+      Log       : in out Audit_Log.Queue;
+      Result    : out Policy_Decision.Decision;
+      Log_Result : out Audit_Log.Append_Result)
    is
+      Reason : Audit_Log.Decision_Reason;
    begin
       if not Is_Valid_Input (Raw_Input) then
-         return Policy_Decision.Deny;
+         Result := Policy_Decision.Deny;
+         Reason := Audit_Log.Denied_Invalid_Input;
+      elsif not Matches_Enum (Raw_Input, Cmd, Opt) then
+         Result := Policy_Decision.Deny;
+         Reason := Audit_Log.Denied_Command_Mismatch;
+      elsif not Is_Whitelisted (Cmd, Opt) then
+         Result := Policy_Decision.Deny;
+         Reason := Audit_Log.Denied_Not_Whitelisted;
+      elsif not Role_Is_Authorized (Role, Cmd) then
+         Result := Policy_Decision.Deny;
+         Reason := Audit_Log.Denied_Unauthorized_Role;
+      else
+         Result := Policy_Decision.Decide (Req);
+         if Result = Policy_Decision.Allow then
+            Reason := Audit_Log.Allowed_By_Policy;
+         else
+            Reason := Audit_Log.Denied_By_R7;
+         end if;
       end if;
 
-      if not Matches_Enum (Raw_Input, Cmd, Opt) then
-         return Policy_Decision.Deny;
-      end if;
-
-      if not Is_Whitelisted (Cmd, Opt) then
-         return Policy_Decision.Deny;
-      end if;
-
-      if not Role_Is_Authorized (Role, Cmd) then
-         return Policy_Decision.Deny;
-      end if;
-
-      return Policy_Decision.Decide (Req);
+      Audit_Log.Append
+        (Log,
+         (Timestamp_Ms => Timestamp_Ms,
+          Decision     =>
+            (if Result = Policy_Decision.Allow
+             then Audit_Log.Allowed
+             else Audit_Log.Denied),
+          Reason       => Reason),
+         Log_Result);
    end Process_Request;
 end Policy_Monitor;
