@@ -1,0 +1,10 @@
+Compile
+   [Ada]          monitor_instance.adb
+   [Ada]          policy_decision.adb
+   [Ada]          policy_monitor.adb
+   [Ada]          validator.adb
+Bind
+   [gprbind]      m6_two_instances_test.bexch
+   [Ada]          m6_two_instances_test.ali
+Link
+   [link]         m6_two_instances_test.adb

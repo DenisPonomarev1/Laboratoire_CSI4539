@@ -1,0 +1,7 @@
+PASS: baseline initialized
+PASS: tightened initialized
+PASS: baseline allows operator block
+PASS: tightened denies operator block
+PASS: baseline counter
+PASS: tightened counter
+M6 C two-instance test passed.

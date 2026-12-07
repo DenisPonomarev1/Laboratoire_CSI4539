@@ -1,0 +1,710 @@
+(* Module for axiomatizing type "natural", created in Gnat2Why.Types.Translate_Type *)
+module Standard__natural
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type natural  = <range 0 2147483647>
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns
+    int = 2147483647
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = natural,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type natural__ref  = { mutable natural__content : natural }
+  
+  function   natural__ref_natural__content__projection (a : natural__ref)
+    requires {  } ensures  {  } returns natural = a.natural__content
+  
+  meta model_projection function natural__ref_natural__content__projection
+  
+  meta inline:no function natural__ref_natural__content__projection
+  
+  function   natural__havoc (x : natural__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "natural", created in Gnat2Why.Types.Translate_Type *)
+module Standard__natural__rep
+  
+  use        Standard__natural
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  function   to_rep (x : Standard__natural.natural) requires { True }
+    ensures  { True } returns int = (Standard__natural.natural'int x)
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Standard__natural.natural,
+    predicate in_range = Standard__natural.in_range, function to_rep = to_rep
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "policy_profile" defined at monitor_instance.ads:7, created in Gnat2Why.Types.Translate_Type *)
+module Monitor_instance__policy_profile
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type policy_profile  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 1
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = policy_profile,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type policy_profile__ref  = { mutable policy_profile__content : policy_profile }
+  
+  function   policy_profile__ref_policy_profile__content__projection
+    (a : policy_profile__ref) requires {  } ensures  {  } returns
+    policy_profile = a.policy_profile__content
+  
+  meta model_projection function policy_profile__ref_policy_profile__content__projection
+  
+  meta inline:no function policy_profile__ref_policy_profile__content__projection
+  
+  function   policy_profile__havoc (x : policy_profile__ref) requires {  }
+    ensures  {  } returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "policy_profile" defined at monitor_instance.ads:7, created in Gnat2Why.Types.Translate_Type *)
+module Monitor_instance__policy_profile__rep
+  
+  use        Monitor_instance__policy_profile
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Monitor_instance__policy_profile.policy_profile,
+    predicate in_range = Monitor_instance__policy_profile.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "decision" defined at policy_decision.ads:23, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__decision
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type decision  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 1
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = decision,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type decision__ref  = { mutable decision__content : decision }
+  
+  function   decision__ref_decision__content__projection (a : decision__ref)
+    requires {  } ensures  {  } returns decision = a.decision__content
+  
+  meta model_projection function decision__ref_decision__content__projection
+  
+  meta inline:no function decision__ref_decision__content__projection
+  
+  function   decision__havoc (x : decision__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "decision" defined at policy_decision.ads:23, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__decision__rep
+  
+  use        Policy_decision__decision
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__decision.decision,
+    predicate in_range = Policy_decision__decision.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing the record theory associated to type "instance_state" defined at monitor_instance.ads:68, created in Why.Gen.Records.Create_Rep_Record_Theory_If_Needed *)
+module Monitor_instance__instance_state__rep
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        _gnatprove_standard.Boolean
+  use        Standard__natural
+  use        Standard__natural__rep
+  use        Monitor_instance__policy_profile
+  use        Monitor_instance__policy_profile__rep
+  use        Policy_decision__decision
+  use        Policy_decision__decision__rep
+  
+  type __split_fields  = { [model_trace:.1295]
+                           [name:Initialized]rec__monitor_instance__instance_state__initialized : bool;
+                           [model_trace:.1301]
+                           [name:Profile]rec__monitor_instance__instance_state__profile : Monitor_instance__policy_profile.policy_profile;
+                           [model_trace:.1306]
+                           [name:Processed]rec__monitor_instance__instance_state__processed : Standard__natural.natural;
+                           [model_trace:.1311]
+                           [name:Last]rec__monitor_instance__instance_state__last : Policy_decision__decision.decision }
+  
+  function [model_trace:.1295] [name:Initialized] 
+    __split_fields_rec__monitor_instance__instance_state__initialized__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    bool = a.rec__monitor_instance__instance_state__initialized
+  
+  meta model_projection function __split_fields_rec__monitor_instance__instance_state__initialized__projection
+  
+  meta inline:no function __split_fields_rec__monitor_instance__instance_state__initialized__projection
+  
+  function [model_trace:.1301] [name:Profile] 
+    __split_fields_rec__monitor_instance__instance_state__profile__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Monitor_instance__policy_profile.policy_profile = a.rec__monitor_instance__instance_state__profile
+  
+  meta model_projection function __split_fields_rec__monitor_instance__instance_state__profile__projection
+  
+  meta inline:no function __split_fields_rec__monitor_instance__instance_state__profile__projection
+  
+  function [model_trace:.1306] [name:Processed] 
+    __split_fields_rec__monitor_instance__instance_state__processed__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Standard__natural.natural = a.rec__monitor_instance__instance_state__processed
+  
+  meta model_projection function __split_fields_rec__monitor_instance__instance_state__processed__projection
+  
+  meta inline:no function __split_fields_rec__monitor_instance__instance_state__processed__projection
+  
+  function [model_trace:.1311] [name:Last] 
+    __split_fields_rec__monitor_instance__instance_state__last__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__decision.decision = a.rec__monitor_instance__instance_state__last
+  
+  meta model_projection function __split_fields_rec__monitor_instance__instance_state__last__projection
+  
+  meta inline:no function __split_fields_rec__monitor_instance__instance_state__last__projection
+  
+  type __split_fields__ref  = { mutable __split_fields__content : __split_fields }
+  
+  function   __split_fields__ref___split_fields__content__projection
+    (a : __split_fields__ref) requires {  } ensures  {  } returns
+    __split_fields = a.__split_fields__content
+  
+  meta model_projection function __split_fields__ref___split_fields__content__projection
+  
+  meta inline:no function __split_fields__ref___split_fields__content__projection
+  
+  function   __split_fields__havoc (x : __split_fields__ref) requires {  }
+    ensures  {  } returns unit
+  
+  type __rep  = { __split_fields : __split_fields }
+  
+  function   __rep___split_fields__projection (a : __rep) requires {  }
+    ensures  {  } returns __split_fields = a.__split_fields
+  
+  meta model_projection function __rep___split_fields__projection
+  
+  meta inline:no function __rep___split_fields__projection
+  
+  function   to_base (a : __rep) requires { True } ensures  { True } returns
+    __rep = a
+  
+  function   of_base (a : __rep) requires { True } ensures  { True } returns
+    __rep = a
+  
+  function   monitor_instance__instance_state__initialized__pred (a : __rep)
+    requires { True } ensures  { True } returns  = True
+  
+  function   rec__monitor_instance__instance_state__initialized_ (a : __rep)
+    requires { (monitor_instance__instance_state__initialized__pred a) }
+    ensures 
+    { (result
+         = a.__split_fields.rec__monitor_instance__instance_state__initialized) }
+    returns bool
+  
+  function   monitor_instance__instance_state__profile__pred (a : __rep)
+    requires { True } ensures  { True } returns  = True
+  
+  function   rec__monitor_instance__instance_state__profile_ (a : __rep)
+    requires { (monitor_instance__instance_state__profile__pred a) } ensures 
+    { (result
+         = a.__split_fields.rec__monitor_instance__instance_state__profile) }
+    returns Monitor_instance__policy_profile.policy_profile
+  
+  function   monitor_instance__instance_state__processed__pred (a : __rep)
+    requires { True } ensures  { True } returns  = True
+  
+  function   rec__monitor_instance__instance_state__processed_ (a : __rep)
+    requires { (monitor_instance__instance_state__processed__pred a) }
+    ensures 
+    { (result
+         = a.__split_fields.rec__monitor_instance__instance_state__processed) }
+    returns Standard__natural.natural
+  
+  function   monitor_instance__instance_state__last__pred (a : __rep)
+    requires { True } ensures  { True } returns  = True
+  
+  function   rec__monitor_instance__instance_state__last_ (a : __rep)
+    requires { (monitor_instance__instance_state__last__pred a) } ensures 
+    { (result = a.__split_fields.rec__monitor_instance__instance_state__last) }
+    returns Policy_decision__decision.decision
+  
+  function   bool_eq (a : __rep b : __rep) requires { True } ensures 
+    { True } returns
+    bool = (if
+           (True /\
+              ((_gnatprove_standard.Boolean.to_int
+                  a.__split_fields.rec__monitor_instance__instance_state__initialized)
+                 = (_gnatprove_standard.Boolean.to_int
+                      b.__split_fields.rec__monitor_instance__instance_state__initialized))
+              /\
+              ((Monitor_instance__policy_profile__rep.to_rep
+                  a.__split_fields.rec__monitor_instance__instance_state__profile)
+                 = (Monitor_instance__policy_profile__rep.to_rep
+                      b.__split_fields.rec__monitor_instance__instance_state__profile))
+              /\
+              ((Standard__natural__rep.to_rep
+                  a.__split_fields.rec__monitor_instance__instance_state__processed)
+                 = (Standard__natural__rep.to_rep
+                      b.__split_fields.rec__monitor_instance__instance_state__processed))
+              /\
+              ((Policy_decision__decision__rep.to_rep
+                  a.__split_fields.rec__monitor_instance__instance_state__last)
+                 = (Policy_decision__decision__rep.to_rep
+                      b.__split_fields.rec__monitor_instance__instance_state__last)))
+           then True  else False)
+
+end
+
+(* Module for axiomatizing type "instance_state" defined at monitor_instance.ads:68, created in Gnat2Why.Types.Translate_Type *)
+module Monitor_instance__instance_state
+  
+  use export Monitor_instance__instance_state__rep
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Monitor_instance__instance_state__rep
+  
+  type instance_state  = __rep
+  
+  function   value__size () requires {  } ensures  {  } returns int
+  
+  function   object__size () requires {  } ensures  {  } returns int
+  
+  function   alignment () requires {  } ensures  {  } returns int
+  
+  axiom value__size_axiom (function value__size) : ((value__size ) >= 0)
+  
+  axiom object__size_axiom (function object__size) : ((object__size ) >= 0)
+  
+  axiom alignment_axiom (function alignment) : ((alignment ) >= 0)
+  
+  function   monitor_instance__instance_state__initialized__first__bit 
+    () requires {  } ensures  {  } returns int
+  
+  function   monitor_instance__instance_state__initialized__last__bit 
+    () requires {  } ensures  {  } returns int
+  
+  function   monitor_instance__instance_state__initialized__position 
+    () requires {  } ensures  {  } returns int
+  
+  axiom monitor_instance__instance_state__initialized__first__bit_axiom (function monitor_instance__instance_state__initialized__first__bit) : 
+  ((monitor_instance__instance_state__initialized__first__bit ) >= 0)
+  
+  axiom monitor_instance__instance_state__initialized__last__bit_axiom (function monitor_instance__instance_state__initialized__last__bit) : 
+  ((monitor_instance__instance_state__initialized__last__bit )
+     > (monitor_instance__instance_state__initialized__first__bit ))
+  
+  axiom monitor_instance__instance_state__initialized__position_axiom (function monitor_instance__instance_state__initialized__position) : 
+  ((monitor_instance__instance_state__initialized__position ) >= 0)
+  
+  function   monitor_instance__instance_state__profile__first__bit ()
+    requires {  } ensures  {  } returns int
+  
+  function   monitor_instance__instance_state__profile__last__bit () requires
+    {  } ensures  {  } returns int
+  
+  function   monitor_instance__instance_state__profile__position () requires
+    {  } ensures  {  } returns int
+  
+  axiom monitor_instance__instance_state__profile__first__bit_axiom (function monitor_instance__instance_state__profile__first__bit) : 
+  ((monitor_instance__instance_state__profile__first__bit ) >= 0)
+  
+  axiom monitor_instance__instance_state__profile__last__bit_axiom (function monitor_instance__instance_state__profile__last__bit) : 
+  ((monitor_instance__instance_state__profile__last__bit )
+     > (monitor_instance__instance_state__profile__first__bit ))
+  
+  axiom monitor_instance__instance_state__profile__position_axiom (function monitor_instance__instance_state__profile__position) : 
+  ((monitor_instance__instance_state__profile__position ) >= 0)
+  
+  function   monitor_instance__instance_state__processed__first__bit 
+    () requires {  } ensures  {  } returns int
+  
+  function   monitor_instance__instance_state__processed__last__bit ()
+    requires {  } ensures  {  } returns int
+  
+  function   monitor_instance__instance_state__processed__position ()
+    requires {  } ensures  {  } returns int
+  
+  axiom monitor_instance__instance_state__processed__first__bit_axiom (function monitor_instance__instance_state__processed__first__bit) : 
+  ((monitor_instance__instance_state__processed__first__bit ) >= 0)
+  
+  axiom monitor_instance__instance_state__processed__last__bit_axiom (function monitor_instance__instance_state__processed__last__bit) : 
+  ((monitor_instance__instance_state__processed__last__bit )
+     > (monitor_instance__instance_state__processed__first__bit ))
+  
+  axiom monitor_instance__instance_state__processed__position_axiom (function monitor_instance__instance_state__processed__position) : 
+  ((monitor_instance__instance_state__processed__position ) >= 0)
+  
+  function   monitor_instance__instance_state__last__first__bit () requires
+    {  } ensures  {  } returns int
+  
+  function   monitor_instance__instance_state__last__last__bit () requires
+    {  } ensures  {  } returns int
+  
+  function   monitor_instance__instance_state__last__position () requires
+    {  } ensures  {  } returns int
+  
+  axiom monitor_instance__instance_state__last__first__bit_axiom (function monitor_instance__instance_state__last__first__bit) : 
+  ((monitor_instance__instance_state__last__first__bit ) >= 0)
+  
+  axiom monitor_instance__instance_state__last__last__bit_axiom (function monitor_instance__instance_state__last__last__bit) : 
+  ((monitor_instance__instance_state__last__last__bit )
+     > (monitor_instance__instance_state__last__first__bit ))
+  
+  axiom monitor_instance__instance_state__last__position_axiom (function monitor_instance__instance_state__last__position) : 
+  ((monitor_instance__instance_state__last__position ) >= 0)
+  
+  function   dummy () requires {  } ensures  {  } returns instance_state
+  
+  type instance_state__ref  = { mutable instance_state__content : instance_state }
+  
+  function   instance_state__ref_instance_state__content__projection
+    (a : instance_state__ref) requires {  } ensures  {  } returns
+    instance_state = a.instance_state__content
+  
+  meta model_projection function instance_state__ref_instance_state__content__projection
+  
+  meta inline:no function instance_state__ref_instance_state__content__projection
+  
+  function   instance_state__havoc (x : instance_state__ref) requires {  }
+    ensures  {  } returns unit
+
+end
+
+(* Module giving axioms for type "instance_state" defined at monitor_instance.ads:68, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Monitor_instance__instance_state___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Monitor_instance__instance_state
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol]
+    [introduced] temp___expr_196) : Monitor_instance__instance_state.instance_state
+    ([mlw:proxy_symbol] [introduced] temp___is_init_192) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_193) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_194) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_195) : bool) requires
+    { True } ensures  { True } returns  = True
+
+end
+
+(* Module for possibly declaring a logic function for "is_initialized" defined at monitor_instance.ads:22, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Monitor_instance__is_initialized
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Monitor_instance__instance_state
+  
+  function [GP_Inline]  is_initialized
+    (param__state : Monitor_instance__instance_state.instance_state) requires
+    { True } ensures  { True } returns
+    bool = ( param__state).Monitor_instance__instance_state.__split_fields.Monitor_instance__instance_state.rec__monitor_instance__instance_state__initialized
+  
+  function   is_initialized__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_168) : bool
+    param__state : Monitor_instance__instance_state.instance_state) requires
+    { True } ensures  { True } returns bool
+
+end
+
+(* Module giving a program function and a defining axiom for the expression function "is_initialized" defined at monitor_instance.ads:22, created in Gnat2Why.Subprograms.Translate_Expression_Function_Body *)
+module Monitor_instance__is_initialized___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Monitor_instance__instance_state
+  use        Monitor_instance__is_initialized
+  
+  function   is_initialized
+    (param__state : Monitor_instance__instance_state.instance_state) requires
+    { True } ensures 
+    { (([RAC:assume] (result
+                        = (Monitor_instance__is_initialized.is_initialized
+                             param__state))) /\ True /\
+         (result
+            = (( param__state).Monitor_instance__instance_state.__split_fields.Monitor_instance__instance_state.rec__monitor_instance__instance_state__initialized
+                 = True))) } returns bool
+
+end
+
+(* Module for possibly declaring a logic function for "current_profile" defined at monitor_instance.ads:26, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Monitor_instance__current_profile
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Monitor_instance__instance_state
+  use        Monitor_instance__policy_profile
+  use        Monitor_instance__policy_profile__rep
+  
+  function [GP_Inline]  current_profile
+    (param__state : Monitor_instance__instance_state.instance_state) requires
+    { True } ensures  { True } returns
+    int = ( (Monitor_instance__policy_profile__rep.to_rep
+               ( param__state).Monitor_instance__instance_state.__split_fields.Monitor_instance__instance_state.rec__monitor_instance__instance_state__profile))
+  
+  function   current_profile__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_169) : int
+    param__state : Monitor_instance__instance_state.instance_state) requires
+    { True } ensures  { True } returns bool
+
+end
+
+(* Module giving axioms for type "policy_profile" defined at monitor_instance.ads:7, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Monitor_instance__policy_profile___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Monitor_instance__policy_profile
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_182) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_178) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_179) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_180) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_181) : bool) requires
+    { True } ensures  { True } returns
+     = (Monitor_instance__policy_profile.dynamic_property
+          Monitor_instance__policy_profile.first
+          Monitor_instance__policy_profile.last ([mlw:proxy_symbol]
+          [introduced] temp___expr_182))
+
+end
+
+(* Module giving a program function and a defining axiom for the expression function "current_profile" defined at monitor_instance.ads:26, created in Gnat2Why.Subprograms.Translate_Expression_Function_Body *)
+module Monitor_instance__current_profile___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Monitor_instance__instance_state
+  use        Monitor_instance__current_profile
+  use        Monitor_instance__policy_profile
+  use        Monitor_instance__policy_profile___axiom
+  use        Monitor_instance__policy_profile__rep
+  
+  function   current_profile
+    (param__state : Monitor_instance__instance_state.instance_state) requires
+    { True } ensures 
+    { (([RAC:assume] (result
+                        = (Monitor_instance__current_profile.current_profile
+                             param__state))) /\ True /\
+         ((Monitor_instance__policy_profile___axiom.dynamic_invariant result
+             True False True True) /\
+            (result
+               = ( (Monitor_instance__policy_profile__rep.to_rep
+                      ( param__state).Monitor_instance__instance_state.__split_fields.Monitor_instance__instance_state.rec__monitor_instance__instance_state__profile))))) }
+    returns int
+
+end
+
+(* Module for defining a ref holding the value of variable "state" defined at monitor_instance.ads:40, created in Gnat2Why.Decls.Translate_Variable *)
+module Monitor_instance__set_profile__state
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Monitor_instance__instance_state
+  
+  val state__split_fields [model_projected] [model_trace:1180'Fields]
+  [name:State] [sloc:monitor_instance.ads:40]: Monitor_instance__instance_state.__split_fields
+
+end
+
+(* Module for defining the constant "profile" defined at monitor_instance.ads:41, created in Gnat2Why.Decls.Translate_Constant *)
+module Monitor_instance__set_profile__profile
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  function [model_trace:1183] [name:Profile] [sloc:monitor_instance.ads:41]
+    profile () requires {  } ensures  {  } returns int
+
+end
+
+(* Module giving axioms for type "natural", created in Gnat2Why.Types.Generate_Type_Completion *)
+module Standard__natural___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__natural
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_46) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_42) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_43) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_44) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_45) : bool) requires
+    { True } ensures  { True } returns
+     = (Standard__natural.dynamic_property Standard__natural.first
+          Standard__natural.last ([mlw:proxy_symbol]
+          [introduced] temp___expr_46))
+
+end
+
+(* Module giving axioms for type "decision" defined at policy_decision.ads:23, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__decision___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__decision
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_189) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_185) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_186) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_187) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_188) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__decision.dynamic_property
+          Policy_decision__decision.first Policy_decision__decision.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_189))
+
+end
+
+(* Module for checking contracts and absence of run-time errors in subprogram "set_profile" defined at monitor_instance.ads:39, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram *)
+module Monitor_instance__set_profile__subprogram_def
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Monitor_instance__instance_state
+  use        Monitor_instance__instance_state___axiom
+  use        Monitor_instance__is_initialized
+  use        Monitor_instance__is_initialized___axiom
+  use        Monitor_instance__current_profile
+  use        Monitor_instance__current_profile___axiom
+  use        Monitor_instance__set_profile__state
+  use        Monitor_instance__set_profile__profile
+  use        Monitor_instance__policy_profile
+  use        Monitor_instance__policy_profile___axiom
+  use        Monitor_instance__policy_profile__rep
+  use import int.Int
+  use        _gnatprove_standard.Boolean
+  use        Standard__natural
+  use        Standard__natural___axiom
+  use        Standard__natural__rep
+  use        Monitor_instance__instance_state
+  use        Monitor_instance__instance_state___axiom
+  use        Monitor_instance__is_initialized
+  use        Monitor_instance__is_initialized___axiom
+  use        Monitor_instance__current_profile
+  use        Monitor_instance__current_profile___axiom
+  use        Monitor_instance__set_profile__state
+  use        Monitor_instance__set_profile__profile
+  use        Monitor_instance__policy_profile
+  use        Monitor_instance__policy_profile___axiom
+  use        Monitor_instance__policy_profile__rep
+  use        Policy_decision__decision
+  use        Policy_decision__decision___axiom
+  use        Policy_decision__decision__rep
+  use        Monitor_instance__instance_state__rep
+  
+  function  [sloc:monitor_instance.ads:39] def (__void_param : unit) requires
+    { True } ensures 
+    { ([sloc:monitor_instance.ads:46] ([GP_Shape:pragargs__cmp]
+                                      [model_vc_post]
+                                      [GP_Check:1:VC_POSTCONDITION:monitor_instance.ads:46:14] (
+                                      (Monitor_instance__current_profile.current_profile
+                                         ( {Monitor_instance__instance_state.__split_fields : !Monitor_instance__set_profile__state.state__split_fields}))
+                                        = Monitor_instance__set_profile__profile.profile))) }
+    returns
+     = (* Assume dynamic invariants of inputs of the subprogram monitor_instance.ads:39 *);
+        assume
+        { (Monitor_instance__instance_state___axiom.dynamic_invariant
+             {Monitor_instance__instance_state.__split_fields : !Monitor_instance__set_profile__state.state__split_fields}
+             True False True True) };
+        assume
+        { (Monitor_instance__policy_profile___axiom.dynamic_invariant
+             Monitor_instance__set_profile__profile.profile True False True
+             True) };
+        (* Assume moved pointers in outputs of the subprogram monitor_instance.ads:39 *);
+        (* Check for RTE in the Pre of the subprogram monitor_instance.ads:39 *);
+        abstract ensures
+        { True } begin  (let _ =
+                       (Monitor_instance__is_initialized___axiom.is_initialized
+                          ( {Monitor_instance__instance_state.__split_fields : !Monitor_instance__set_profile__state.state__split_fields}))
+                       in ())  end;
+        (* Assume Pre of the subprogram monitor_instance.ads:39 *);
+        assume
+        { ((Monitor_instance__is_initialized.is_initialized
+              ( {Monitor_instance__instance_state.__split_fields : !Monitor_instance__set_profile__state.state__split_fields}))
+             = True) };
+        (try
+        ();
+          ([sloc:monitor_instance.adb:38] (let ([mlw:proxy_symbol]
+          [introduced] temp___287) =
+          (let ([mlw:proxy_symbol] [introduced] temp___285) =
+            ( {Monitor_instance__instance_state.__split_fields : !Monitor_instance__set_profile__state.state__split_fields})
+            in (let ([mlw:proxy_symbol] [introduced] temp___286) =
+            ([mlw:proxy_symbol] [introduced] temp___285) in abstract ensures
+            { True } begin  (let _ =
+                           ([mlw:proxy_symbol]
+                             [introduced] temp___286).Monitor_instance__instance_state.__split_fields.Monitor_instance__instance_state.rec__monitor_instance__instance_state__profile
+                           in ())  end;
+            {([mlw:proxy_symbol]
+            [introduced] temp___286) with Monitor_instance__instance_state.__split_fields : 
+            {([mlw:proxy_symbol]
+            [introduced] temp___286).Monitor_instance__instance_state.__split_fields with Monitor_instance__instance_state.rec__monitor_instance__instance_state__profile : (
+            Monitor_instance__policy_profile__rep.of_rep
+              Monitor_instance__set_profile__profile.profile)}}))
+          in ( Monitor_instance__set_profile__state.state__split_fields :=
+          ([mlw:proxy_symbol]
+            [introduced] temp___287).Monitor_instance__instance_state.__split_fields)));
+          raise Return__exc with | Return__exc  -> ());
+        abstract ensures
+        { True } begin  (let _ =
+                       ((Monitor_instance__current_profile___axiom.current_profile
+                           ( {Monitor_instance__instance_state.__split_fields : !Monitor_instance__set_profile__state.state__split_fields}))
+                          = Monitor_instance__set_profile__profile.profile)
+                       in ())  end
+
+end

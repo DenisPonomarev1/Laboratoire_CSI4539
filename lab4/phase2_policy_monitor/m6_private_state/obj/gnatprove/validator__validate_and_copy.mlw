@@ -1,0 +1,1141 @@
+module Standard__integer [@GNAT-comment:Module for axiomatizing type "integer", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type integer = <range -2147483648 2147483647>
+  
+  val function first : int
+    ensures { result = ((- 2147483648) : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = integer,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type integer__ref = { mutable integer__content : integer }
+  
+  function integer__ref_integer__content__projection (a: integer__ref) : integer =
+    a.integer__content
+  
+  meta "model_projection" function integer__ref_integer__content__projection
+  
+  meta "inline:no" function integer__ref_integer__content__projection
+  
+  val integer__havoc (x: integer__ref) : unit
+    writes { x }
+end
+
+module Standard__character [@GNAT-comment:Module for axiomatizing type "character", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type character
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (255 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = character,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type character__ref = { mutable character__content : character }
+  
+  function character__ref_character__content__projection (a: character__ref) : character =
+    a.character__content
+  
+  meta "model_projection" function character__ref_character__content__projection
+  
+  meta "inline:no" function character__ref_character__content__projection
+  
+  val character__havoc (x: character__ref) : unit
+    writes { x }
+end
+
+module Standard__character__rep [@GNAT-comment:Module defining to_rep/of_rep for type "character", created in Gnat2Why.Types.Translate_Type]
+  use Standard__character as Standard__character
+  use _gnatprove_standard.Main
+  use int.Int
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Standard__character.character,
+    predicate in_range = Standard__character.in_range
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Array__Int__Standard__character [@GNAT-comment:Module for axiomatizing the array theory associated to type "string", created in Why.Gen.Arrays.Create_Rep_Array_Theory]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  
+  function index_I1_one : int = 1 : int
+  
+  type component_type = Standard__character.character
+  
+  clone export _gnatprove_standard.Array__1 with
+    axiom .,
+    type I1.t = int,
+    predicate I1.le = Int.( <= ),
+    predicate I1.lt = Int.( < ),
+    predicate I1.gt = Int.( > ),
+    function I1.add = Int.( + ),
+    function I1.sub = Int.( - ),
+    function I1.one = index_I1_one,
+    type component_type = component_type
+  
+  function bool_eq (a: map) (a__first: int) (a__last: int) (b: map) (b__first: int) (b__last: int) : bool =
+    ((if (a__first <= a__last) then
+        ((b__first <= b__last) /\
+           (([@rac:call_id:1] (a__last - a__first))
+              = ([@rac:call_id:2] (b__last - b__first))))
+      else (b__first > b__last)) /\
+       (forall temp___idx_105 : int.
+          if ((a__first <= temp___idx_105) /\ (temp___idx_105 <= a__last)) then
+            (([@rac:call_id:4]
+              (Standard__character__rep.to_rep
+                 ([@rac:call_id:3] (get a temp___idx_105))))
+               = ([@rac:call_id:8]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:7]
+                      (get
+                         b
+                         ([@rac:call_id:6]
+                          (([@rac:call_id:5] (b__first - a__first))
+                             + temp___idx_105)))))))
+          else true))
+  
+  val bool_eq (a: map) (a__first: int) (a__last: int) (b: map) (b__first: int) (b__last: int) : 
+    bool
+    ensures { result
+      =
+      (bool_eq
+         (a : map)
+         (a__first : int)
+         (a__last : int)
+         (b : map)
+         (b__first : int)
+         (b__last : int)) }
+  
+  axiom bool_eq_rev:
+    forall a : map, b : map.
+      forall a__first : int, a__last : int, b__first : int, b__last : int.
+        ((([@rac:call_id:9] (bool_eq b b__first b__last a a__first a__last))
+            = True) ->
+           ((if (a__first <= a__last) then
+               ((b__first <= b__last) /\
+                  (([@rac:call_id:10] (a__last - a__first))
+                     = ([@rac:call_id:11] (b__last - b__first))))
+             else (b__first > b__last)) /\
+              (forall temp___idx_105 : int.
+                 if ((a__first <= temp___idx_105) /\
+                       (temp___idx_105 <= a__last)) then
+                   (([@rac:call_id:13]
+                     (Standard__character__rep.to_rep
+                        ([@rac:call_id:12] (get a temp___idx_105))))
+                      = ([@rac:call_id:17]
+                         (Standard__character__rep.to_rep
+                            ([@rac:call_id:16]
+                             (get
+                                b
+                                ([@rac:call_id:15]
+                                 (([@rac:call_id:14] (b__first - a__first))
+                                    + temp___idx_105)))))))
+                 else true)))
+  
+  meta "remove_unused:dependency" axiom bool_eq_rev [@useraxiom], function bool_eq
+end
+
+module Standard__positive [@GNAT-comment:Module for axiomatizing type "positive", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type positive = <range 1 2147483647>
+  
+  val function first : int
+    ensures { result = (1 : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = positive,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type positive__ref = { mutable positive__content : positive }
+  
+  function positive__ref_positive__content__projection (a: positive__ref) : positive =
+    a.positive__content
+  
+  meta "model_projection" function positive__ref_positive__content__projection
+  
+  meta "inline:no" function positive__ref_positive__content__projection
+  
+  val positive__havoc (x: positive__ref) : unit
+    writes { x }
+end
+
+module Standard__integer__rep [@GNAT-comment:Module defining to_rep/of_rep for type "integer", created in Gnat2Why.Types.Translate_Type]
+  use Standard__integer as Standard__integer
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  function to_rep (x: Standard__integer.integer) : int =
+    [@rac:call_id:18] (Standard__integer.integer'int x)
+  
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Standard__integer.integer,
+    predicate in_range = Standard__integer.in_range,
+    function to_rep = to_rep
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Standard__string [@GNAT-comment:Module for axiomatizing type "string", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__integer as Standard__integer
+  use Standard__positive as Standard__positive
+  use Standard__character as Standard__character
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  use Standard__integer__rep as Standard__integer__rep
+  
+  type component_type = Standard__character.character
+  
+  function index_1_id (x: int) : int = x
+  
+  clone export ada__model.Unconstr_Array with
+    axiom .,
+    type map = Array__Int__Standard__character.map,
+    function array_bool_eq = Array__Int__Standard__character.bool_eq,
+    type index_base_type = Standard__integer.integer,
+    type index_rep_type = int,
+    function to_rep = Standard__integer__rep.to_rep,
+    function rep_to_int = index_1_id,
+    predicate in_range_base = Standard__integer.in_range,
+    predicate index_dynamic_property = Standard__positive.dynamic_property,
+    predicate index_rep_le = Int.( <= )
+  
+  type string__ = __t
+  
+  meta "model_projection" function to_array
+  
+  meta "inline:no" function to_array
+  
+  meta "model_projection" function first
+  
+  meta "inline:no" function first
+  
+  meta "model_projection" function last
+  
+  meta "inline:no" function last
+  
+  type string____ref = { mutable string____content : string__ }
+  
+  function string____ref_string____content__projection (a: string____ref) : string__ =
+    a.string____content
+  
+  meta "model_projection" function string____ref_string____content__projection
+  
+  meta "inline:no" function string____ref_string____content__projection
+  
+  val string____havoc (x: string____ref) : unit
+    writes { x }
+end
+
+module Standard__string___axiom [@GNAT-comment:Module giving axioms for type "string", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__positive as Standard__positive
+  use Standard__string as Standard__string
+  
+  predicate dynamic_invariant (temp___expr_110: Standard__string.string__) (temp___is_init_106: bool) (temp___skip_constant_107: bool) (temp___do_toplevel_108: bool) (temp___do_typ_inv_109: bool) =
+    if (temp___skip_constant_107 = True) then true
+    else
+      ([@rac:call_id:21]
+       (Standard__string.dynamic_property
+          Standard__positive.first
+          Standard__positive.last
+          ([@rac:call_id:19] (Standard__string.first temp___expr_110))
+          ([@rac:call_id:20] (Standard__string.last temp___expr_110))))
+  
+  val dynamic_invariant (temp___expr_110: Standard__string.string__) (temp___is_init_106: bool) (temp___skip_constant_107: bool) (temp___do_toplevel_108: bool) (temp___do_typ_inv_109: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_110 : Standard__string.string__)
+                   (temp___is_init_106 : bool)
+                   (temp___skip_constant_107 : bool)
+                   (temp___do_toplevel_108 : bool)
+                   (temp___do_typ_inv_109 : bool)) }
+end
+
+module Validator__fits_buffer [@GNAT-comment:Module for possibly declaring a logic function for "fits_buffer" defined at validator.ads:8, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  val function fits_buffer (param__input: Standard__string.string__) : 
+    bool
+  
+  val predicate fits_buffer__function_guard (temp___result_168: bool) (param__input: 
+    Standard__string.string__)
+end
+
+module Validator__fits_buffer___axiom [@GNAT-comment:Module for declaring a program function (and possibly an axiom) for "fits_buffer" defined at validator.ads:8, created in Gnat2Why.Subprograms.Generate_Subprogram_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  use Standard__string___axiom as Standard__string___axiom
+  use Validator__fits_buffer as Validator__fits_buffer
+  
+  val fits_buffer (param__input: Standard__string.string__) : bool
+    requires { true }
+    ensures { ((([@RAC:assume]
+                 (result
+                    = ([@rac:call_id:22]
+                       (Validator__fits_buffer.fits_buffer param__input)))) /\
+                  ([@RAC:assume]
+                   [@rac:call_id:23]
+                   (Validator__fits_buffer.fits_buffer__function_guard
+                      result
+                      param__input))) /\
+                 ((result = True) <->
+                    (([@rac:call_id:24]
+                      (Standard__string.length param__input))
+                       <= (256 : int)))) }
+  
+  axiom fits_buffer__post_axiom:
+    forall param__input : Standard__string.string__
+          [[@rac:call_id:25]
+           (Validator__fits_buffer.fits_buffer param__input)].
+      (([@rac:call_id:26]
+        (Standard__string___axiom.dynamic_invariant
+           param__input
+           True
+           False
+           True
+           True)) ->
+         (let result =
+            [@rac:call_id:27]
+            (Validator__fits_buffer.fits_buffer param__input) in
+          if ([@rac:call_id:28]
+              (Validator__fits_buffer.fits_buffer__function_guard
+                 result
+                 param__input)) then
+            ((((result = True) <->
+                 (([@rac:call_id:29] (Standard__string.length param__input))
+                    <= (256 : int))) /\
+                true) /\
+               true)
+          else true))
+  
+  meta "remove_unused:dependency" axiom fits_buffer__post_axiom [@useraxiom], function 
+  Validator__fits_buffer.fits_buffer
+end
+
+module Validator__is_allowed_input [@GNAT-comment:Module for possibly declaring a logic function for "is_allowed_input" defined at validator.ads:17, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  val function is_allowed_input (param__input: Standard__string.string__) : 
+    bool
+  
+  val predicate is_allowed_input__function_guard (temp___result_170: bool) (param__input: 
+    Standard__string.string__)
+end
+
+module Validator__is_allowed_input___axiom [@GNAT-comment:Module for declaring a program function (and possibly an axiom) for "is_allowed_input" defined at validator.ads:17, created in Gnat2Why.Subprograms.Generate_Subprogram_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  use Standard__string___axiom as Standard__string___axiom
+  use Validator__is_allowed_input as Validator__is_allowed_input
+  
+  val is_allowed_input (param__input: Standard__string.string__) : bool
+    requires { true }
+    ensures { ((([@RAC:assume]
+                 (result
+                    = ([@rac:call_id:30]
+                       (Validator__is_allowed_input.is_allowed_input
+                          param__input)))) /\
+                  true) /\
+                 true) }
+  
+  axiom is_allowed_input__post_axiom:
+    forall param__input : Standard__string.string__
+          [[@rac:call_id:31]
+           (Validator__is_allowed_input.is_allowed_input param__input)].
+      (([@rac:call_id:32]
+        (Standard__string___axiom.dynamic_invariant
+           param__input
+           True
+           False
+           True
+           True)) ->
+         (let result =
+            [@rac:call_id:33]
+            (Validator__is_allowed_input.is_allowed_input param__input) in
+          ((true /\ true) /\ true)))
+  
+  meta "remove_unused:dependency" axiom is_allowed_input__post_axiom [@useraxiom], function 
+  Validator__is_allowed_input.is_allowed_input
+end
+
+module Validator__validate_and_copy__input [@GNAT-comment:Module for defining the constant "input" defined at validator.ads:22, created in Gnat2Why.Decls.Translate_Constant]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  val function input [@model_projected] [@name:Input] [@model_trace:1088] [#"validator.ads" 22 0 22 0] : 
+    Standard__string.string__
+end
+
+module Validator__validate_and_copy__accepted [@GNAT-comment:Module for defining a ref holding the value of variable "accepted" defined at validator.ads:23, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val accepted [@name:Accepted] [@model_projected] [@model_trace:1091] [#"validator.ads" 23 0 23 0] : 
+    bool__ref
+end
+
+module Validator__validate_and_copy__copied_length [@GNAT-comment:Module for defining a ref holding the value of variable "copied_length" defined at validator.ads:24, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val copied_length [@model_projected] [@model_trace:1094] [@name:Copied_Length] [#"validator.ads" 24 0 24 0] : 
+    int__ref
+end
+
+module Validator__validate_and_copy__output [@GNAT-comment:Module for defining a ref holding the value of variable "output" defined at validator.ads:25, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val output [@name:Output] [@model_projected] [@model_trace:1097] [#"validator.ads" 25 0 25 0] : 
+    Array__Int__Standard__character.map__ref
+end
+
+module Validator__buffer_index [@GNAT-comment:Module for axiomatizing type "buffer_index" defined at validator.ads:4, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type buffer_index = <range 1 256>
+  
+  val function first : int
+    ensures { result = (1 : int) }
+  
+  val function last : int
+    ensures { result = (256 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = buffer_index,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type buffer_index__ref = { mutable buffer_index__content : buffer_index }
+  
+  function buffer_index__ref_buffer_index__content__projection (a: buffer_index__ref) : buffer_index =
+    a.buffer_index__content
+  
+  meta "model_projection" function buffer_index__ref_buffer_index__content__projection
+  
+  meta "inline:no" function buffer_index__ref_buffer_index__content__projection
+  
+  val buffer_index__havoc (x: buffer_index__ref) : unit
+    writes { x }
+end
+
+module Validator__buffer_string___axiom [@GNAT-comment:Module giving axioms for type "buffer_string" defined at validator.ads:5, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  predicate dynamic_invariant (temp___expr_182: Array__Int__Standard__character.map) (temp___is_init_178: bool) (temp___skip_constant_179: bool) (temp___do_toplevel_180: bool) (temp___do_typ_inv_181: bool) =
+    true
+  
+  val dynamic_invariant (temp___expr_182: Array__Int__Standard__character.map) (temp___is_init_178: bool) (temp___skip_constant_179: bool) (temp___do_toplevel_180: bool) (temp___do_typ_inv_181: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_182 : Array__Int__Standard__character.map)
+                   (temp___is_init_178 : bool)
+                   (temp___skip_constant_179 : bool)
+                   (temp___do_toplevel_180 : bool)
+                   (temp___do_typ_inv_181 : bool)) }
+end
+
+module Validator__valid_length [@GNAT-comment:Module for axiomatizing type "valid_length" defined at validator.ads:6, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type valid_length = <range 0 256>
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (256 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = valid_length,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type valid_length__ref = { mutable valid_length__content : valid_length }
+  
+  function valid_length__ref_valid_length__content__projection (a: valid_length__ref) : valid_length =
+    a.valid_length__content
+  
+  meta "model_projection" function valid_length__ref_valid_length__content__projection
+  
+  meta "inline:no" function valid_length__ref_valid_length__content__projection
+  
+  val valid_length__havoc (x: valid_length__ref) : unit
+    writes { x }
+end
+
+module Validator__valid_length___axiom [@GNAT-comment:Module giving axioms for type "valid_length" defined at validator.ads:6, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Validator__valid_length as Validator__valid_length
+  
+  predicate dynamic_invariant (temp___expr_192: int) (temp___is_init_188: bool) (temp___skip_constant_189: bool) (temp___do_toplevel_190: bool) (temp___do_typ_inv_191: bool) =
+    [@rac:call_id:34]
+    (Validator__valid_length.dynamic_property
+       Validator__valid_length.first
+       Validator__valid_length.last
+       temp___expr_192)
+  
+  val dynamic_invariant (temp___expr_192: int) (temp___is_init_188: bool) (temp___skip_constant_189: bool) (temp___do_toplevel_190: bool) (temp___do_typ_inv_191: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_192 : int)
+                   (temp___is_init_188 : bool)
+                   (temp___skip_constant_189 : bool)
+                   (temp___do_toplevel_190 : bool)
+                   (temp___do_typ_inv_191 : bool)) }
+end
+
+module Validator__validate_and_copy__T14b [@GNAT-comment:Module for axiomatizing type "T14b" defined at validator.adb:53, created in Gnat2Why.Types.Translate_Type]
+  use export Standard__string
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  type t14b = string__
+  
+  type t14b__ref = { mutable t14b__content : t14b }
+  
+  function t14b__ref_t14b__content__projection (a: t14b__ref) : t14b =
+    a.t14b__content
+  
+  meta "model_projection" function t14b__ref_t14b__content__projection
+  
+  meta "inline:no" function t14b__ref_t14b__content__projection
+  
+  val t14b__havoc (x: t14b__ref) : unit
+    writes { x }
+end
+
+module Temp_____aggregate_def_237 [@GNAT-comment:Module for declaring an abstract function for the aggregate at validator.adb:37, created in Gnat2Why.Expr.Transform_Aggregate.Generate_Logic_Function]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val function temp_____aggregate_def_237 (temp___239: int) : Array__Int__Standard__character.map
+end
+
+module Standard__positive___axiom [@GNAT-comment:Module giving axioms for type "positive", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__positive as Standard__positive
+  
+  predicate dynamic_invariant (temp___expr_53: int) (temp___is_init_49: bool) (temp___skip_constant_50: bool) (temp___do_toplevel_51: bool) (temp___do_typ_inv_52: bool) =
+    [@rac:call_id:35]
+    (Standard__positive.dynamic_property
+       Standard__positive.first
+       Standard__positive.last
+       temp___expr_53)
+  
+  val dynamic_invariant (temp___expr_53: int) (temp___is_init_49: bool) (temp___skip_constant_50: bool) (temp___do_toplevel_51: bool) (temp___do_typ_inv_52: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_53 : int)
+                   (temp___is_init_49 : bool)
+                   (temp___skip_constant_50 : bool)
+                   (temp___do_toplevel_51 : bool)
+                   (temp___do_typ_inv_52 : bool)) }
+end
+
+module Standard__character___axiom [@GNAT-comment:Module giving axioms for type "character", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  
+  predicate dynamic_invariant (temp___expr_88: int) (temp___is_init_84: bool) (temp___skip_constant_85: bool) (temp___do_toplevel_86: bool) (temp___do_typ_inv_87: bool) =
+    [@rac:call_id:36]
+    (Standard__character.dynamic_property
+       Standard__character.first
+       Standard__character.last
+       temp___expr_88)
+  
+  val dynamic_invariant (temp___expr_88: int) (temp___is_init_84: bool) (temp___skip_constant_85: bool) (temp___do_toplevel_86: bool) (temp___do_typ_inv_87: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_88 : int)
+                   (temp___is_init_84 : bool)
+                   (temp___skip_constant_85 : bool)
+                   (temp___do_toplevel_86 : bool)
+                   (temp___do_typ_inv_87 : bool)) }
+end
+
+module Validator__buffer_index___axiom [@GNAT-comment:Module giving axioms for type "buffer_index" defined at validator.ads:4, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Validator__buffer_index as Validator__buffer_index
+  
+  predicate dynamic_invariant (temp___expr_175: int) (temp___is_init_171: bool) (temp___skip_constant_172: bool) (temp___do_toplevel_173: bool) (temp___do_typ_inv_174: bool) =
+    [@rac:call_id:37]
+    (Validator__buffer_index.dynamic_property
+       Validator__buffer_index.first
+       Validator__buffer_index.last
+       temp___expr_175)
+  
+  val dynamic_invariant (temp___expr_175: int) (temp___is_init_171: bool) (temp___skip_constant_172: bool) (temp___do_toplevel_173: bool) (temp___do_typ_inv_174: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_175 : int)
+                   (temp___is_init_171 : bool)
+                   (temp___skip_constant_172 : bool)
+                   (temp___do_toplevel_173 : bool)
+                   (temp___do_typ_inv_174 : bool)) }
+end
+
+module Validator__validate_and_copy__T14b___axiom [@GNAT-comment:Module giving axioms for type "T14b" defined at validator.adb:53, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+end
+
+module Temp_____aggregate_def_237___axiom [@GNAT-comment:Module for defining the value of the aggregate at validator.adb:37, created in Gnat2Why.Expr.Transform_Aggregate.Generate_Logic_Function]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character___axiom as Standard__character___axiom
+  use Standard__character__rep as Standard__character__rep
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  use Temp_____aggregate_def_237 as Temp_____aggregate_def_237
+  
+  axiom def_axiom:
+    forall temp___239 : int.
+      let temp___238 [@mlw:proxy_symbol] [@introduced] =
+        [@rac:call_id:38]
+        (Temp_____aggregate_def_237.temp_____aggregate_def_237 temp___239) in
+      forall temp___240 : int.
+        if (true /\ true) then
+          (if ([@rac:call_id:39]
+               (Standard__character___axiom.dynamic_invariant
+                  temp___239
+                  True
+                  True
+                  True
+                  True)) then
+             (([@rac:call_id:41]
+               (Standard__character__rep.to_rep
+                  ([@rac:call_id:40]
+                   (Array__Int__Standard__character.get temp___238 temp___240))))
+                = temp___239)
+           else true)
+        else true
+  
+  meta "remove_unused:dependency" axiom def_axiom [@useraxiom], function 
+  Temp_____aggregate_def_237.temp_____aggregate_def_237
+end
+
+module Validator__validate_and_copy__subprogram_def [@GNAT-comment:Module for checking contracts and absence of run-time errors in subprogram "validate_and_copy" defined at validator.ads:21, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram]
+  use _gnatprove_standard.Main
+  use int.Int
+  use _gnatprove_standard.Main as Main
+  use _gnatprove_standard.Boolean as Boolean
+  use Standard__integer as Standard__integer
+  use Standard__character as Standard__character
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  use Standard__string as Standard__string
+  use Standard__string___axiom as Standard__string___axiom
+  use Validator__fits_buffer as Validator__fits_buffer
+  use Validator__fits_buffer___axiom as Validator__fits_buffer___axiom
+  use Validator__is_allowed_input as Validator__is_allowed_input
+  use Validator__is_allowed_input___axiom as Validator__is_allowed_input___axiom
+  use Validator__validate_and_copy__input as Validator__validate_and_copy__input
+  use Validator__validate_and_copy__accepted as Validator__validate_and_copy__accepted
+  use Validator__validate_and_copy__copied_length as Validator__validate_and_copy__copied_length
+  use Validator__validate_and_copy__output as Validator__validate_and_copy__output
+  use Validator__buffer_index as Validator__buffer_index
+  use Validator__buffer_string___axiom as Validator__buffer_string___axiom
+  use Validator__valid_length as Validator__valid_length
+  use Validator__valid_length___axiom as Validator__valid_length___axiom
+  use Validator__validate_and_copy__T14b as Validator__validate_and_copy__T14b
+  use Temp_____aggregate_def_237 as Temp_____aggregate_def_237
+  use Standard__positive as Standard__positive
+  use Standard__positive___axiom as Standard__positive___axiom
+  use Standard__character___axiom as Standard__character___axiom
+  use Standard__character__rep as Standard__character__rep
+  use Standard__integer__rep as Standard__integer__rep
+  use Validator__buffer_index___axiom as Validator__buffer_index___axiom
+  use Validator__validate_and_copy__T14b___axiom as Validator__validate_and_copy__T14b___axiom
+  use Temp_____aggregate_def_237___axiom as Temp_____aggregate_def_237___axiom
+  
+  let def [#"validator.ads" 21 0 21 0] (__void_param : unit)
+    requires { [#"validator.ads" 21 0 21 0] true }
+    ensures { [#"validator.ads" 21 0 21 0]
+              [#"validator.ads" 33 0 33 0]
+              [@GP_Check:12:VC_POSTCONDITION:validator.ads:33:8]
+              [@GP_Shape:pragargs__andthen]
+              [@model_vc_post]
+              (([@GP_Pretty_Ada:1122]
+                (((Validator__validate_and_copy__accepted.accepted.bool__content)
+                    = True) <->
+                   (((epsilon temp___result_261: bool.
+                        ((temp___result_261
+                            = ([@rac:call_id:42]
+                               (Validator__fits_buffer.fits_buffer
+                                  Validator__validate_and_copy__input.input))) /\
+                           ([@rac:call_id:43]
+                            (Validator__fits_buffer.fits_buffer__function_guard
+                               temp___result_261
+                               Validator__validate_and_copy__input.input))))
+                       = True) /\
+                      (([@rac:call_id:44]
+                        (Validator__is_allowed_input.is_allowed_input
+                           Validator__validate_and_copy__input.input))
+                         = True)))) /\
+                 (if ((Validator__validate_and_copy__accepted.accepted.bool__content)
+                        = True) then
+                    ([@GP_Pretty_Ada:1134]
+                     ((Validator__validate_and_copy__copied_length.copied_length.int__content)
+                        = ([@rac:call_id:45]
+                           (Standard__string.length
+                              Validator__validate_and_copy__input.input))))
+                  else
+                    ([@GP_Pretty_Ada:1139]
+                     ((Validator__validate_and_copy__copied_length.copied_length.int__content)
+                        = (0 : int))))) }
+  = [@vc:divergent]
+    (([@GNAT-comment:Assume dynamic invariants of inputs of the subprogram validator.ads:21]
+      ());
+     assume {
+       [@rac:call_id:46]
+       (Standard__string___axiom.dynamic_invariant
+          Validator__validate_and_copy__input.input
+          True
+          False
+          True
+          True) };
+     assume {
+       [@rac:call_id:47]
+       (Validator__valid_length___axiom.dynamic_invariant
+          (Validator__validate_and_copy__copied_length.copied_length.int__content)
+          False
+          False
+          True
+          True) };
+     assume {
+       [@rac:call_id:48]
+       (Validator__buffer_string___axiom.dynamic_invariant
+          (Validator__validate_and_copy__output.output.Array__Int__Standard__character.map__content)
+          False
+          False
+          True
+          True) };
+     ([@GNAT-comment:Assume moved pointers in outputs of the subprogram validator.ads:21]
+      ());
+     ([@GNAT-comment:Check for RTE in the Pre of the subprogram validator.ads:21]
+      ());
+     ([@GNAT-comment:Assume Pre of the subprogram validator.ads:21] ());
+     (try
+        ([#"validator.adb" 30 0 30 0] ());
+        ([#"validator.adb" 37 0 37 0]
+         [#"validator.adb" 37 0 37 0]
+         (Validator__validate_and_copy__output.output.Array__Int__Standard__character.map__content <-
+            (let temp___241 [@mlw:proxy_symbol] [@introduced] =
+               [@rac:call_id:49]
+               (Temp_____aggregate_def_237.temp_____aggregate_def_237
+                  (32 : int)) in
+             let temp___242 [@mlw:proxy_symbol] [@introduced] = temp___241 in
+             temp___242)));
+        ([#"validator.adb" 38 0 38 0]
+         [#"validator.adb" 38 0 38 0]
+         (Validator__validate_and_copy__accepted.accepted.bool__content <-
+            ([@rac:call_id:50] (Boolean.of_int (0 : int)))));
+        ([#"validator.adb" 39 0 39 0]
+         [#"validator.adb" 39 0 39 0]
+         (Validator__validate_and_copy__copied_length.copied_length.int__content <-
+            (0 : int)));
+        ([#"validator.adb" 41 0 41 0] ());
+        ([#"validator.adb" 41 0 41 0]
+         (if (([#"validator.adb" 41 0 41 0]
+               [#"validator.adb" 41 0 41 0]
+               (([@branch_id=959] Main.spark__branch).bool__content <-
+                  (not ([@rac:call_id:51]
+                        (Validator__fits_buffer___axiom.fits_buffer
+                           Validator__validate_and_copy__input.input)))));
+              (([@branch_id=959] Main.spark__branch).bool__content)) then
+            ([#"validator.adb" 42 0 42 0]
+             [#"validator.adb" 42 0 42 0] ((raise Return__exc) : unit))
+          else ()));
+        ([#"validator.adb" 45 0 45 0] ());
+        ([#"validator.adb" 45 0 45 0]
+         (if (([#"validator.adb" 45 0 45 0]
+               [#"validator.adb" 45 0 45 0]
+               (([@branch_id=965] Main.spark__branch).bool__content <-
+                  (not ([@rac:call_id:52]
+                        (Validator__is_allowed_input___axiom.is_allowed_input
+                           Validator__validate_and_copy__input.input)))));
+              (([@branch_id=965] Main.spark__branch).bool__content)) then
+            ([#"validator.adb" 46 0 46 0]
+             [#"validator.adb" 46 0 46 0] ((raise Return__exc) : unit))
+          else ()));
+        ([#"validator.adb" 49 0 49 0]
+         [#"validator.adb" 49 0 49 0]
+         (Validator__validate_and_copy__accepted.accepted.bool__content <-
+            ([@rac:call_id:53] (Boolean.of_int (1 : int)))));
+        ([#"validator.adb" 50 0 50 0]
+         [#"validator.adb" 50 0 50 0]
+         (Validator__validate_and_copy__copied_length.copied_length.int__content <-
+            ([#"validator.adb" 50 0 50 0]
+             [@vc:annotation]
+             [@GP_Shape:copied_length_assign__typeconv__length_ref]
+             [@GP_Check:3:VC_RANGE_CHECK:validator.adb:50:29]
+             [@rac:call_id:55]
+             (Validator__valid_length.range_check_
+                ([@rac:call_id:54]
+                 (Standard__string.length
+                    Validator__validate_and_copy__input.input))))));
+        ([#"validator.adb" 52 0 52 0]
+         (if (([#"validator.adb" 52 0 52 0]
+               [#"validator.adb" 52 0 52 0]
+               (([@branch_id=979] Main.spark__branch).bool__content <-
+                  (([@rac:call_id:56]
+                    (Standard__string.length
+                       Validator__validate_and_copy__input.input))
+                     > (0 : int))));
+              (([@branch_id=979] Main.spark__branch).bool__content)) then
+            ([#"validator.adb" 53 0 53 0]
+             [#"validator.adb" 53 0 53 0]
+             (Validator__validate_and_copy__output.output.Array__Int__Standard__character.map__content <-
+                (let temp___253 [@mlw:proxy_symbol] [@introduced] =
+                   let temp___249 [@mlw:proxy_symbol] [@introduced] =
+                     let temp___248 [@mlw:proxy_symbol] [@introduced] =
+                       [@rac:call_id:59]
+                       (Array__Int__Standard__character.slide
+                          ([@rac:call_id:57]
+                           (Standard__string.to_array
+                              Validator__validate_and_copy__input.input))
+                          ([@rac:call_id:58]
+                           (Standard__string.first
+                              Validator__validate_and_copy__input.input))
+                          (1 : int)) in
+                     ([#"validator.adb" 53 0 53 0]
+                      assert {
+                        [#"validator.adb" 53 0 53 0]
+                        [#"validator.adb" 53 0 53 0]
+                        [@vc:annotation]
+                        [@GP_Check:4:VC_LENGTH_CHECK:validator.adb:53:40]
+                        [@GP_Shape:if__output_assign]
+                        (true /\
+                           (if (([@rac:call_id:60]
+                                 (Standard__string.first
+                                    Validator__validate_and_copy__input.input))
+                                  <= ([@rac:call_id:61]
+                                      (Standard__string.last
+                                         Validator__validate_and_copy__input.input))) then
+                              (((1 : int)
+                                  <= ([@rac:call_id:62]
+                                      (Standard__string.length
+                                         Validator__validate_and_copy__input.input))) /\
+                                 (([@rac:call_id:65]
+                                   (([@rac:call_id:63]
+                                     (Standard__string.last
+                                        Validator__validate_and_copy__input.input))
+                                      - ([@rac:call_id:64]
+                                         (Standard__string.first
+                                            Validator__validate_and_copy__input.input))))
+                                    = ([@rac:call_id:67]
+                                       (([@rac:call_id:66]
+                                         (Standard__string.length
+                                            Validator__validate_and_copy__input.input))
+                                          - (1 : int)))))
+                            else
+                              (([@rac:call_id:68]
+                                (Standard__string.length
+                                   Validator__validate_and_copy__input.input))
+                                 < (1 : int)))) });
+                     ([@rac:call_id:70]
+                      (Validator__validate_and_copy__T14b.of_array
+                         temp___248
+                         (1 : int)
+                         ([@rac:call_id:69]
+                          (Standard__string.length
+                             Validator__validate_and_copy__input.input)))) in
+                   let temp___252 [@mlw:proxy_symbol] [@introduced] =
+                     let temp___251 [@mlw:proxy_symbol] [@introduced] =
+                       [#"validator.adb" 53 0 53 0]
+                       [@vc:annotation]
+                       [@GP_Shape:if__output_assign__slice__range__typeconv__length_ref]
+                       [@GP_Check:5:VC_RANGE_CHECK:validator.adb:53:28]
+                       [@rac:call_id:72]
+                       (Standard__integer.range_check_
+                          ([@rac:call_id:71]
+                           (Standard__string.length
+                              Validator__validate_and_copy__input.input))) in
+                     let temp___250 [@mlw:proxy_symbol] [@introduced] =
+                       1 : int in
+                     [@rac:call_id:73]
+                     (Validator__validate_and_copy__T14b.of_array
+                        (assert {
+                           [#"validator.adb" 53 0 53 0]
+                           [@GP_Check:6:VC_RANGE_CHECK:validator.adb:53:10]
+                           [@GP_Shape:if__output_assign__slice]
+                           [@vc:annotation]
+                           ((temp___250 <= temp___251) ->
+                              (((Validator__buffer_index.first <= temp___250) /\
+                                  (temp___250
+                                     <= Validator__buffer_index.last)) /\
+                                 ((Validator__buffer_index.first
+                                     <= temp___251) /\
+                                    (temp___251
+                                       <= Validator__buffer_index.last)))) };
+                         (Validator__validate_and_copy__output.output.
+                            Array__Int__Standard__character.map__content))
+                        temp___250
+                        temp___251) in
+                   assert {
+                     [#"validator.adb" 53 0 53 0]
+                     [@GP_Check:7:VC_LENGTH_CHECK:validator.adb:53:37]
+                     [@vc:annotation]
+                     [@GP_Shape:if__output_assign]
+                     (true /\
+                        (if (([@rac:call_id:74]
+                              (Validator__validate_and_copy__T14b.first
+                                 temp___249))
+                               <= ([@rac:call_id:75]
+                                   (Validator__validate_and_copy__T14b.last
+                                      temp___249))) then
+                           ((([@rac:call_id:76]
+                              (Validator__validate_and_copy__T14b.first
+                                 temp___252))
+                               <= ([@rac:call_id:77]
+                                   (Validator__validate_and_copy__T14b.last
+                                      temp___252))) /\
+                              (([@rac:call_id:80]
+                                (([@rac:call_id:78]
+                                  (Validator__validate_and_copy__T14b.last
+                                     temp___249))
+                                   - ([@rac:call_id:79]
+                                      (Validator__validate_and_copy__T14b.first
+                                         temp___249))))
+                                 = ([@rac:call_id:83]
+                                    (([@rac:call_id:81]
+                                      (Validator__validate_and_copy__T14b.last
+                                         temp___252))
+                                       - ([@rac:call_id:82]
+                                          (Validator__validate_and_copy__T14b.first
+                                             temp___252))))))
+                         else
+                           (([@rac:call_id:84]
+                             (Validator__validate_and_copy__T14b.last
+                                temp___252))
+                              < ([@rac:call_id:85]
+                                 (Validator__validate_and_copy__T14b.first
+                                    temp___252))))) };
+                   temp___249 in
+                 (let temp___255 [@mlw:proxy_symbol] [@introduced] = 1 : int in
+                  let temp___256 [@mlw:proxy_symbol] [@introduced] =
+                    [#"validator.adb" 53 0 53 0]
+                    [@GP_Check:8:VC_RANGE_CHECK:validator.adb:53:28]
+                    [@vc:annotation]
+                    [@GP_Shape:if__output_assign__slice__range__typeconv__length_ref]
+                    [@rac:call_id:87]
+                    (Standard__integer.range_check_
+                       ([@rac:call_id:86]
+                        (Standard__string.length
+                           Validator__validate_and_copy__input.input))) in
+                  if (temp___255 <= temp___256) then
+                    ((begin
+                        ensures { true }
+                        [@rac:call_id:88]
+                        (let _ =
+                           let _ =
+                             let temp___258 [@mlw:proxy_symbol] [@introduced] =
+                               temp___255 in
+                             assert {
+                               [#"validator.adb" 53 0 53 0]
+                               [@GP_Check:10:VC_INDEX_CHECK:validator.adb:53:18]
+                               [@GP_Shape:if__output_assign__slice__range]
+                               [@vc:annotation]
+                               ((Validator__buffer_index.first <= temp___258) /\
+                                  (temp___258
+                                     <= Validator__buffer_index.last)) };
+                             temp___258 in
+                           () in
+                         ())
+                      end);
+                     (begin
+                        ensures { true }
+                        [@rac:call_id:89]
+                        (let _ =
+                           let _ =
+                             let temp___257 [@mlw:proxy_symbol] [@introduced] =
+                               temp___256 in
+                             assert {
+                               [#"validator.adb" 53 0 53 0]
+                               [@vc:annotation]
+                               [@GP_Check:9:VC_INDEX_CHECK:validator.adb:53:28]
+                               [@GP_Shape:if__output_assign__slice__range__typeconv]
+                               ((Validator__buffer_index.first <= temp___257) /\
+                                  (temp___257
+                                     <= Validator__buffer_index.last)) };
+                             temp___257 in
+                           () in
+                         ())
+                      end))
+                  else ());
+                 (let _f =
+                    [@rac:call_id:96]
+                    (any (result : Array__Int__Standard__character.map)
+                       ensures { (((true /\
+                                      (Validator__buffer_index.first
+                                         = Validator__buffer_index.first)) /\
+                                     (Validator__buffer_index.last
+                                        = Validator__buffer_index.last)) /\
+                                    (forall temp___254 : int.
+                                       if (((1 : int) <= temp___254) /\
+                                             (temp___254
+                                                <= ([@rac:call_id:90]
+                                                    (Standard__string.length
+                                                       Validator__validate_and_copy__input.input)))) then
+                                         (([@rac:call_id:91]
+                                           (Array__Int__Standard__character.get
+                                              result
+                                              temp___254))
+                                            = ([@rac:call_id:93]
+                                               (Array__Int__Standard__character.get
+                                                  ([@rac:call_id:92]
+                                                   (Validator__validate_and_copy__T14b.to_array
+                                                      temp___253))
+                                                  temp___254)))
+                                       else
+                                         (([@rac:call_id:94]
+                                           (Array__Int__Standard__character.get
+                                              result
+                                              temp___254))
+                                            = ([@rac:call_id:95]
+                                               (Array__Int__Standard__character.get
+                                                  (Validator__validate_and_copy__output.output.
+                                                     Array__Int__Standard__character.map__content)
+                                                  temp___254))))) }) in
+                  _f))))
+          else ()));
+        (raise Return__exc)
+      with Return__exc -> ()
+      end);
+     (begin
+        ensures { true }
+        [@rac:call_id:103]
+        (let _ =
+           let _ =
+             (([@rac:call_id:97]
+               (Boolean.to_int
+                  (Validator__validate_and_copy__accepted.accepted.bool__content)))
+                = ([@rac:call_id:100]
+                   (Boolean.to_int
+                      (([@rac:call_id:98]
+                        (Validator__fits_buffer___axiom.fits_buffer
+                           Validator__validate_and_copy__input.input))
+                        &&
+                         ([@rac:call_id:99]
+                          (Validator__is_allowed_input___axiom.is_allowed_input
+                             Validator__validate_and_copy__input.input))))))
+              &&
+               (if (Validator__validate_and_copy__accepted.accepted.bool__content) then
+                  ((Validator__validate_and_copy__copied_length.copied_length.int__content)
+                     = ([#"validator.ads" 35 0 35 0]
+                        [@GP_Check:11:VC_RANGE_CHECK:validator.ads:35:49]
+                        [@vc:annotation]
+                        [@GP_Shape:pragargs__andthen__if__cmp__typeconv__length_ref]
+                        [@rac:call_id:102]
+                        (Standard__integer.range_check_
+                           ([@rac:call_id:101]
+                            (Standard__string.length
+                               Validator__validate_and_copy__input.input)))))
+                else
+                  ((Validator__validate_and_copy__copied_length.copied_length.int__content)
+                     = (0 : int))) in
+           () in
+         ())
+      end))
+end

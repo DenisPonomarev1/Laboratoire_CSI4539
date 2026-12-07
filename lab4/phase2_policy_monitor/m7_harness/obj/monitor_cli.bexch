@@ -1,0 +1,25 @@
+[GENERATED OBJECT FILE]
+b__monitor_cli.o
+[PROJECT FILES]
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m7_harness/m7_harness.gpr
+20261206222755
+[BOUND OBJECT FILES]
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m7_harness/obj/policy_decision.o
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m7_harness/obj/validator.o
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m7_harness/obj/policy_monitor.o
+/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m7_harness/obj/monitor_cli.o
+[GENERATED SOURCE FILES]
+b__monitor_cli.ads
+b__monitor_cli.adb
+b__monitor_cli.ali
+[RESULTING OPTIONS]
+-L/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m7_harness/obj/
+-L/home/seed/Documents/Laboratoire/lab1_v2_latest/lab4/phase2_policy_monitor/m7_harness/obj/
+-L/usr/lib/gcc/x86_64-linux-gnu/9/adalib/
+-shared
+-shared-libgcc
+-lgnat-9
+-ldl
+[RUN PATH OPTION]
+/usr/lib/gcc/x86_64-linux-gnu/9/adalib/
+/usr/lib

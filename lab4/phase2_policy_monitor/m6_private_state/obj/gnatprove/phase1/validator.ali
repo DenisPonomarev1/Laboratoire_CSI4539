@@ -1,0 +1,63 @@
+V "GNAT Lib v13"
+A -x
+A ada
+A -gnatA
+A -gnata
+A -O0
+A -g
+A -g
+A -gnatc
+P GP
+
+RN
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+
+U validator%b		validator.adb		27842ef4 OO PK
+
+U validator%s		validator.ads		fd9b2167 OO PK
+
+D system.ads		20230727081304 426dafb8 system%s
+D validator.ads		20261206222413 fd9b2167 validator%s
+D validator.adb		20261206222413 da1f0f93 validator%b
+G a Z
+X 2 validator.ads
+1K9*Validator 37l5 37e14 3|1b14 57l5 57t14
+2i4*Max_Length{positive} 4r48 6r47 11r52 3|5r30
+4I12*Buffer_Index{positive} 5r37
+5A12*Buffer_String{string}<integer> 25r27 3|34r27
+6I12*Valid_Length{natural} 24r27 3|33r27
+8V13*Fits_Buffer{boolean} 8>26 11r14 33s20 3|3b13 6l8 6t19 41s14
+8a26 Input{string} 11r36 3|3b26 5r14
+13V13*Is_Allowed_Char{boolean} 13>30 3|8b13 18l8 18t23 23s17
+13e30 C{character} 3|8b30 10r15 11r18 12r18 13r17 14r17 15r17 16r17 17r17
+17V13*Is_Allowed_Input{boolean} 17>31 33s49 3|20b13 28l8 28t24 45s14
+17a31 Input{string} 3|20b31 22r16 23r34
+21U14*Validate_And_Copy 22>7 23<7 24<7 25<7 3|30b14 55l8 55t25
+22a7 Input{string} 29r26 30r26 31r26 33r33 33r67 35r44 3|31b7 41r27 45r32
+. 50r24 52r10 53r23 53r40
+23b7 Accepted{boolean} 29r9 33r8 35r14 3|32b7 38m7 49m7
+24i7 Copied_Length{6I12} 30r9 35r28 36r16 3|33b7 39m7 50m7
+25a7 Output{5A12} 31r9 3|34b7 37m7 53m10
+X 3 validator.adb
+22i11 I{integer} 23r41
+
+QQ SPARKVERSION 0.0w
+GG EK_DIRECT_CALLS validator__fits_buffer 0
+GG EK_GLOBALS validator__fits_buffer local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 validator proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS validator__is_allowed_char 0
+GG EK_GLOBALS validator__is_allowed_char local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 validator proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS validator__is_allowed_input 1 validator__is_allowed_char
+GG EK_GLOBALS validator__is_allowed_input local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 validator proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS validator__validate_and_copy 2 validator__fits_buffer validator__is_allowed_input
+GG EK_GLOBALS validator__validate_and_copy local FALSE E_PROCEDURE FALSE ORIGIN_FLOW 1 validator proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS validator 0
+GG EK_GLOBALS validator local FALSE E_PACKAGE TRUE ORIGIN_FLOW 0 proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 initializes 0 refined_initializes 0 calls_proof 0 calls 0 calls_conditional 0 local_packages 0 local_var 0 FALSE FALSE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_FLOW_SCOPE validator TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_FLOW_SCOPE validator__is_allowed_char FALSE FALSE FALSE FALSE TRUE validator VISIBLE_PART
+GG EK_FLOW_SCOPE validator__is_allowed_input FALSE FALSE FALSE FALSE TRUE validator VISIBLE_PART
+GG EK_FLOW_SCOPE validator__validate_and_copy FALSE FALSE FALSE FALSE TRUE validator VISIBLE_PART
+GG EK_FLOW_SCOPE validator__fits_buffer FALSE FALSE FALSE FALSE TRUE validator VISIBLE_PART
+GG EK_END_MARKER

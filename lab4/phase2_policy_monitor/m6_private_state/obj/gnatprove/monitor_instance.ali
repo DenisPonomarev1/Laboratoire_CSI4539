@@ -1,0 +1,124 @@
+V "GNAT Lib v13"
+A -x
+A ada
+A -gnatA
+A -gnata
+A -O0
+A -g
+A -g
+A -gnatc
+P GP
+
+RN
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+
+U monitor_instance%b	monitor_instance.adb	4b5598ca OO PK
+W policy_decision%s	policy_decision.adb	policy_decision.ali
+W policy_monitor%s	policy_monitor.adb	policy_monitor.ali
+
+U monitor_instance%s	monitor_instance.ads	39f6e8b3 OO PK
+W policy_decision%s	policy_decision.adb	policy_decision.ali
+W policy_monitor%s	policy_monitor.adb	policy_monitor.ali
+
+D monitor_instance.ads	20261206222932 62b52107 monitor_instance%s
+D monitor_instance.adb	20261206222942 72a37079 monitor_instance%b
+D policy_decision.ads	20261206222413 8f524bf6 policy_decision%s
+D policy_monitor.ads	20261206222413 d4118242 policy_monitor%s
+D system.ads		20230727081304 426dafb8 system%s
+D validator.ads		20261206222413 fd9b2167 validator%s
+G a Z
+X 1 monitor_instance.ads
+6K9*Monitor_Instance 74l5 74e21 2|7b14 77l5 77t21
+7E9*Policy_Profile 7e73 13r20 26r61 41r20 70r21 2|11r61 23r20 35r20
+7n28*Baseline_Profile{7E9} 13r38 70r39 2|23r38
+7n46*Tightened_Block_Admin_Only{7E9} 2|57r26
+9R9*Instance_State 12r21 22r37 26r38 30r41 35r15 40r24 49r26 68c9 73e14 2|8r37
+. 11r38 14r41 18r15 22r21 34r24 42r26
+11U14*Initialize 12<7 13>7 2|21b14 31l8 31t18
+12r7 State{9R9} 17r24 18r34 19r37 20r32 2|22b7 26m7
+13e7 Profile{7E9} 18r43 2|23b7 28r25
+22V13*Is_Initialized{boolean} 17s8 22>29 45s13 64s16 2|8b13
+22r29 State{9R9} 2|9r7
+26V13*Current_Profile{7E9} 18s17 26>30 46s14 2|11b13
+26r30 State{9R9} 2|12r7
+30V13*Requests_Processed{natural} 19s17 30>33 2|14b13
+30r33 State{9R9} 2|15r7
+34V13*Last_Decision{3|23E9} 20s17 35>7 62s8 2|17b13
+35r7 State{9R9} 2|19r7
+39U14*Set_Profile 40=7 41>7 2|33b14 39l8 39t19
+40r7 State{9R9} 44r18 44r28 45r29 46r31 2|34b7 38m7
+41e7 Profile{7E9} 44r35 46r40 2|35b7 38r24
+48U14*Evaluate 49=7 50>7 51>7 52>7 53>7 54>7 55<7 2|41b14 76l8 76t16
+49r7 State{9R9} 59r9 59r20 60r20 62r23 64r32 2|42b7 51r14 53m10 57r10 71r10
+. 72m10 72r29 75m7
+50a7 Raw_Input{string} 59r27 60r27 2|43b7 64r26
+51e7 Role{4|7E9} 59r38 60r38 2|44b7 59r18 65r26
+52e7 Cmd{4|8E9} 59r44 60r44 2|45b7 58r18 66r26
+53e7 Opt{4|11E9} 59r49 60r49 2|46b7 67r26
+54r7 Req{3|15R9} 59r54 60r54 2|47b7 68r26
+55e7 Result{3|23E9} 60r9 62r32 65r14 2|48b7 52m10 53r24 61m10 63m10 75r21
+69b7*Initialized{boolean} 2|9r13 27m10 51r20
+70e7*Profile{7E9} 2|12r13 28m10 38m13 57r16
+71i7*Processed{natural} 2|15r13 29m10 71r16 72m16 72r35
+72e7*Last{3|23E9} 2|19r13 30m10 53m16 75m13
+X 3 policy_decision.ads
+1K9*Policy_Decision 1|1w6 4r10 20r41 35r38 54r19 55r23 65r23 72r21 72r49
+. 2|1w6 18r38 30r25 47r19 48r23 52r20 61r20 3|52e20
+15R9*Request 1|54r35 2|47r35 3|21e14
+23E9*Decision 1|4r26 35r54 55r39 72r37 2|18r54 48r39 3|23e34
+23n29*Deny{23E9} 1|20r57 65r39 72r65 2|30r41 52r36 61r36
+X 4 policy_monitor.ads
+6K9*Policy_Monitor 1|2w6 51r19 52r19 53r19 2|2w6 4r10 5r10 44r19 45r19 46r19
+. 58r24 59r26 63r20 4|77e19
+7E9*User_Role 1|51r34 2|5r25 44r34 4|7e61
+7n23*Admin{7E9} 2|59r41
+8E9*Command 1|52r34 2|4r25 45r34 4|10e23
+9n38*Block_Command{8E9} 2|58r39
+11E9*Command_Option 1|53r34 2|46r34 4|18e22
+60V13*Process_Request{3|23E9} 2|63s35
+
+QQ SPARKVERSION 0.0w
+GG EK_DIRECT_CALLS monitor_instance__initialize 4 monitor_instance__is_initialized monitor_instance__current_profile monitor_instance__requests_processed monitor_instance__last_decision
+GG EK_GLOBALS monitor_instance__initialize local FALSE E_PROCEDURE FALSE ORIGIN_FLOW 1 monitor_instance proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS monitor_instance__is_initialized 0
+GG EK_GLOBALS monitor_instance__is_initialized local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 monitor_instance proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS monitor_instance__current_profile 0
+GG EK_GLOBALS monitor_instance__current_profile local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 monitor_instance proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS monitor_instance__requests_processed 0
+GG EK_GLOBALS monitor_instance__requests_processed local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 monitor_instance proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS monitor_instance__last_decision 0
+GG EK_GLOBALS monitor_instance__last_decision local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 monitor_instance proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS monitor_instance__set_profile 2 monitor_instance__is_initialized monitor_instance__current_profile
+GG EK_GLOBALS monitor_instance__set_profile local FALSE E_PROCEDURE FALSE ORIGIN_FLOW 1 monitor_instance proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS monitor_instance__evaluate 3 monitor_instance__is_initialized monitor_instance__last_decision policy_monitor__process_request
+GG EK_GLOBALS monitor_instance__evaluate local FALSE E_PROCEDURE FALSE ORIGIN_FLOW 1 monitor_instance proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 FALSE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS monitor_instance 0
+GG EK_GLOBALS monitor_instance local FALSE E_PACKAGE TRUE ORIGIN_FLOW 0 proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 initializes 0 refined_initializes 0 calls_proof 0 calls 0 calls_conditional 0 local_packages 0 local_var 0 FALSE FALSE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_FLOW_SCOPE policy_decision TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_FLOW_SCOPE validator TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_FLOW_SCOPE validator__is_allowed_char FALSE FALSE FALSE FALSE TRUE validator VISIBLE_PART
+GG EK_FLOW_SCOPE policy_decision__is_authorized_return FALSE FALSE FALSE FALSE TRUE policy_decision VISIBLE_PART
+GG EK_FLOW_SCOPE monitor_instance__set_profile FALSE FALSE FALSE FALSE TRUE monitor_instance VISIBLE_PART
+GG EK_FLOW_SCOPE monitor_instance TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_FLOW_SCOPE monitor_instance__is_initialized FALSE FALSE FALSE FALSE TRUE monitor_instance VISIBLE_PART
+GG EK_FLOW_SCOPE validator__is_allowed_input FALSE FALSE FALSE FALSE TRUE validator VISIBLE_PART
+GG EK_FLOW_SCOPE policy_monitor__matches_enum FALSE FALSE FALSE FALSE TRUE policy_monitor VISIBLE_PART
+GG EK_FLOW_SCOPE policy_monitor__is_whitelisted FALSE FALSE FALSE FALSE TRUE policy_monitor VISIBLE_PART
+GG EK_FLOW_SCOPE policy_decision__is_authorized_new FALSE FALSE FALSE FALSE TRUE policy_decision VISIBLE_PART
+GG EK_FLOW_SCOPE policy_monitor__process_request FALSE FALSE FALSE FALSE TRUE policy_monitor VISIBLE_PART
+GG EK_FLOW_SCOPE monitor_instance__current_profile FALSE FALSE FALSE FALSE TRUE monitor_instance VISIBLE_PART
+GG EK_FLOW_SCOPE monitor_instance__initialize FALSE FALSE FALSE FALSE TRUE monitor_instance VISIBLE_PART
+GG EK_FLOW_SCOPE validator__validate_and_copy FALSE FALSE FALSE FALSE TRUE validator VISIBLE_PART
+GG EK_FLOW_SCOPE policy_monitor__is_valid_input FALSE FALSE FALSE FALSE TRUE policy_monitor VISIBLE_PART
+GG EK_FLOW_SCOPE policy_decision__in_policy FALSE FALSE FALSE FALSE TRUE policy_decision VISIBLE_PART
+GG EK_FLOW_SCOPE validator__fits_buffer FALSE FALSE FALSE FALSE TRUE validator VISIBLE_PART
+GG EK_FLOW_SCOPE policy_monitor__role_is_authorized FALSE FALSE FALSE FALSE TRUE policy_monitor VISIBLE_PART
+GG EK_FLOW_SCOPE monitor_instance__requests_processed FALSE FALSE FALSE FALSE TRUE monitor_instance VISIBLE_PART
+GG EK_FLOW_SCOPE monitor_instance__evaluate FALSE FALSE FALSE FALSE TRUE monitor_instance VISIBLE_PART
+GG EK_FLOW_SCOPE policy_monitor TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_FLOW_SCOPE policy_decision__decide FALSE FALSE FALSE FALSE TRUE policy_decision VISIBLE_PART
+GG EK_FLOW_SCOPE monitor_instance__last_decision FALSE FALSE FALSE FALSE TRUE monitor_instance VISIBLE_PART
+GG EK_END_MARKER

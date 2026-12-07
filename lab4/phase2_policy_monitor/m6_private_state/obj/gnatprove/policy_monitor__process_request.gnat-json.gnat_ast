@@ -1,0 +1,2075 @@
+(* Module for axiomatizing type "positive", created in Gnat2Why.Types.Translate_Type *)
+module Standard__positive
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type positive  = <range 1 2147483647>
+  
+  function   first () requires { True } ensures  { True } returns int = 1
+  
+  function   last () requires { True } ensures  { True } returns
+    int = 2147483647
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = positive,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type positive__ref  = { mutable positive__content : positive }
+  
+  function   positive__ref_positive__content__projection (a : positive__ref)
+    requires {  } ensures  {  } returns positive = a.positive__content
+  
+  meta model_projection function positive__ref_positive__content__projection
+  
+  meta inline:no function positive__ref_positive__content__projection
+  
+  function   positive__havoc (x : positive__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module for axiomatizing type "integer", created in Gnat2Why.Types.Translate_Type *)
+module Standard__integer
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type integer  = <range -2147483648 2147483647>
+  
+  function   first () requires { True } ensures  { True } returns
+    int = -2147483648
+  
+  function   last () requires { True } ensures  { True } returns
+    int = 2147483647
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = integer,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type integer__ref  = { mutable integer__content : integer }
+  
+  function   integer__ref_integer__content__projection (a : integer__ref)
+    requires {  } ensures  {  } returns integer = a.integer__content
+  
+  meta model_projection function integer__ref_integer__content__projection
+  
+  meta inline:no function integer__ref_integer__content__projection
+  
+  function   integer__havoc (x : integer__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module for axiomatizing type "character", created in Gnat2Why.Types.Translate_Type *)
+module Standard__character
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type character  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 255
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = character,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type character__ref  = { mutable character__content : character }
+  
+  function   character__ref_character__content__projection
+    (a : character__ref) requires {  } ensures  {  } returns
+    character = a.character__content
+  
+  meta model_projection function character__ref_character__content__projection
+  
+  meta inline:no function character__ref_character__content__projection
+  
+  function   character__havoc (x : character__ref) requires {  } ensures 
+    {  } returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "character", created in Gnat2Why.Types.Translate_Type *)
+module Standard__character__rep
+  
+  use        Standard__character
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Standard__character.character,
+    predicate in_range = Standard__character.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing the array theory associated to type "string", created in Why.Gen.Arrays.Create_Rep_Array_Theory *)
+module Array__Int__Standard__character
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Standard__character
+  use        Standard__character__rep
+  
+  function   index_I1_one () requires { True } ensures  { True } returns
+    int = 1
+  
+  type component_type  = Standard__character.character
+  
+  clone export _gnatprove_standard.Array__1 with axiom . type I1.t = int,
+    predicate I1.le = <=, predicate I1.lt = <, predicate I1.gt = >,
+    function I1.add = +, function I1.sub = -, function I1.one = index_I1_one,
+    type component_type = component_type
+  
+  function   bool_eq
+    (a : map a__first : int a__last : int b : map b__first : int
+    b__last : int) requires { True } ensures  { True } returns
+    bool = ((if (a__first <= a__last) then
+            ((b__first <= b__last) /\
+               ((a__last - a__first) = (b__last - b__first)))
+             else (b__first > b__last)) /\
+              ( forall ([mlw:proxy_symbol] [introduced] temp___idx_105) : int
+              [].(if
+                 ((a__first <= ([mlw:proxy_symbol]
+                     [introduced] temp___idx_105)) /\
+                    (([mlw:proxy_symbol] [introduced] temp___idx_105)
+                       <= a__last))
+                 then
+                 ((Standard__character__rep.to_rep
+                     (get a ([mlw:proxy_symbol] [introduced] temp___idx_105)))
+                    = (Standard__character__rep.to_rep
+                         (get b
+                            ((b__first - a__first) + ([mlw:proxy_symbol]
+                               [introduced] temp___idx_105)))))
+                 )))
+  
+  axiom bool_eq_rev (function bool_eq) : ( forall a b : map
+                                         [].( forall a__first a__last
+                                            b__first b__last : int
+                                            [].(((bool_eq b b__first b__last
+                                                    a a__first a__last)
+                                                   = True) ->
+                                                  ((if (a__first <= a__last)
+                                                   then
+                                                   ((b__first <= b__last) /\
+                                                      ((a__last - a__first)
+                                                         = (b__last
+                                                              - b__first)))
+                                                    else (b__first > b__last))
+                                                     /\
+                                                     ( forall
+                                                     ([mlw:proxy_symbol]
+                                                     [introduced] temp___idx_105)
+                                                     : int
+                                                     [].(if
+                                                        ((a__first
+                                                            <= ([mlw:proxy_symbol]
+                                                            [introduced] temp___idx_105))
+                                                           /\
+                                                           (([mlw:proxy_symbol]
+                                                              [introduced] temp___idx_105)
+                                                              <= a__last))
+                                                        then
+                                                        ((Standard__character__rep.to_rep
+                                                            (get a
+                                                               ([mlw:proxy_symbol]
+                                                               [introduced] temp___idx_105)))
+                                                           = (Standard__character__rep.to_rep
+                                                                (get b
+                                                                   ((b__first
+                                                                    - a__first)
+                                                                    + ([mlw:proxy_symbol]
+                                                                    [introduced] temp___idx_105)))))
+                                                        ))))))
+
+end
+
+(* Module defining to_rep/of_rep for type "integer", created in Gnat2Why.Types.Translate_Type *)
+module Standard__integer__rep
+  
+  use        Standard__integer
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  function   to_rep (x : Standard__integer.integer) requires { True }
+    ensures  { True } returns int = (Standard__integer.integer'int x)
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Standard__integer.integer,
+    predicate in_range = Standard__integer.in_range, function to_rep = to_rep
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "string", created in Gnat2Why.Types.Translate_Type *)
+module Standard__string
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Standard__integer
+  use        Standard__positive
+  use        Standard__character
+  use        Array__Int__Standard__character
+  use        Standard__integer__rep
+  
+  type component_type  = Standard__character.character
+  
+  function   index_1_id (x : int) requires { True } ensures  { True } returns
+    int = x
+  
+  clone export ada__model.Unconstr_Array with axiom . type map = Array__Int__Standard__character.map,
+    function array_bool_eq = Array__Int__Standard__character.bool_eq,
+    type index_base_type = Standard__integer.integer,
+    type index_rep_type = int,
+    function to_rep = Standard__integer__rep.to_rep,
+    function rep_to_int = index_1_id,
+    predicate in_range_base = Standard__integer.in_range,
+    predicate index_dynamic_property = Standard__positive.dynamic_property,
+    predicate index_rep_le = <=
+  
+  type string__  = __t
+  
+  meta model_projection function to_array
+  
+  meta inline:no function to_array
+  
+  meta model_projection function first
+  
+  meta inline:no function first
+  
+  meta model_projection function last
+  
+  meta inline:no function last
+  
+  type string____ref  = { mutable string____content : string__ }
+  
+  function   string____ref_string____content__projection (a : string____ref)
+    requires {  } ensures  {  } returns string__ = a.string____content
+  
+  meta model_projection function string____ref_string____content__projection
+  
+  meta inline:no function string____ref_string____content__projection
+  
+  function   string____havoc (x : string____ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module giving axioms for type "string", created in Gnat2Why.Types.Generate_Type_Completion *)
+module Standard__string___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__positive
+  use        Standard__string
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol]
+    [introduced] temp___expr_110) : Standard__string.string__
+    ([mlw:proxy_symbol] [introduced] temp___is_init_106) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_107) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_108) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_109) : bool) requires
+    { True } ensures  { True } returns
+     = (if
+       (([mlw:proxy_symbol] [introduced] temp___skip_constant_107) = True)
+       then True  else
+       (Standard__string.dynamic_property Standard__positive.first
+          Standard__positive.last
+          (Standard__string.first ([mlw:proxy_symbol]
+             [introduced] temp___expr_110))
+          (Standard__string.last ([mlw:proxy_symbol]
+             [introduced] temp___expr_110))))
+
+end
+
+(* Module for possibly declaring a logic function for "is_valid_input" defined at policy_monitor.ads:20, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Policy_monitor__is_valid_input
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__string
+  
+  function   is_valid_input (param__raw_input : Standard__string.string__)
+    requires { True } ensures  { True } returns bool
+  
+  function   is_valid_input__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_169) : bool
+    param__raw_input : Standard__string.string__) requires { True } ensures 
+    { True } returns bool
+
+end
+
+(* Module for possibly declaring a logic function for "is_allowed_input" defined at validator.ads:17, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Validator__is_allowed_input
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__string
+  
+  function   is_allowed_input (param__input : Standard__string.string__)
+    requires { True } ensures  { True } returns bool
+  
+  function   is_allowed_input__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_168) : bool
+    param__input : Standard__string.string__) requires { True } ensures 
+    { True } returns bool
+
+end
+
+(* Module giving a program function and a defining axiom for the expression function "is_valid_input" defined at policy_monitor.ads:20, created in Gnat2Why.Subprograms.Translate_Expression_Function_Body *)
+module Policy_monitor__is_valid_input___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Standard__string
+  use        Standard__string___axiom
+  use        Validator__is_allowed_input
+  use        Policy_monitor__is_valid_input
+  
+  function   is_valid_input (param__raw_input : Standard__string.string__)
+    requires { True } ensures 
+    { (([RAC:assume] (result
+                        = (Policy_monitor__is_valid_input.is_valid_input
+                             param__raw_input))) /\
+         ([RAC:assume] (Policy_monitor__is_valid_input.is_valid_input__function_guard
+                          result param__raw_input)) /\
+         ((result
+             = (((Standard__string.length param__raw_input) <= 256) /\
+                  ((Validator__is_allowed_input.is_allowed_input
+                      param__raw_input) = True))) /\
+            ((result = True) <->
+               (((Standard__string.length param__raw_input) <= 256) /\
+                  ((Validator__is_allowed_input.is_allowed_input
+                      param__raw_input) = True))))) } returns bool
+  
+  axiom is_valid_input__post_axiom (function Policy_monitor__is_valid_input.is_valid_input) : 
+  ( forall param__raw_input : Standard__string.string__
+  [(Policy_monitor__is_valid_input.is_valid_input param__raw_input)].
+  ((Standard__string___axiom.dynamic_invariant param__raw_input True False
+      True True) -> (let result =
+     (Policy_monitor__is_valid_input.is_valid_input param__raw_input) in
+     (if
+     (Policy_monitor__is_valid_input.is_valid_input__function_guard result
+        param__raw_input)
+     then
+     (((result = True) <->
+         (((Standard__string.length param__raw_input) <= 256) /\
+            ((Validator__is_allowed_input.is_allowed_input param__raw_input)
+               = True))) /\ True /\ True)
+     ))))
+  
+  axiom is_valid_input__def_axiom (function Policy_monitor__is_valid_input.is_valid_input) : 
+  ( forall param__raw_input : Standard__string.string__
+  [(Policy_monitor__is_valid_input.is_valid_input param__raw_input)].
+  ((Policy_monitor__is_valid_input.is_valid_input param__raw_input)
+     = (([GP_Pretty_Ada:1255] ((Standard__string.length param__raw_input)
+                                 <= 256)) /\
+          ([GP_Pretty_Ada:1263] ((Validator__is_allowed_input.is_allowed_input
+                                    param__raw_input) = True)))))
+
+end
+
+(* Module for possibly declaring a logic function for "is_whitelisted" defined at policy_monitor.ads:30, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Policy_monitor__is_whitelisted
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        _gnatprove_standard.Integer
+  use        _gnatprove_standard.Boolean
+  
+  function [GP_Inline]  is_whitelisted (param__cmd : int param__opt : int)
+    requires { True } ensures  { True } returns
+    bool = (_gnatprove_standard.Boolean.orb
+              (_gnatprove_standard.Boolean.orb
+                 (_gnatprove_standard.Boolean.orb
+                    (_gnatprove_standard.Boolean.andb
+                       (_gnatprove_standard.Integer.bool_eq param__cmd 0)
+                       (_gnatprove_standard.Integer.bool_eq param__opt 0))
+                    (_gnatprove_standard.Boolean.andb
+                       (_gnatprove_standard.Integer.bool_eq param__cmd 1)
+                       (_gnatprove_standard.Boolean.orb
+                          (_gnatprove_standard.Integer.bool_eq param__opt 1)
+                          (_gnatprove_standard.Integer.bool_eq param__opt 2))))
+                 (_gnatprove_standard.Boolean.andb
+                    (_gnatprove_standard.Integer.bool_eq param__cmd 2)
+                    (_gnatprove_standard.Integer.bool_eq param__opt 3)))
+              (_gnatprove_standard.Boolean.andb
+                 (_gnatprove_standard.Integer.bool_eq param__cmd 3)
+                 (_gnatprove_standard.Boolean.orb
+                    (_gnatprove_standard.Integer.bool_eq param__opt 4)
+                    (_gnatprove_standard.Integer.bool_eq param__opt 5))))
+  
+  function   is_whitelisted__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_170) : bool
+    param__cmd : int param__opt : int) requires { True } ensures  { True }
+    returns bool
+
+end
+
+(* Module giving a program function and a defining axiom for the expression function "is_whitelisted" defined at policy_monitor.ads:30, created in Gnat2Why.Subprograms.Translate_Expression_Function_Body *)
+module Policy_monitor__is_whitelisted___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Policy_monitor__is_whitelisted
+  
+  function   is_whitelisted (param__cmd : int param__opt : int) requires
+    { True } ensures 
+    { (([RAC:assume] (result
+                        = (Policy_monitor__is_whitelisted.is_whitelisted
+                             param__cmd param__opt))) /\ True /\
+         (result
+            = (((((param__cmd = 0) /\ (param__opt = 0)) \/
+                   ((param__cmd = 1) /\
+                      ((param__opt = 1) \/ (param__opt = 2)))) \/
+                  ((param__cmd = 2) /\ (param__opt = 3))) \/
+                 ((param__cmd = 3) /\ ((param__opt = 4) \/ (param__opt = 5)))))) }
+    returns bool
+
+end
+
+(* Module for possibly declaring a logic function for "matches_enum" defined at policy_monitor.ads:44, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Policy_monitor__matches_enum
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__string
+  
+  function   matches_enum
+    (param__raw_input : Standard__string.string__ param__cmd : int
+    param__opt : int) requires { True } ensures  { True } returns bool
+  
+  function   matches_enum__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_171) : bool
+    param__raw_input : Standard__string.string__ param__cmd : int
+    param__opt : int) requires { True } ensures  { True } returns bool
+
+end
+
+(* Module for axiomatizing type "command" defined at policy_monitor.ads:8, created in Gnat2Why.Types.Translate_Type *)
+module Policy_monitor__command
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type command  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 4
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = command,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type command__ref  = { mutable command__content : command }
+  
+  function   command__ref_command__content__projection (a : command__ref)
+    requires {  } ensures  {  } returns command = a.command__content
+  
+  meta model_projection function command__ref_command__content__projection
+  
+  meta inline:no function command__ref_command__content__projection
+  
+  function   command__havoc (x : command__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module giving axioms for type "command" defined at policy_monitor.ads:8, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_monitor__command___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_monitor__command
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_193) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_189) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_190) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_191) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_192) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_monitor__command.dynamic_property
+          Policy_monitor__command.first Policy_monitor__command.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_193))
+
+end
+
+(* Module for axiomatizing type "command_option" defined at policy_monitor.ads:11, created in Gnat2Why.Types.Translate_Type *)
+module Policy_monitor__command_option
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type command_option  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 6
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = command_option,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type command_option__ref  = { mutable command_option__content : command_option }
+  
+  function   command_option__ref_command_option__content__projection
+    (a : command_option__ref) requires {  } ensures  {  } returns
+    command_option = a.command_option__content
+  
+  meta model_projection function command_option__ref_command_option__content__projection
+  
+  meta inline:no function command_option__ref_command_option__content__projection
+  
+  function   command_option__havoc (x : command_option__ref) requires {  }
+    ensures  {  } returns unit
+
+end
+
+(* Module giving axioms for type "command_option" defined at policy_monitor.ads:11, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_monitor__command_option___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_monitor__command_option
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_200) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_196) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_197) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_198) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_199) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_monitor__command_option.dynamic_property
+          Policy_monitor__command_option.first
+          Policy_monitor__command_option.last ([mlw:proxy_symbol]
+          [introduced] temp___expr_200))
+
+end
+
+(* Module for declaring a program function (and possibly an axiom) for "matches_enum" defined at policy_monitor.ads:44, created in Gnat2Why.Subprograms.Generate_Subprogram_Completion *)
+module Policy_monitor__matches_enum___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__string
+  use        Standard__string___axiom
+  use        Policy_monitor__matches_enum
+  use        Policy_monitor__command___axiom
+  use        Policy_monitor__command_option___axiom
+  
+  function   matches_enum
+    (param__raw_input : Standard__string.string__ param__cmd : int
+    param__opt : int) requires { True } ensures 
+    { (([RAC:assume] (result
+                        = (Policy_monitor__matches_enum.matches_enum
+                             param__raw_input param__cmd param__opt))) /\
+         True /\ True) } returns bool
+  
+  axiom matches_enum__post_axiom (function Policy_monitor__matches_enum.matches_enum) : 
+  ( forall param__raw_input : Standard__string.string__
+  [].( forall param__cmd param__opt : int
+     [(Policy_monitor__matches_enum.matches_enum param__raw_input param__cmd
+         param__opt)].((((Standard__string___axiom.dynamic_invariant
+                            param__raw_input True False True True) /\
+                           (Policy_monitor__command___axiom.dynamic_invariant
+                              param__cmd True False True True)) /\
+                          (Policy_monitor__command_option___axiom.dynamic_invariant
+                             param__opt True False True True)) -> (let result
+                         =
+                         (Policy_monitor__matches_enum.matches_enum
+                            param__raw_input param__cmd param__opt) in
+                         (True /\ True /\ True)))))
+
+end
+
+(* Module for possibly declaring a logic function for "role_is_authorized" defined at policy_monitor.ads:49, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Policy_monitor__role_is_authorized
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        _gnatprove_standard.Integer
+  use        _gnatprove_standard.Boolean
+  
+  function [GP_Inline]  role_is_authorized
+    (param__role : int param__cmd : int) requires { True } ensures  { True }
+    returns
+    bool = (_gnatprove_standard.Boolean.orb
+              (_gnatprove_standard.Boolean.orb
+                 (_gnatprove_standard.Integer.bool_eq param__role 0)
+                 (_gnatprove_standard.Boolean.andb
+                    (_gnatprove_standard.Boolean.orb
+                       (_gnatprove_standard.Integer.bool_eq param__cmd 0)
+                       (_gnatprove_standard.Integer.bool_eq param__cmd 1))
+                    (_gnatprove_standard.Boolean.orb
+                       (_gnatprove_standard.Integer.bool_eq param__role 1)
+                       (_gnatprove_standard.Integer.bool_eq param__role 2))))
+              (_gnatprove_standard.Boolean.andb
+                 (_gnatprove_standard.Integer.bool_eq param__cmd 2)
+                 (_gnatprove_standard.Integer.bool_eq param__role 1)))
+  
+  function   role_is_authorized__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_172) : bool
+    param__role : int param__cmd : int) requires { True } ensures  { True }
+    returns bool
+
+end
+
+(* Module giving a program function and a defining axiom for the expression function "role_is_authorized" defined at policy_monitor.ads:49, created in Gnat2Why.Subprograms.Translate_Expression_Function_Body *)
+module Policy_monitor__role_is_authorized___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Policy_monitor__role_is_authorized
+  
+  function   role_is_authorized (param__role : int param__cmd : int) requires
+    { True } ensures 
+    { (([RAC:assume] (result
+                        = (Policy_monitor__role_is_authorized.role_is_authorized
+                             param__role param__cmd))) /\ True /\
+         (result
+            = (((param__role = 0) \/
+                  (((param__cmd = 0) \/ (param__cmd = 1)) /\
+                     ((param__role = 1) \/ (param__role = 2)))) \/
+                 ((param__cmd = 2) /\ (param__role = 1))))) } returns bool
+
+end
+
+(* Module for defining the constant "raw_input" defined at policy_monitor.ads:61, created in Gnat2Why.Decls.Translate_Constant *)
+module Policy_monitor__process_request__raw_input
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__string
+  
+  function [name:Raw_Input] [model_projected] [model_trace:1400]
+    [sloc:policy_monitor.ads:61] raw_input () requires {  } ensures  {  }
+    returns Standard__string.string__
+
+end
+
+(* Module for defining the constant "role" defined at policy_monitor.ads:62, created in Gnat2Why.Decls.Translate_Constant *)
+module Policy_monitor__process_request__role
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  function [name:Role] [model_trace:1403] [sloc:policy_monitor.ads:62] role
+    () requires {  } ensures  {  } returns int
+
+end
+
+(* Module for defining the constant "cmd" defined at policy_monitor.ads:63, created in Gnat2Why.Decls.Translate_Constant *)
+module Policy_monitor__process_request__cmd
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  function [name:Cmd] [model_trace:1406] [sloc:policy_monitor.ads:63] cmd 
+    () requires {  } ensures  {  } returns int
+
+end
+
+(* Module for defining the constant "opt" defined at policy_monitor.ads:64, created in Gnat2Why.Decls.Translate_Constant *)
+module Policy_monitor__process_request__opt
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  function [model_trace:1409] [name:Opt] [sloc:policy_monitor.ads:64] opt 
+    () requires {  } ensures  {  } returns int
+
+end
+
+(* Module for axiomatizing type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__endpoint
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type endpoint  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 6
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = endpoint,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type endpoint__ref  = { mutable endpoint__content : endpoint }
+  
+  function   endpoint__ref_endpoint__content__projection (a : endpoint__ref)
+    requires {  } ensures  {  } returns endpoint = a.endpoint__content
+  
+  meta model_projection function endpoint__ref_endpoint__content__projection
+  
+  meta inline:no function endpoint__ref_endpoint__content__projection
+  
+  function   endpoint__havoc (x : endpoint__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__endpoint__rep
+  
+  use        Policy_decision__endpoint
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__endpoint.endpoint,
+    predicate in_range = Policy_decision__endpoint.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__protocol
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type protocol  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 2
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = protocol,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type protocol__ref  = { mutable protocol__content : protocol }
+  
+  function   protocol__ref_protocol__content__projection (a : protocol__ref)
+    requires {  } ensures  {  } returns protocol = a.protocol__content
+  
+  meta model_projection function protocol__ref_protocol__content__projection
+  
+  meta inline:no function protocol__ref_protocol__content__projection
+  
+  function   protocol__havoc (x : protocol__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__protocol__rep
+  
+  use        Policy_decision__protocol
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__protocol.protocol,
+    predicate in_range = Policy_decision__protocol.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__port_number
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type port_number  = <range 0 65535>
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 65535
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = port_number,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type port_number__ref  = { mutable port_number__content : port_number }
+  
+  function   port_number__ref_port_number__content__projection
+    (a : port_number__ref) requires {  } ensures  {  } returns
+    port_number = a.port_number__content
+  
+  meta model_projection function port_number__ref_port_number__content__projection
+  
+  meta inline:no function port_number__ref_port_number__content__projection
+  
+  function   port_number__havoc (x : port_number__ref) requires {  } ensures 
+    {  } returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__port_number__rep
+  
+  use        Policy_decision__port_number
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  function   to_rep (x : Policy_decision__port_number.port_number) requires
+    { True } ensures  { True } returns
+    int = (Policy_decision__port_number.port_number'int x)
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__port_number.port_number,
+    predicate in_range = Policy_decision__port_number.in_range,
+    function to_rep = to_rep
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__conn_state
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type conn_state  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 3
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = conn_state,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type conn_state__ref  = { mutable conn_state__content : conn_state }
+  
+  function   conn_state__ref_conn_state__content__projection
+    (a : conn_state__ref) requires {  } ensures  {  } returns
+    conn_state = a.conn_state__content
+  
+  meta model_projection function conn_state__ref_conn_state__content__projection
+  
+  meta inline:no function conn_state__ref_conn_state__content__projection
+  
+  function   conn_state__havoc (x : conn_state__ref) requires {  } ensures 
+    {  } returns unit
+
+end
+
+(* Module defining to_rep/of_rep for type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__conn_state__rep
+  
+  use        Policy_decision__conn_state
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  clone export ada__model.Rep_Proj_Int with axiom . type t = Policy_decision__conn_state.conn_state,
+    predicate in_range = Policy_decision__conn_state.in_range
+  
+  meta model_projection function to_rep
+  
+  meta inline:no function to_rep
+
+end
+
+(* Module for axiomatizing the record theory associated to type "request" defined at policy_decision.ads:15, created in Why.Gen.Records.Create_Rep_Record_Theory_If_Needed *)
+module Policy_decision__request__rep
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__endpoint
+  use        Policy_decision__endpoint__rep
+  use        Policy_decision__protocol
+  use        Policy_decision__protocol__rep
+  use        Policy_decision__port_number
+  use        Policy_decision__port_number__rep
+  use        Policy_decision__conn_state
+  use        Policy_decision__conn_state__rep
+  
+  type __split_fields  = { [model_trace:.1525]
+                           [name:Src]rec__policy_decision__request__src : Policy_decision__endpoint.endpoint;
+                           [name:Dst]
+                           [model_trace:.1530]rec__policy_decision__request__dst : Policy_decision__endpoint.endpoint;
+                           [name:Proto]
+                           [model_trace:.1534]rec__policy_decision__request__proto : Policy_decision__protocol.protocol;
+                           [model_trace:.1538]
+                           [name:Dst_Port]rec__policy_decision__request__dst_port : Policy_decision__port_number.port_number;
+                           [model_trace:.1542]
+                           [name:State]rec__policy_decision__request__state : Policy_decision__conn_state.conn_state }
+  
+  function [model_trace:.1525] [name:Src] 
+    __split_fields_rec__policy_decision__request__src__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__endpoint.endpoint = a.rec__policy_decision__request__src
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__src__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__src__projection
+  
+  function [name:Dst] [model_trace:.1530] 
+    __split_fields_rec__policy_decision__request__dst__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__endpoint.endpoint = a.rec__policy_decision__request__dst
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__dst__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__dst__projection
+  
+  function [name:Proto] [model_trace:.1534] 
+    __split_fields_rec__policy_decision__request__proto__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__protocol.protocol = a.rec__policy_decision__request__proto
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__proto__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__proto__projection
+  
+  function [model_trace:.1538] [name:Dst_Port] 
+    __split_fields_rec__policy_decision__request__dst_port__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__port_number.port_number = a.rec__policy_decision__request__dst_port
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__dst_port__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__dst_port__projection
+  
+  function [model_trace:.1542] [name:State] 
+    __split_fields_rec__policy_decision__request__state__projection
+    (a : __split_fields) requires {  } ensures  {  } returns
+    Policy_decision__conn_state.conn_state = a.rec__policy_decision__request__state
+  
+  meta model_projection function __split_fields_rec__policy_decision__request__state__projection
+  
+  meta inline:no function __split_fields_rec__policy_decision__request__state__projection
+  
+  type __split_fields__ref  = { mutable __split_fields__content : __split_fields }
+  
+  function   __split_fields__ref___split_fields__content__projection
+    (a : __split_fields__ref) requires {  } ensures  {  } returns
+    __split_fields = a.__split_fields__content
+  
+  meta model_projection function __split_fields__ref___split_fields__content__projection
+  
+  meta inline:no function __split_fields__ref___split_fields__content__projection
+  
+  function   __split_fields__havoc (x : __split_fields__ref) requires {  }
+    ensures  {  } returns unit
+  
+  type __rep  = { __split_fields : __split_fields }
+  
+  function   __rep___split_fields__projection (a : __rep) requires {  }
+    ensures  {  } returns __split_fields = a.__split_fields
+  
+  meta model_projection function __rep___split_fields__projection
+  
+  meta inline:no function __rep___split_fields__projection
+  
+  function   to_base (a : __rep) requires { True } ensures  { True } returns
+    __rep = a
+  
+  function   of_base (a : __rep) requires { True } ensures  { True } returns
+    __rep = a
+  
+  function   policy_decision__request__src__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__src_ (a : __rep) requires
+    { (policy_decision__request__src__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__src) }
+    returns Policy_decision__endpoint.endpoint
+  
+  function   policy_decision__request__dst__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__dst_ (a : __rep) requires
+    { (policy_decision__request__dst__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__dst) }
+    returns Policy_decision__endpoint.endpoint
+  
+  function   policy_decision__request__proto__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__proto_ (a : __rep) requires
+    { (policy_decision__request__proto__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__proto) }
+    returns Policy_decision__protocol.protocol
+  
+  function   policy_decision__request__dst_port__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__dst_port_ (a : __rep) requires
+    { (policy_decision__request__dst_port__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__dst_port) }
+    returns Policy_decision__port_number.port_number
+  
+  function   policy_decision__request__state__pred (a : __rep) requires
+    { True } ensures  { True } returns  = True
+  
+  function   rec__policy_decision__request__state_ (a : __rep) requires
+    { (policy_decision__request__state__pred a) } ensures 
+    { (result = a.__split_fields.rec__policy_decision__request__state) }
+    returns Policy_decision__conn_state.conn_state
+  
+  function   bool_eq (a : __rep b : __rep) requires { True } ensures 
+    { True } returns
+    bool = (if
+           (True /\
+              ((Policy_decision__endpoint__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__src)
+                 = (Policy_decision__endpoint__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__src))
+              /\
+              ((Policy_decision__endpoint__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__dst)
+                 = (Policy_decision__endpoint__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__dst))
+              /\
+              ((Policy_decision__protocol__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__proto)
+                 = (Policy_decision__protocol__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__proto))
+              /\
+              ((Policy_decision__port_number__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__dst_port)
+                 = (Policy_decision__port_number__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__dst_port))
+              /\
+              ((Policy_decision__conn_state__rep.to_rep
+                  a.__split_fields.rec__policy_decision__request__state)
+                 = (Policy_decision__conn_state__rep.to_rep
+                      b.__split_fields.rec__policy_decision__request__state)))
+           then True  else False)
+
+end
+
+(* Module for axiomatizing type "request" defined at policy_decision.ads:15, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__request
+  
+  use export Policy_decision__request__rep
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Policy_decision__request__rep
+  
+  type request  = __rep
+  
+  function   value__size () requires {  } ensures  {  } returns int
+  
+  function   object__size () requires {  } ensures  {  } returns int
+  
+  function   alignment () requires {  } ensures  {  } returns int
+  
+  axiom value__size_axiom (function value__size) : ((value__size ) >= 0)
+  
+  axiom object__size_axiom (function object__size) : ((object__size ) >= 0)
+  
+  axiom alignment_axiom (function alignment) : ((alignment ) >= 0)
+  
+  function   policy_decision__request__src__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__src__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__src__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__src__first__bit_axiom (function policy_decision__request__src__first__bit) : 
+  ((policy_decision__request__src__first__bit ) >= 0)
+  
+  axiom policy_decision__request__src__last__bit_axiom (function policy_decision__request__src__last__bit) : 
+  ((policy_decision__request__src__last__bit )
+     > (policy_decision__request__src__first__bit ))
+  
+  axiom policy_decision__request__src__position_axiom (function policy_decision__request__src__position) : 
+  ((policy_decision__request__src__position ) >= 0)
+  
+  function   policy_decision__request__dst__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__dst__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__dst__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__dst__first__bit_axiom (function policy_decision__request__dst__first__bit) : 
+  ((policy_decision__request__dst__first__bit ) >= 0)
+  
+  axiom policy_decision__request__dst__last__bit_axiom (function policy_decision__request__dst__last__bit) : 
+  ((policy_decision__request__dst__last__bit )
+     > (policy_decision__request__dst__first__bit ))
+  
+  axiom policy_decision__request__dst__position_axiom (function policy_decision__request__dst__position) : 
+  ((policy_decision__request__dst__position ) >= 0)
+  
+  function   policy_decision__request__proto__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__proto__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__proto__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__proto__first__bit_axiom (function policy_decision__request__proto__first__bit) : 
+  ((policy_decision__request__proto__first__bit ) >= 0)
+  
+  axiom policy_decision__request__proto__last__bit_axiom (function policy_decision__request__proto__last__bit) : 
+  ((policy_decision__request__proto__last__bit )
+     > (policy_decision__request__proto__first__bit ))
+  
+  axiom policy_decision__request__proto__position_axiom (function policy_decision__request__proto__position) : 
+  ((policy_decision__request__proto__position ) >= 0)
+  
+  function   policy_decision__request__dst_port__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__dst_port__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__dst_port__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__dst_port__first__bit_axiom (function policy_decision__request__dst_port__first__bit) : 
+  ((policy_decision__request__dst_port__first__bit ) >= 0)
+  
+  axiom policy_decision__request__dst_port__last__bit_axiom (function policy_decision__request__dst_port__last__bit) : 
+  ((policy_decision__request__dst_port__last__bit )
+     > (policy_decision__request__dst_port__first__bit ))
+  
+  axiom policy_decision__request__dst_port__position_axiom (function policy_decision__request__dst_port__position) : 
+  ((policy_decision__request__dst_port__position ) >= 0)
+  
+  function   policy_decision__request__state__first__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__state__last__bit () requires {  }
+    ensures  {  } returns int
+  
+  function   policy_decision__request__state__position () requires {  }
+    ensures  {  } returns int
+  
+  axiom policy_decision__request__state__first__bit_axiom (function policy_decision__request__state__first__bit) : 
+  ((policy_decision__request__state__first__bit ) >= 0)
+  
+  axiom policy_decision__request__state__last__bit_axiom (function policy_decision__request__state__last__bit) : 
+  ((policy_decision__request__state__last__bit )
+     > (policy_decision__request__state__first__bit ))
+  
+  axiom policy_decision__request__state__position_axiom (function policy_decision__request__state__position) : 
+  ((policy_decision__request__state__position ) >= 0)
+  
+  function   dummy () requires {  } ensures  {  } returns request
+  
+  type request__ref  = { mutable request__content : request }
+  
+  function   request__ref_request__content__projection (a : request__ref)
+    requires {  } ensures  {  } returns request = a.request__content
+  
+  meta model_projection function request__ref_request__content__projection
+  
+  meta inline:no function request__ref_request__content__projection
+  
+  function   request__havoc (x : request__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module for defining the constant "req" defined at policy_monitor.ads:65, created in Gnat2Why.Decls.Translate_Constant *)
+module Policy_monitor__process_request__req
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  
+  function [model_projected] [name:Req] [model_trace:1412]
+    [sloc:policy_monitor.ads:65] req () requires {  } ensures  {  } returns
+    Policy_decision__request.request
+
+end
+
+(* Module for possibly declaring a logic function for "in_policy" defined at policy_decision.ads:39, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Policy_decision__in_policy
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  
+  function [GP_Inline]  in_policy
+    (param__req : Policy_decision__request.request) requires { True }
+    ensures  { True } returns bool
+  
+  function   in_policy__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_180) : bool
+    param__req : Policy_decision__request.request) requires { True } ensures 
+    { True } returns bool
+
+end
+
+(* Module for possibly declaring a logic function for "decide" defined at policy_decision.ads:44, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Policy_decision__decide
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  
+  function   decide (param__req : Policy_decision__request.request) requires
+    { True } ensures  { True } returns int
+  
+  function   decide__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_181) : int
+    param__req : Policy_decision__request.request) requires { True } ensures 
+    { True } returns bool
+
+end
+
+(* Module for axiomatizing type "decision" defined at policy_decision.ads:23, created in Gnat2Why.Types.Translate_Type *)
+module Policy_decision__decision
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type decision  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 1
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = decision,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type decision__ref  = { mutable decision__content : decision }
+  
+  function   decision__ref_decision__content__projection (a : decision__ref)
+    requires {  } ensures  {  } returns decision = a.decision__content
+  
+  meta model_projection function decision__ref_decision__content__projection
+  
+  meta inline:no function decision__ref_decision__content__projection
+  
+  function   decision__havoc (x : decision__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module giving axioms for type "decision" defined at policy_decision.ads:23, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__decision___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__decision
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_213) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_209) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_210) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_211) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_212) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__decision.dynamic_property
+          Policy_decision__decision.first Policy_decision__decision.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_213))
+
+end
+
+(* Module giving axioms for type "request" defined at policy_decision.ads:15, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__request___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol]
+    [introduced] temp___expr_248) : Policy_decision__request.request
+    ([mlw:proxy_symbol] [introduced] temp___is_init_244) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_245) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_246) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_247) : bool) requires
+    { True } ensures  { True } returns  = True
+
+end
+
+(* Module for declaring a program function (and possibly an axiom) for "decide" defined at policy_decision.ads:44, created in Gnat2Why.Subprograms.Generate_Subprogram_Completion *)
+module Policy_decision__decide___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Policy_decision__request
+  use        Policy_decision__in_policy
+  use        Policy_decision__decide
+  use        Policy_decision__decision___axiom
+  use        Policy_decision__request___axiom
+  
+  function   decide (param__req : Policy_decision__request.request) requires
+    { True } ensures 
+    { (([RAC:assume] (result = (Policy_decision__decide.decide param__req)))
+         /\
+         ([RAC:assume] (Policy_decision__decide.decide__function_guard result
+                          param__req)) /\
+         ((Policy_decision__decision___axiom.dynamic_invariant result True
+             False True True) /\
+            (if ((Policy_decision__in_policy.in_policy ( param__req)) = True)
+            then ([GP_Pretty_Ada:1665] (result = 0))  else
+            ([GP_Pretty_Ada:1670] (result = 1))))) } returns int
+  
+  axiom decide__post_axiom (function Policy_decision__decide.decide) : 
+  ( forall param__req : Policy_decision__request.request
+  [(Policy_decision__decide.decide param__req)].((Policy_decision__request___axiom.dynamic_invariant
+                                                    param__req True False
+                                                    True True) -> (let result
+                                                   =
+                                                   (Policy_decision__decide.decide
+                                                      param__req) in
+                                                   (if
+                                                   (Policy_decision__decide.decide__function_guard
+                                                      result param__req)
+                                                   then
+                                                   ((if
+                                                    ((Policy_decision__in_policy.in_policy
+                                                        ( param__req)) = True)
+                                                    then
+                                                    ([GP_Pretty_Ada:1665] (
+                                                    result = 0))  else
+                                                    ([GP_Pretty_Ada:1670] (
+                                                    result = 1))) /\
+                                                      (Policy_decision__decision___axiom.dynamic_invariant
+                                                         result True False
+                                                         True True) /\ True)
+                                                   ))))
+
+end
+
+(* Module for axiomatizing type "user_role" defined at policy_monitor.ads:7, created in Gnat2Why.Types.Translate_Type *)
+module Policy_monitor__user_role
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type user_role  
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 3
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = user_role,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type user_role__ref  = { mutable user_role__content : user_role }
+  
+  function   user_role__ref_user_role__content__projection
+    (a : user_role__ref) requires {  } ensures  {  } returns
+    user_role = a.user_role__content
+  
+  meta model_projection function user_role__ref_user_role__content__projection
+  
+  meta inline:no function user_role__ref_user_role__content__projection
+  
+  function   user_role__havoc (x : user_role__ref) requires {  } ensures 
+    {  } returns unit
+
+end
+
+(* Module giving axioms for type "user_role" defined at policy_monitor.ads:7, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_monitor__user_role___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_monitor__user_role
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_186) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_182) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_183) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_184) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_185) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_monitor__user_role.dynamic_property
+          Policy_monitor__user_role.first Policy_monitor__user_role.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_186))
+
+end
+
+(* Module giving axioms for type "positive", created in Gnat2Why.Types.Generate_Type_Completion *)
+module Standard__positive___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__positive
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_53) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_49) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_50) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_51) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_52) : bool) requires
+    { True } ensures  { True } returns
+     = (Standard__positive.dynamic_property Standard__positive.first
+          Standard__positive.last ([mlw:proxy_symbol]
+          [introduced] temp___expr_53))
+
+end
+
+(* Module giving axioms for type "character", created in Gnat2Why.Types.Generate_Type_Completion *)
+module Standard__character___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__character
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_88) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_84) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_85) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_86) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_87) : bool) requires
+    { True } ensures  { True } returns
+     = (Standard__character.dynamic_property Standard__character.first
+          Standard__character.last ([mlw:proxy_symbol]
+          [introduced] temp___expr_88))
+
+end
+
+(* Module for declaring a program function (and possibly an axiom) for "is_allowed_input" defined at validator.ads:17, created in Gnat2Why.Subprograms.Generate_Subprogram_Completion *)
+module Validator__is_allowed_input___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__string
+  use        Standard__string___axiom
+  use        Validator__is_allowed_input
+  
+  function   is_allowed_input (param__input : Standard__string.string__)
+    requires { True } ensures 
+    { (([RAC:assume] (result
+                        = (Validator__is_allowed_input.is_allowed_input
+                             param__input))) /\ True /\ True) } returns bool
+  
+  axiom is_allowed_input__post_axiom (function Validator__is_allowed_input.is_allowed_input) : 
+  ( forall param__input : Standard__string.string__
+  [(Validator__is_allowed_input.is_allowed_input param__input)].((Standard__string___axiom.dynamic_invariant
+                                                                    param__input
+                                                                    True
+                                                                    False
+                                                                    True True)
+                                                                   ->
+                                                                   (let result
+                                                                   =
+                                                                   (Validator__is_allowed_input.is_allowed_input
+                                                                    param__input)
+                                                                   in
+                                                                   (True /\
+                                                                    True /\
+                                                                    True))))
+
+end
+
+(* Module for possibly declaring a logic function for "is_authorized_new" defined at policy_decision.ads:25, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Policy_decision__is_authorized_new
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  
+  function [GP_Inline]  is_authorized_new
+    (param__req : Policy_decision__request.request) requires { True }
+    ensures  { True } returns bool
+  
+  function   is_authorized_new__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_178) : bool
+    param__req : Policy_decision__request.request) requires { True } ensures 
+    { True } returns bool
+
+end
+
+(* Module giving a program function and a defining axiom for the expression function "is_authorized_new" defined at policy_decision.ads:25, created in Gnat2Why.Subprograms.Translate_Expression_Function_Body *)
+module Policy_decision__is_authorized_new___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Policy_decision__request
+  use        Policy_decision__is_authorized_new
+  use        Policy_decision__endpoint
+  use        Policy_decision__endpoint__rep
+  use        Policy_decision__protocol
+  use        Policy_decision__protocol__rep
+  use        Policy_decision__port_number
+  use        Policy_decision__port_number__rep
+  use        Policy_decision__conn_state
+  use        Policy_decision__conn_state__rep
+  use        Policy_decision__request___axiom
+  
+  function   is_authorized_new
+    (param__req : Policy_decision__request.request) requires { True }
+    ensures 
+    { (([RAC:assume] (result
+                        = (Policy_decision__is_authorized_new.is_authorized_new
+                             param__req))) /\ True /\
+         (result
+            = ((((((Policy_decision__conn_state__rep.to_rep
+                      ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                     = 0) /\
+                    ((Policy_decision__protocol__rep.to_rep
+                        ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__proto)
+                       = 2)) /\
+                   ((Policy_decision__endpoint__rep.to_rep
+                       ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__src)
+                      = 0)) /\
+                  ((Policy_decision__endpoint__rep.to_rep
+                      ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst)
+                     = 1)) /\
+                 ((Policy_decision__port_number__rep.to_rep
+                     ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst_port)
+                    = 0)))) } returns bool
+  
+  axiom is_authorized_new__post_axiom (function Policy_decision__is_authorized_new.is_authorized_new) : 
+  ( forall param__req : Policy_decision__request.request
+  [(Policy_decision__is_authorized_new.is_authorized_new param__req)].
+  ((Policy_decision__request___axiom.dynamic_invariant param__req True False
+      True True) -> (let result =
+     (Policy_decision__is_authorized_new.is_authorized_new param__req) in
+     (True /\ True /\ True))))
+  
+  axiom is_authorized_new__def_axiom (function Policy_decision__is_authorized_new.is_authorized_new) : 
+  ( forall param__req : Policy_decision__request.request
+  [(Policy_decision__is_authorized_new.is_authorized_new param__req)].
+  ((Policy_decision__is_authorized_new.is_authorized_new param__req)
+     = ((((([GP_Pretty_Ada:1565] ((Policy_decision__conn_state__rep.to_rep
+                                     ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                                    = 0)) /\
+             ([GP_Pretty_Ada:1571] ((Policy_decision__protocol__rep.to_rep
+                                       ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__proto)
+                                      = 2))) /\
+            ([GP_Pretty_Ada:1577] ((Policy_decision__endpoint__rep.to_rep
+                                      ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__src)
+                                     = 0))) /\
+           ([GP_Pretty_Ada:1583] ((Policy_decision__endpoint__rep.to_rep
+                                     ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst)
+                                    = 1))) /\
+          ([GP_Pretty_Ada:1589] ((Policy_decision__port_number__rep.to_rep
+                                    ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__dst_port)
+                                   = 0)))))
+
+end
+
+(* Module for possibly declaring a logic function for "is_authorized_return" defined at policy_decision.ads:34, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec *)
+module Policy_decision__is_authorized_return
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  
+  function [GP_Inline]  is_authorized_return
+    (param__req : Policy_decision__request.request) requires { True }
+    ensures  { True } returns bool
+  
+  function   is_authorized_return__function_guard
+    (([mlw:proxy_symbol] [introduced] temp___result_179) : bool
+    param__req : Policy_decision__request.request) requires { True } ensures 
+    { True } returns bool
+
+end
+
+(* Module giving a program function and a defining axiom for the expression function "is_authorized_return" defined at policy_decision.ads:34, created in Gnat2Why.Subprograms.Translate_Expression_Function_Body *)
+module Policy_decision__is_authorized_return___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Policy_decision__request
+  use        Policy_decision__is_authorized_return
+  use        Policy_decision__conn_state
+  use        Policy_decision__conn_state__rep
+  use        Policy_decision__request___axiom
+  
+  function   is_authorized_return
+    (param__req : Policy_decision__request.request) requires { True }
+    ensures 
+    { (([RAC:assume] (result
+                        = (Policy_decision__is_authorized_return.is_authorized_return
+                             param__req))) /\ True /\
+         (result
+            = (((Policy_decision__conn_state__rep.to_rep
+                   ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                  = 1) \/
+                 ((Policy_decision__conn_state__rep.to_rep
+                     ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+                    = 2)))) } returns bool
+  
+  axiom is_authorized_return__post_axiom (function Policy_decision__is_authorized_return.is_authorized_return) : 
+  ( forall param__req : Policy_decision__request.request
+  [(Policy_decision__is_authorized_return.is_authorized_return param__req)].
+  ((Policy_decision__request___axiom.dynamic_invariant param__req True False
+      True True) -> (let result =
+     (Policy_decision__is_authorized_return.is_authorized_return param__req)
+     in (True /\ True /\ True))))
+  
+  axiom is_authorized_return__def_axiom (function Policy_decision__is_authorized_return.is_authorized_return) : 
+  ( forall param__req : Policy_decision__request.request
+  [(Policy_decision__is_authorized_return.is_authorized_return param__req)].
+  ((Policy_decision__is_authorized_return.is_authorized_return param__req)
+     = (((Policy_decision__conn_state__rep.to_rep
+            ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+           = 1) \/
+          ((Policy_decision__conn_state__rep.to_rep
+              ( param__req).Policy_decision__request.__split_fields.Policy_decision__request.rec__policy_decision__request__state)
+             = 2))))
+
+end
+
+(* Module giving a program function and a defining axiom for the expression function "in_policy" defined at policy_decision.ads:39, created in Gnat2Why.Subprograms.Translate_Expression_Function_Body *)
+module Policy_decision__in_policy___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__request
+  use        Policy_decision__is_authorized_new
+  use        Policy_decision__is_authorized_return
+  use        Policy_decision__in_policy
+  use        Policy_decision__request___axiom
+  
+  function   in_policy (param__req : Policy_decision__request.request)
+    requires { True } ensures 
+    { (([RAC:assume] (result
+                        = (Policy_decision__in_policy.in_policy param__req)))
+         /\ True /\
+         (result
+            = (((Policy_decision__is_authorized_new.is_authorized_new
+                   ( param__req)) = True) \/
+                 ((Policy_decision__is_authorized_return.is_authorized_return
+                     ( param__req)) = True)))) } returns bool
+  
+  axiom in_policy__post_axiom (function Policy_decision__in_policy.in_policy) : 
+  ( forall param__req : Policy_decision__request.request
+  [(Policy_decision__in_policy.in_policy param__req)].((Policy_decision__request___axiom.dynamic_invariant
+                                                          param__req True
+                                                          False True True) ->
+                                                         (let result =
+                                                         (Policy_decision__in_policy.in_policy
+                                                            param__req) in
+                                                         (True /\ True /\
+                                                            True))))
+  
+  axiom in_policy__def_axiom (function Policy_decision__in_policy.in_policy) : 
+  ( forall param__req : Policy_decision__request.request
+  [(Policy_decision__in_policy.in_policy param__req)].((Policy_decision__in_policy.in_policy
+                                                          param__req)
+                                                         = (((Policy_decision__is_authorized_new.is_authorized_new
+                                                                ( param__req))
+                                                               = True) \/
+                                                              ((Policy_decision__is_authorized_return.is_authorized_return
+                                                                  ( param__req))
+                                                                 = True))))
+
+end
+
+(* Module giving axioms for type "endpoint" defined at policy_decision.ads:2, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__endpoint___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__endpoint
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_220) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_216) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_217) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_218) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_219) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__endpoint.dynamic_property
+          Policy_decision__endpoint.first Policy_decision__endpoint.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_220))
+
+end
+
+(* Module giving axioms for type "protocol" defined at policy_decision.ads:11, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__protocol___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__protocol
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_227) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_223) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_224) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_225) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_226) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__protocol.dynamic_property
+          Policy_decision__protocol.first Policy_decision__protocol.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_227))
+
+end
+
+(* Module giving axioms for type "port_number" defined at policy_decision.ads:13, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__port_number___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__port_number
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_234) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_230) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_231) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_232) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_233) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__port_number.dynamic_property
+          Policy_decision__port_number.first
+          Policy_decision__port_number.last ([mlw:proxy_symbol]
+          [introduced] temp___expr_234))
+
+end
+
+(* Module giving axioms for type "conn_state" defined at policy_decision.ads:12, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Policy_decision__conn_state___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Policy_decision__conn_state
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_241) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_237) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_238) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_239) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_240) : bool) requires
+    { True } ensures  { True } returns
+     = (Policy_decision__conn_state.dynamic_property
+          Policy_decision__conn_state.first Policy_decision__conn_state.last
+          ([mlw:proxy_symbol] [introduced] temp___expr_241))
+
+end
+
+(* Module for checking contracts and absence of run-time errors in subprogram "process_request" defined at policy_monitor.ads:60, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram *)
+module Policy_monitor__process_request__subprogram_def
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        _gnatprove_standard.Main
+  use        _gnatprove_standard.Boolean
+  use        Standard__string___axiom
+  use        Policy_monitor__is_valid_input
+  use        Policy_monitor__is_valid_input___axiom
+  use        Policy_monitor__is_whitelisted
+  use        Policy_monitor__is_whitelisted___axiom
+  use        Policy_monitor__matches_enum
+  use        Policy_monitor__matches_enum___axiom
+  use        Policy_monitor__role_is_authorized
+  use        Policy_monitor__role_is_authorized___axiom
+  use        Policy_monitor__process_request__raw_input
+  use        Policy_monitor__process_request__role
+  use        Policy_monitor__process_request__cmd
+  use        Policy_monitor__process_request__opt
+  use        Policy_decision__request
+  use        Policy_monitor__process_request__req
+  use        Policy_decision__decide___axiom
+  use        Policy_monitor__user_role___axiom
+  use        Policy_monitor__command___axiom
+  use        Policy_monitor__command_option___axiom
+  use        Policy_decision__request___axiom
+  use import int.Int
+  use        _gnatprove_standard.Main
+  use        _gnatprove_standard.Integer
+  use        _gnatprove_standard.Boolean
+  use        Standard__integer
+  use        Standard__positive
+  use        Standard__positive___axiom
+  use        Standard__character
+  use        Standard__character___axiom
+  use        Standard__character__rep
+  use        Array__Int__Standard__character
+  use        Standard__string
+  use        Standard__integer__rep
+  use        Standard__string___axiom
+  use        Validator__is_allowed_input
+  use        Validator__is_allowed_input___axiom
+  use        Policy_monitor__is_valid_input
+  use        Policy_monitor__is_valid_input___axiom
+  use        Policy_monitor__is_whitelisted
+  use        Policy_monitor__is_whitelisted___axiom
+  use        Policy_monitor__matches_enum
+  use        Policy_monitor__matches_enum___axiom
+  use        Policy_monitor__role_is_authorized
+  use        Policy_monitor__role_is_authorized___axiom
+  use        Policy_monitor__process_request__raw_input
+  use        Policy_monitor__process_request__role
+  use        Policy_monitor__process_request__cmd
+  use        Policy_monitor__process_request__opt
+  use        Policy_decision__request
+  use        Policy_monitor__process_request__req
+  use        Policy_decision__is_authorized_new
+  use        Policy_decision__is_authorized_new___axiom
+  use        Policy_decision__is_authorized_return
+  use        Policy_decision__is_authorized_return___axiom
+  use        Policy_decision__in_policy
+  use        Policy_decision__in_policy___axiom
+  use        Policy_decision__decide
+  use        Policy_decision__decide___axiom
+  use        Policy_monitor__user_role
+  use        Policy_monitor__user_role___axiom
+  use        Policy_monitor__command
+  use        Policy_monitor__command___axiom
+  use        Policy_monitor__command_option
+  use        Policy_monitor__command_option___axiom
+  use        Policy_decision__decision
+  use        Policy_decision__decision___axiom
+  use        Policy_decision__endpoint
+  use        Policy_decision__endpoint___axiom
+  use        Policy_decision__endpoint__rep
+  use        Policy_decision__protocol
+  use        Policy_decision__protocol___axiom
+  use        Policy_decision__protocol__rep
+  use        Policy_decision__port_number
+  use        Policy_decision__port_number___axiom
+  use        Policy_decision__port_number__rep
+  use        Policy_decision__conn_state
+  use        Policy_decision__conn_state___axiom
+  use        Policy_decision__conn_state__rep
+  use        Policy_decision__request__rep
+  use        Policy_decision__request___axiom
+  
+  val policy_monitor__process_request__result [model_trace:1399@result]
+  [model_projected]
+  [name:Process_Request] : int
+  
+  function  [sloc:policy_monitor.ads:60] def (__void_param : unit) requires
+    { True } ensures 
+    { ([sloc:policy_monitor.ads:72] ([GP_Check:7:VC_POSTCONDITION:policy_monitor.ads:72:9]
+                                    [model_vc_post]
+                                    [GP_Shape:pragargs__if] (if
+                                                            ((((not (
+                                                               (epsilon ([mlw:proxy_symbol]
+                                                               [introduced] temp___result_349) : bool {
+                                                               ((([mlw:proxy_symbol]
+                                                                   [introduced] temp___result_349)
+                                                                   = (
+                                                                   Policy_monitor__is_valid_input.is_valid_input
+                                                                    Policy_monitor__process_request__raw_input.raw_input))
+                                                                  /\
+                                                                  (Policy_monitor__is_valid_input.is_valid_input__function_guard
+                                                                    ([mlw:proxy_symbol]
+                                                                    [introduced] temp___result_349)
+                                                                    Policy_monitor__process_request__raw_input.raw_input))})
+                                                                 = True)) \/
+                                                                 (not (
+                                                                 (Policy_monitor__matches_enum.matches_enum
+                                                                    Policy_monitor__process_request__raw_input.raw_input
+                                                                    Policy_monitor__process_request__cmd.cmd
+                                                                    Policy_monitor__process_request__opt.opt)
+                                                                   = True)))
+                                                                \/
+                                                                (not (
+                                                                (Policy_monitor__is_whitelisted.is_whitelisted
+                                                                   Policy_monitor__process_request__cmd.cmd
+                                                                   Policy_monitor__process_request__opt.opt)
+                                                                  = True)))
+                                                               \/
+                                                               (not (
+                                                               (Policy_monitor__role_is_authorized.role_is_authorized
+                                                                  Policy_monitor__process_request__role.role
+                                                                  Policy_monitor__process_request__cmd.cmd)
+                                                                 = True)))
+                                                            then
+                                                            ([GP_Pretty_Ada:1471] (
+                                                            !policy_monitor__process_request__result
+                                                              = 1))
+                                                             else
+                                                            ([GP_Pretty_Ada:2222] True)))) }
+    returns
+     = (* Assume dynamic invariants of inputs of the subprogram policy_monitor.ads:60 *);
+        assume
+        { (Standard__string___axiom.dynamic_invariant
+             Policy_monitor__process_request__raw_input.raw_input True False
+             True True) };
+        assume
+        { (Policy_monitor__user_role___axiom.dynamic_invariant
+             Policy_monitor__process_request__role.role True False True True) };
+        assume
+        { (Policy_monitor__command___axiom.dynamic_invariant
+             Policy_monitor__process_request__cmd.cmd True False True True) };
+        assume
+        { (Policy_monitor__command_option___axiom.dynamic_invariant
+             Policy_monitor__process_request__opt.opt True False True True) };
+        assume
+        { (Policy_decision__request___axiom.dynamic_invariant
+             Policy_monitor__process_request__req.req True False True True) };
+        (* Assume moved pointers in outputs of the subprogram policy_monitor.ads:60 *);
+        (* Check for RTE in the Pre of the subprogram policy_monitor.ads:60 *);
+        abstract ensures
+        { True } begin  (let _ = True in ())  end;
+        (* Assume Pre of the subprogram policy_monitor.ads:60 *);
+        (try
+        ();
+          ([sloc:policy_monitor.adb:81] ());
+          ();
+          ([sloc:policy_monitor.adb:90] ());
+          ([sloc:policy_monitor.adb:90] (if
+                                        ([sloc:policy_monitor.adb:90] ([branch_id=1140]
+                                        _gnatprove_standard.Main.spark__branch
+                                        :=
+                                        (not (Policy_monitor__is_valid_input___axiom.is_valid_input
+                                                Policy_monitor__process_request__raw_input.raw_input))));
+                                        ([branch_id=1140] _gnatprove_standard.Main.spark__branch).bool__content
+                                        then
+                                        ();
+                                        ([sloc:policy_monitor.adb:91] (
+                                        policy_monitor__process_request__result
+                                        := ( 1));
+                                        raise Return__exc)  else ()));
+          ([sloc:policy_monitor.adb:94] ());
+          ([sloc:policy_monitor.adb:94] (if
+                                        ([sloc:policy_monitor.adb:94] ([branch_id=1149]
+                                        _gnatprove_standard.Main.spark__branch
+                                        :=
+                                        (not (Policy_monitor__matches_enum___axiom.matches_enum
+                                                Policy_monitor__process_request__raw_input.raw_input
+                                                Policy_monitor__process_request__cmd.cmd
+                                                Policy_monitor__process_request__opt.opt))));
+                                        ([branch_id=1149] _gnatprove_standard.Main.spark__branch).bool__content
+                                        then
+                                        ();
+                                        ([sloc:policy_monitor.adb:95] (
+                                        policy_monitor__process_request__result
+                                        := ( 1));
+                                        raise Return__exc)  else ()));
+          ([sloc:policy_monitor.adb:98] ());
+          ([sloc:policy_monitor.adb:98] (if
+                                        ([sloc:policy_monitor.adb:98] ([branch_id=1160]
+                                        _gnatprove_standard.Main.spark__branch
+                                        :=
+                                        (not (Policy_monitor__is_whitelisted___axiom.is_whitelisted
+                                                Policy_monitor__process_request__cmd.cmd
+                                                Policy_monitor__process_request__opt.opt))));
+                                        ([branch_id=1160] _gnatprove_standard.Main.spark__branch).bool__content
+                                        then
+                                        ();
+                                        ([sloc:policy_monitor.adb:99] (
+                                        policy_monitor__process_request__result
+                                        := ( 1));
+                                        raise Return__exc)  else ()));
+          ([sloc:policy_monitor.adb:102] ());
+          ([sloc:policy_monitor.adb:102] (if
+                                         ([sloc:policy_monitor.adb:102] ([branch_id=1170]
+                                         _gnatprove_standard.Main.spark__branch
+                                         :=
+                                         (not (Policy_monitor__role_is_authorized___axiom.role_is_authorized
+                                                 Policy_monitor__process_request__role.role
+                                                 Policy_monitor__process_request__cmd.cmd))));
+                                         ([branch_id=1170] _gnatprove_standard.Main.spark__branch).bool__content
+                                         then
+                                         ();
+                                         ([sloc:policy_monitor.adb:103] (
+                                         policy_monitor__process_request__result
+                                         := ( 1));
+                                         raise Return__exc)  else ()));
+          ([sloc:policy_monitor.adb:106] ());
+          ([sloc:policy_monitor.adb:106] (
+          policy_monitor__process_request__result :=
+          (Policy_decision__decide___axiom.decide
+             ( Policy_monitor__process_request__req.req)));
+          raise Return__exc);
+          raise Return__exc with | Return__exc  -> ());
+        abstract ensures
+        { True } begin  (let _ =
+                       (if
+                       ((((not (Policy_monitor__is_valid_input___axiom.is_valid_input
+                                  Policy_monitor__process_request__raw_input.raw_input))
+                            ||
+                            (not (Policy_monitor__matches_enum___axiom.matches_enum
+                                    Policy_monitor__process_request__raw_input.raw_input
+                                    Policy_monitor__process_request__cmd.cmd
+                                    Policy_monitor__process_request__opt.opt)))
+                           ||
+                           (not (Policy_monitor__is_whitelisted___axiom.is_whitelisted
+                                   Policy_monitor__process_request__cmd.cmd
+                                   Policy_monitor__process_request__opt.opt)))
+                          ||
+                          (not (Policy_monitor__role_is_authorized___axiom.role_is_authorized
+                                  Policy_monitor__process_request__role.role
+                                  Policy_monitor__process_request__cmd.cmd)))
+                       then (!policy_monitor__process_request__result = 1) 
+                       else (_gnatprove_standard.Boolean.of_int 1)) in ())  end;
+        !policy_monitor__process_request__result
+
+end

@@ -1,0 +1,15 @@
+monitor_instance.adb:72:45: info: overflow check proved
+monitor_instance.ads:12:07: info: initialization of "State" proved
+monitor_instance.ads:15:06: info: data dependencies proved
+monitor_instance.ads:17:08: info: postcondition proved
+monitor_instance.ads:24:06: info: data dependencies proved
+monitor_instance.ads:28:06: info: data dependencies proved
+monitor_instance.ads:32:06: info: data dependencies proved
+monitor_instance.ads:37:06: info: data dependencies proved
+monitor_instance.ads:43:06: info: data dependencies proved
+monitor_instance.ads:44:06: info: flow dependencies proved
+monitor_instance.ads:46:14: info: postcondition proved
+monitor_instance.ads:55:07: info: initialization of "Result" proved
+monitor_instance.ads:57:06: info: data dependencies proved
+monitor_instance.ads:58:06: info: flow dependencies proved
+monitor_instance.ads:62:08: info: postcondition proved

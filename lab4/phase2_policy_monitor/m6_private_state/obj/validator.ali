@@ -1,0 +1,49 @@
+V "GNAT Lib v9"
+A -O0
+A -gnatA
+A -gnata
+A -g
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV SPARK_05
+
+U validator%b		validator.adb		27842ef4 NE OO PK
+Z system.assertions%s	s-assert.adb		s-assert.ali
+
+U validator%s		validator.ads		fd9b2167 EE NE OO PK
+
+D ada.ads		20210601075304 76789da1 ada%s
+D a-unccon.ads		20210601075304 0e9b276f ada.unchecked_conversion%s
+D system.ads		20210601075304 4635ec04 system%s
+D s-assert.ads		20210601075304 cd8d2c94 system.assertions%s
+D s-exctab.ads		20210601075304 54135002 system.exception_table%s
+D s-stalib.ads		20210601075304 09bd3940 system.standard_library%s
+D validator.ads		20261206222413 fd9b2167 validator%s
+D validator.adb		20261206222413 da1f0f93 validator%b
+X 7 validator.ads
+1K9*Validator 37l5 37e14 8|1b14 57l5 57t14
+2i4*Max_Length{positive} 4r48 6r47 11r52 8|5r30
+4I12*Buffer_Index{positive} 5r37
+5A12*Buffer_String{string}<integer> 25r27 8|34r27
+6I12*Valid_Length{natural} 24r27 8|33r27
+8V13*Fits_Buffer{boolean} 8>26 11r14 33s20 8|3b13 6l8 6t19 41s14
+8a26 Input{string} 11r36 8|3b26 5r14
+13V13*Is_Allowed_Char{boolean} 13>30 8|8b13 18l8 18t23 23s17
+13e30 C{character} 8|8b30 10r15 11r18 12r18 13r17 14r17 15r17 16r17 17r17
+17V13*Is_Allowed_Input{boolean} 17>31 33s49 8|20b13 28l8 28t24 45s14
+17a31 Input{string} 8|20b31 22r16 23r34
+21U14*Validate_And_Copy 22>7 23<7 24<7 25<7 8|30b14 55l8 55t25
+22a7 Input{string} 29r26 30r26 31r26 33r33 33r67 35r44 8|31b7 41r27 45r32
+. 50r24 52r10 53r23 53r40
+23b7 Accepted{boolean} 29r9 33r8 35r14 8|32b7 38m7 49m7
+24i7 Copied_Length{6I12} 30r9 35r28 36r16 8|33b7 39m7 50m7
+25a7 Output{5A12} 31r9 8|34b7 37m7 53m10
+X 8 validator.adb
+22i11 I{integer} 23r41
+

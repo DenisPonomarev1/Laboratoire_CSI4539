@@ -1,0 +1,19 @@
+policy_monitor.adb:23:46: info: range check proved
+policy_monitor.adb:30:48: info: overflow check proved
+policy_monitor.adb:30:48: info: range check proved
+policy_monitor.adb:31:43: info: range check proved
+policy_monitor.adb:37:40: info: range check proved
+policy_monitor.adb:64:24: info: range check proved
+policy_monitor.adb:66:36: info: overflow check proved
+policy_monitor.adb:68:18: info: range check proved
+policy_monitor.adb:69:37: info: overflow check proved
+policy_monitor.ads:22:16: info: range check proved
+policy_monitor.ads:25:06: info: data dependencies proved
+policy_monitor.ads:26:14: info: postcondition proved
+policy_monitor.ads:27:18: info: range check proved
+policy_monitor.ads:42:06: info: data dependencies proved
+policy_monitor.ads:47:06: info: data dependencies proved
+policy_monitor.ads:58:06: info: data dependencies proved
+policy_monitor.ads:68:06: info: data dependencies proved
+policy_monitor.ads:69:06: info: flow dependencies proved
+policy_monitor.ads:72:09: info: postcondition proved

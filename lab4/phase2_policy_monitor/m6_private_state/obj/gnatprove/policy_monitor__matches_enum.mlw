@@ -1,0 +1,1801 @@
+module Standard__integer [@GNAT-comment:Module for axiomatizing type "integer", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type integer = <range -2147483648 2147483647>
+  
+  val function first : int
+    ensures { result = ((- 2147483648) : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = integer,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type integer__ref = { mutable integer__content : integer }
+  
+  function integer__ref_integer__content__projection (a: integer__ref) : integer =
+    a.integer__content
+  
+  meta "model_projection" function integer__ref_integer__content__projection
+  
+  meta "inline:no" function integer__ref_integer__content__projection
+  
+  val integer__havoc (x: integer__ref) : unit
+    writes { x }
+end
+
+module Standard__character [@GNAT-comment:Module for axiomatizing type "character", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type character
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (255 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = character,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type character__ref = { mutable character__content : character }
+  
+  function character__ref_character__content__projection (a: character__ref) : character =
+    a.character__content
+  
+  meta "model_projection" function character__ref_character__content__projection
+  
+  meta "inline:no" function character__ref_character__content__projection
+  
+  val character__havoc (x: character__ref) : unit
+    writes { x }
+end
+
+module Standard__character__rep [@GNAT-comment:Module defining to_rep/of_rep for type "character", created in Gnat2Why.Types.Translate_Type]
+  use Standard__character as Standard__character
+  use _gnatprove_standard.Main
+  use int.Int
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Standard__character.character,
+    predicate in_range = Standard__character.in_range
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Array__Int__Standard__character [@GNAT-comment:Module for axiomatizing the array theory associated to type "string", created in Why.Gen.Arrays.Create_Rep_Array_Theory]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  
+  function index_I1_one : int = 1 : int
+  
+  type component_type = Standard__character.character
+  
+  clone export _gnatprove_standard.Array__1 with
+    axiom .,
+    type I1.t = int,
+    predicate I1.le = Int.( <= ),
+    predicate I1.lt = Int.( < ),
+    predicate I1.gt = Int.( > ),
+    function I1.add = Int.( + ),
+    function I1.sub = Int.( - ),
+    function I1.one = index_I1_one,
+    type component_type = component_type
+  
+  function bool_eq (a: map) (a__first: int) (a__last: int) (b: map) (b__first: int) (b__last: int) : bool =
+    ((if (a__first <= a__last) then
+        ((b__first <= b__last) /\
+           (([@rac:call_id:1] (a__last - a__first))
+              = ([@rac:call_id:2] (b__last - b__first))))
+      else (b__first > b__last)) /\
+       (forall temp___idx_105 : int.
+          if ((a__first <= temp___idx_105) /\ (temp___idx_105 <= a__last)) then
+            (([@rac:call_id:4]
+              (Standard__character__rep.to_rep
+                 ([@rac:call_id:3] (get a temp___idx_105))))
+               = ([@rac:call_id:8]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:7]
+                      (get
+                         b
+                         ([@rac:call_id:6]
+                          (([@rac:call_id:5] (b__first - a__first))
+                             + temp___idx_105)))))))
+          else true))
+  
+  val bool_eq (a: map) (a__first: int) (a__last: int) (b: map) (b__first: int) (b__last: int) : 
+    bool
+    ensures { result
+      =
+      (bool_eq
+         (a : map)
+         (a__first : int)
+         (a__last : int)
+         (b : map)
+         (b__first : int)
+         (b__last : int)) }
+  
+  axiom bool_eq_rev:
+    forall a : map, b : map.
+      forall a__first : int, a__last : int, b__first : int, b__last : int.
+        ((([@rac:call_id:9] (bool_eq b b__first b__last a a__first a__last))
+            = True) ->
+           ((if (a__first <= a__last) then
+               ((b__first <= b__last) /\
+                  (([@rac:call_id:10] (a__last - a__first))
+                     = ([@rac:call_id:11] (b__last - b__first))))
+             else (b__first > b__last)) /\
+              (forall temp___idx_105 : int.
+                 if ((a__first <= temp___idx_105) /\
+                       (temp___idx_105 <= a__last)) then
+                   (([@rac:call_id:13]
+                     (Standard__character__rep.to_rep
+                        ([@rac:call_id:12] (get a temp___idx_105))))
+                      = ([@rac:call_id:17]
+                         (Standard__character__rep.to_rep
+                            ([@rac:call_id:16]
+                             (get
+                                b
+                                ([@rac:call_id:15]
+                                 (([@rac:call_id:14] (b__first - a__first))
+                                    + temp___idx_105)))))))
+                 else true)))
+  
+  meta "remove_unused:dependency" axiom bool_eq_rev [@useraxiom], function bool_eq
+end
+
+module Standard__positive [@GNAT-comment:Module for axiomatizing type "positive", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type positive = <range 1 2147483647>
+  
+  val function first : int
+    ensures { result = (1 : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = positive,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type positive__ref = { mutable positive__content : positive }
+  
+  function positive__ref_positive__content__projection (a: positive__ref) : positive =
+    a.positive__content
+  
+  meta "model_projection" function positive__ref_positive__content__projection
+  
+  meta "inline:no" function positive__ref_positive__content__projection
+  
+  val positive__havoc (x: positive__ref) : unit
+    writes { x }
+end
+
+module Standard__integer__rep [@GNAT-comment:Module defining to_rep/of_rep for type "integer", created in Gnat2Why.Types.Translate_Type]
+  use Standard__integer as Standard__integer
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  function to_rep (x: Standard__integer.integer) : int =
+    [@rac:call_id:18] (Standard__integer.integer'int x)
+  
+  clone export ada__model.Rep_Proj_Int with
+    axiom .,
+    type t = Standard__integer.integer,
+    predicate in_range = Standard__integer.in_range,
+    function to_rep = to_rep
+  
+  meta "model_projection" function to_rep
+  
+  meta "inline:no" function to_rep
+end
+
+module Standard__string [@GNAT-comment:Module for axiomatizing type "string", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__integer as Standard__integer
+  use Standard__positive as Standard__positive
+  use Standard__character as Standard__character
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  use Standard__integer__rep as Standard__integer__rep
+  
+  type component_type = Standard__character.character
+  
+  function index_1_id (x: int) : int = x
+  
+  clone export ada__model.Unconstr_Array with
+    axiom .,
+    type map = Array__Int__Standard__character.map,
+    function array_bool_eq = Array__Int__Standard__character.bool_eq,
+    type index_base_type = Standard__integer.integer,
+    type index_rep_type = int,
+    function to_rep = Standard__integer__rep.to_rep,
+    function rep_to_int = index_1_id,
+    predicate in_range_base = Standard__integer.in_range,
+    predicate index_dynamic_property = Standard__positive.dynamic_property,
+    predicate index_rep_le = Int.( <= )
+  
+  type string__ = __t
+  
+  meta "model_projection" function to_array
+  
+  meta "inline:no" function to_array
+  
+  meta "model_projection" function first
+  
+  meta "inline:no" function first
+  
+  meta "model_projection" function last
+  
+  meta "inline:no" function last
+  
+  type string____ref = { mutable string____content : string__ }
+  
+  function string____ref_string____content__projection (a: string____ref) : string__ =
+    a.string____content
+  
+  meta "model_projection" function string____ref_string____content__projection
+  
+  meta "inline:no" function string____ref_string____content__projection
+  
+  val string____havoc (x: string____ref) : unit
+    writes { x }
+end
+
+module Standard__string___axiom [@GNAT-comment:Module giving axioms for type "string", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__positive as Standard__positive
+  use Standard__string as Standard__string
+  
+  predicate dynamic_invariant (temp___expr_110: Standard__string.string__) (temp___is_init_106: bool) (temp___skip_constant_107: bool) (temp___do_toplevel_108: bool) (temp___do_typ_inv_109: bool) =
+    if (temp___skip_constant_107 = True) then true
+    else
+      ([@rac:call_id:21]
+       (Standard__string.dynamic_property
+          Standard__positive.first
+          Standard__positive.last
+          ([@rac:call_id:19] (Standard__string.first temp___expr_110))
+          ([@rac:call_id:20] (Standard__string.last temp___expr_110))))
+  
+  val dynamic_invariant (temp___expr_110: Standard__string.string__) (temp___is_init_106: bool) (temp___skip_constant_107: bool) (temp___do_toplevel_108: bool) (temp___do_typ_inv_109: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_110 : Standard__string.string__)
+                   (temp___is_init_106 : bool)
+                   (temp___skip_constant_107 : bool)
+                   (temp___do_toplevel_108 : bool)
+                   (temp___do_typ_inv_109 : bool)) }
+end
+
+module Policy_monitor__matches_enum__raw_input [@GNAT-comment:Module for defining the constant "raw_input" defined at policy_monitor.ads:45, created in Gnat2Why.Decls.Translate_Constant]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  val function raw_input [@name:Raw_Input] [@model_trace:1341] [@model_projected] [#"policy_monitor.ads" 45 0 45 0] : 
+    Standard__string.string__
+end
+
+module Policy_monitor__matches_enum__cmd [@GNAT-comment:Module for defining the constant "cmd" defined at policy_monitor.ads:45, created in Gnat2Why.Decls.Translate_Constant]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val function cmd [@name:Cmd] [@model_trace:1344] [#"policy_monitor.ads" 45 0 45 0] : 
+    int
+end
+
+module Policy_monitor__matches_enum__opt [@GNAT-comment:Module for defining the constant "opt" defined at policy_monitor.ads:45, created in Gnat2Why.Decls.Translate_Constant]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val function opt [@model_trace:1347] [@name:Opt] [#"policy_monitor.ads" 45 0 45 0] : 
+    int
+end
+
+module Policy_monitor__is_ipv4_address [@GNAT-comment:Module for possibly declaring a logic function for "is_ipv4_address" defined at policy_monitor.adb:4, created in Gnat2Why.Subprograms.Translate_Subprogram_Spec]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  val function is_ipv4_address (param__address: Standard__string.string__) : 
+    bool
+  
+  val predicate is_ipv4_address__function_guard (temp___result_174: bool) (param__address: 
+    Standard__string.string__)
+end
+
+module Policy_monitor__is_ipv4_address___axiom [@GNAT-comment:Module for declaring a program function (and possibly an axiom) for "is_ipv4_address" defined at policy_monitor.adb:4, created in Gnat2Why.Subprograms.Generate_Subprogram_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  use Standard__string___axiom as Standard__string___axiom
+  use Policy_monitor__is_ipv4_address as Policy_monitor__is_ipv4_address
+  
+  val is_ipv4_address (param__address: Standard__string.string__) : bool
+    requires { true }
+    ensures { ((([@RAC:assume]
+                 (result
+                    = ([@rac:call_id:22]
+                       (Policy_monitor__is_ipv4_address.is_ipv4_address
+                          param__address)))) /\
+                  true) /\
+                 true) }
+  
+  axiom is_ipv4_address__post_axiom:
+    forall param__address : Standard__string.string__
+          [[@rac:call_id:23]
+           (Policy_monitor__is_ipv4_address.is_ipv4_address param__address)].
+      (([@rac:call_id:24]
+        (Standard__string___axiom.dynamic_invariant
+           param__address
+           True
+           False
+           True
+           True)) ->
+         (let result =
+            [@rac:call_id:25]
+            (Policy_monitor__is_ipv4_address.is_ipv4_address param__address) in
+          ((true /\ true) /\ true)))
+  
+  meta "remove_unused:dependency" axiom is_ipv4_address__post_axiom [@useraxiom], function 
+  Policy_monitor__is_ipv4_address.is_ipv4_address
+end
+
+module Policy_monitor__matches_enum__block_prefix [@GNAT-comment:Module for defining the constant "block_prefix" defined at policy_monitor.adb:51, created in Gnat2Why.Decls.Translate_Constant]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val function block_prefix [@model_trace:1008] [@model_projected] [@name:Block_Prefix] [#"policy_monitor.adb" 51 0 51 0] : 
+    Array__Int__Standard__character.map
+end
+
+module Policy_monitor__command [@GNAT-comment:Module for axiomatizing type "command" defined at policy_monitor.ads:8, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type command
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (4 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = command,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type command__ref = { mutable command__content : command }
+  
+  function command__ref_command__content__projection (a: command__ref) : command =
+    a.command__content
+  
+  meta "model_projection" function command__ref_command__content__projection
+  
+  meta "inline:no" function command__ref_command__content__projection
+  
+  val command__havoc (x: command__ref) : unit
+    writes { x }
+end
+
+module Policy_monitor__command___axiom [@GNAT-comment:Module giving axioms for type "command" defined at policy_monitor.ads:8, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_monitor__command as Policy_monitor__command
+  
+  predicate dynamic_invariant (temp___expr_193: int) (temp___is_init_189: bool) (temp___skip_constant_190: bool) (temp___do_toplevel_191: bool) (temp___do_typ_inv_192: bool) =
+    [@rac:call_id:26]
+    (Policy_monitor__command.dynamic_property
+       Policy_monitor__command.first
+       Policy_monitor__command.last
+       temp___expr_193)
+  
+  val dynamic_invariant (temp___expr_193: int) (temp___is_init_189: bool) (temp___skip_constant_190: bool) (temp___do_toplevel_191: bool) (temp___do_typ_inv_192: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_193 : int)
+                   (temp___is_init_189 : bool)
+                   (temp___skip_constant_190 : bool)
+                   (temp___do_toplevel_191 : bool)
+                   (temp___do_typ_inv_192 : bool)) }
+end
+
+module Policy_monitor__command_option [@GNAT-comment:Module for axiomatizing type "command_option" defined at policy_monitor.ads:11, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type command_option
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (6 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = command_option,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type command_option__ref = {
+                            mutable command_option__content : command_option
+                            }
+  
+  function command_option__ref_command_option__content__projection (a: command_option__ref) : command_option =
+    a.command_option__content
+  
+  meta "model_projection" function command_option__ref_command_option__content__projection
+  
+  meta "inline:no" function command_option__ref_command_option__content__projection
+  
+  val command_option__havoc (x: command_option__ref) : unit
+    writes { x }
+end
+
+module Policy_monitor__command_option___axiom [@GNAT-comment:Module giving axioms for type "command_option" defined at policy_monitor.ads:11, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Policy_monitor__command_option as Policy_monitor__command_option
+  
+  predicate dynamic_invariant (temp___expr_200: int) (temp___is_init_196: bool) (temp___skip_constant_197: bool) (temp___do_toplevel_198: bool) (temp___do_typ_inv_199: bool) =
+    [@rac:call_id:27]
+    (Policy_monitor__command_option.dynamic_property
+       Policy_monitor__command_option.first
+       Policy_monitor__command_option.last
+       temp___expr_200)
+  
+  val dynamic_invariant (temp___expr_200: int) (temp___is_init_196: bool) (temp___skip_constant_197: bool) (temp___do_toplevel_198: bool) (temp___do_typ_inv_199: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_200 : int)
+                   (temp___is_init_196 : bool)
+                   (temp___skip_constant_197 : bool)
+                   (temp___do_toplevel_198 : bool)
+                   (temp___do_typ_inv_199 : bool)) }
+end
+
+module Policy_monitor__matches_enum__TTblock_prefixSP1 [@GNAT-comment:Module for axiomatizing type "TTblock_prefixSP1" defined at policy_monitor.adb:51, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type tTblock_prefixSP1 = <range 1 11>
+  
+  val function first : int
+    ensures { result = (1 : int) }
+  
+  val function last : int
+    ensures { result = (11 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = tTblock_prefixSP1,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type tTblock_prefixSP1__ref = {
+                               mutable tTblock_prefixSP1__content :
+                                 tTblock_prefixSP1
+                               }
+  
+  function tTblock_prefixSP1__ref_tTblock_prefixSP1__content__projection (a: tTblock_prefixSP1__ref) : tTblock_prefixSP1 =
+    a.tTblock_prefixSP1__content
+  
+  meta "model_projection" function tTblock_prefixSP1__ref_tTblock_prefixSP1__content__projection
+  
+  meta "inline:no" function tTblock_prefixSP1__ref_tTblock_prefixSP1__content__projection
+  
+  val tTblock_prefixSP1__havoc (x: tTblock_prefixSP1__ref) : unit
+    writes { x }
+end
+
+module Policy_monitor__matches_enum__Tblock_prefixS___axiom [@GNAT-comment:Module giving axioms for type "Tblock_prefixS" defined at policy_monitor.adb:51, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  predicate dynamic_invariant (temp___expr_305: Array__Int__Standard__character.map) (temp___is_init_301: bool) (temp___skip_constant_302: bool) (temp___do_toplevel_303: bool) (temp___do_typ_inv_304: bool) =
+    true
+  
+  val dynamic_invariant (temp___expr_305: Array__Int__Standard__character.map) (temp___is_init_301: bool) (temp___skip_constant_302: bool) (temp___do_toplevel_303: bool) (temp___do_typ_inv_304: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_305 : Array__Int__Standard__character.map)
+                   (temp___is_init_301 : bool)
+                   (temp___skip_constant_302 : bool)
+                   (temp___do_toplevel_303 : bool)
+                   (temp___do_typ_inv_304 : bool)) }
+end
+
+module Temp___String_Literal_175 [@GNAT-comment:Module for defining a value for string literal  defined at policy_monitor.adb:51, created in Gnat2Why.Expr.Transform_String_Literal]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val function temp___String_Literal_175 (__void_param: unit) : Array__Int__Standard__character.map
+  
+  axiom temp___String_Literal_175__def_axiom:
+    forall __void_param : unit
+          [[@rac:call_id:28] (temp___String_Literal_175 __void_param)].
+      (((([@rac:call_id:31]
+          (Standard__character__rep.to_rep
+             ([@rac:call_id:30]
+              (Array__Int__Standard__character.get
+                 ([@rac:call_id:29] (temp___String_Literal_175 __void_param))
+                 (1 : int)))))
+           = (98 : int)) /\
+          (([@rac:call_id:34]
+            (Standard__character__rep.to_rep
+               ([@rac:call_id:33]
+                (Array__Int__Standard__character.get
+                   ([@rac:call_id:32]
+                    (temp___String_Literal_175 __void_param))
+                   (2 : int)))))
+             = (108 : int))) /\
+         (((((([@rac:call_id:37]
+               (Standard__character__rep.to_rep
+                  ([@rac:call_id:36]
+                   (Array__Int__Standard__character.get
+                      ([@rac:call_id:35]
+                       (temp___String_Literal_175 __void_param))
+                      (3 : int)))))
+                = (111 : int)) /\
+               (([@rac:call_id:40]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:39]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:38]
+                         (temp___String_Literal_175 __void_param))
+                        (4 : int)))))
+                  = (99 : int))) /\
+              (([@rac:call_id:43]
+                (Standard__character__rep.to_rep
+                   ([@rac:call_id:42]
+                    (Array__Int__Standard__character.get
+                       ([@rac:call_id:41]
+                        (temp___String_Literal_175 __void_param))
+                       (5 : int)))))
+                 = (107 : int))) /\
+             ((([@rac:call_id:46]
+                (Standard__character__rep.to_rep
+                   ([@rac:call_id:45]
+                    (Array__Int__Standard__character.get
+                       ([@rac:call_id:44]
+                        (temp___String_Literal_175 __void_param))
+                       (6 : int)))))
+                 = (32 : int)) /\
+                (([@rac:call_id:49]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:48]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:47]
+                          (temp___String_Literal_175 __void_param))
+                         (7 : int)))))
+                   = (45 : int)))) /\
+            (((([@rac:call_id:52]
+                (Standard__character__rep.to_rep
+                   ([@rac:call_id:51]
+                    (Array__Int__Standard__character.get
+                       ([@rac:call_id:50]
+                        (temp___String_Literal_175 __void_param))
+                       (8 : int)))))
+                 = (45 : int)) /\
+                (([@rac:call_id:55]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:54]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:53]
+                          (temp___String_Literal_175 __void_param))
+                         (9 : int)))))
+                   = (105 : int))) /\
+               ((([@rac:call_id:58]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:57]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:56]
+                          (temp___String_Literal_175 __void_param))
+                         (10 : int)))))
+                   = (112 : int)) /\
+                  (([@rac:call_id:61]
+                    (Standard__character__rep.to_rep
+                       ([@rac:call_id:60]
+                        (Array__Int__Standard__character.get
+                           ([@rac:call_id:59]
+                            (temp___String_Literal_175 __void_param))
+                           (11 : int)))))
+                     = (32 : int))))))
+  
+  meta "remove_unused:dependency" axiom temp___String_Literal_175__def_axiom [@useraxiom], function temp___String_Literal_175
+end
+
+module Policy_monitor__matches_enum__T18b [@GNAT-comment:Module for axiomatizing type "T18b" defined at policy_monitor.adb:64, created in Gnat2Why.Types.Translate_Type]
+  use export Standard__string
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  type t18b = string__
+  
+  type t18b__ref = { mutable t18b__content : t18b }
+  
+  function t18b__ref_t18b__content__projection (a: t18b__ref) : t18b =
+    a.t18b__content
+  
+  meta "model_projection" function t18b__ref_t18b__content__projection
+  
+  meta "inline:no" function t18b__ref_t18b__content__projection
+  
+  val t18b__havoc (x: t18b__ref) : unit
+    writes { x }
+end
+
+module Policy_monitor__matches_enum__T20b [@GNAT-comment:Module for axiomatizing type "T20b" defined at policy_monitor.adb:68, created in Gnat2Why.Types.Translate_Type]
+  use export Standard__string
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__string as Standard__string
+  
+  type t20b = string__
+  
+  type t20b__ref = { mutable t20b__content : t20b }
+  
+  function t20b__ref_t20b__content__projection (a: t20b__ref) : t20b =
+    a.t20b__content
+  
+  meta "model_projection" function t20b__ref_t20b__content__projection
+  
+  meta "inline:no" function t20b__ref_t20b__content__projection
+  
+  val t20b__havoc (x: t20b__ref) : unit
+    writes { x }
+end
+
+module Temp___String_Literal_324 [@GNAT-comment:Module for defining a value for string literal  defined at policy_monitor.adb:55, created in Gnat2Why.Expr.Transform_String_Literal]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val function temp___String_Literal_324 (__void_param: unit) : Array__Int__Standard__character.map
+  
+  axiom temp___String_Literal_324__def_axiom:
+    forall __void_param : unit
+          [[@rac:call_id:62] (temp___String_Literal_324 __void_param)].
+      (((([@rac:call_id:65]
+          (Standard__character__rep.to_rep
+             ([@rac:call_id:64]
+              (Array__Int__Standard__character.get
+                 ([@rac:call_id:63] (temp___String_Literal_324 __void_param))
+                 (1 : int)))))
+           = (115 : int)) /\
+          (([@rac:call_id:68]
+            (Standard__character__rep.to_rep
+               ([@rac:call_id:67]
+                (Array__Int__Standard__character.get
+                   ([@rac:call_id:66]
+                    (temp___String_Literal_324 __void_param))
+                   (2 : int)))))
+             = (116 : int))) /\
+         (((([@rac:call_id:71]
+             (Standard__character__rep.to_rep
+                ([@rac:call_id:70]
+                 (Array__Int__Standard__character.get
+                    ([@rac:call_id:69]
+                     (temp___String_Literal_324 __void_param))
+                    (3 : int)))))
+              = (97 : int)) /\
+             (([@rac:call_id:74]
+               (Standard__character__rep.to_rep
+                  ([@rac:call_id:73]
+                   (Array__Int__Standard__character.get
+                      ([@rac:call_id:72]
+                       (temp___String_Literal_324 __void_param))
+                      (4 : int)))))
+                = (116 : int))) /\
+            ((([@rac:call_id:77]
+               (Standard__character__rep.to_rep
+                  ([@rac:call_id:76]
+                   (Array__Int__Standard__character.get
+                      ([@rac:call_id:75]
+                       (temp___String_Literal_324 __void_param))
+                      (5 : int)))))
+                = (117 : int)) /\
+               (([@rac:call_id:80]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:79]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:78]
+                         (temp___String_Literal_324 __void_param))
+                        (6 : int)))))
+                  = (115 : int)))))
+  
+  meta "remove_unused:dependency" axiom temp___String_Literal_324__def_axiom [@useraxiom], function temp___String_Literal_324
+end
+
+module Temp___String_Literal_327 [@GNAT-comment:Module for defining a value for string literal  defined at policy_monitor.adb:58, created in Gnat2Why.Expr.Transform_String_Literal]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val function temp___String_Literal_327 (__void_param: unit) : Array__Int__Standard__character.map
+  
+  axiom temp___String_Literal_327__def_axiom:
+    forall __void_param : unit
+          [[@rac:call_id:81] (temp___String_Literal_327 __void_param)].
+      (((([@rac:call_id:84]
+          (Standard__character__rep.to_rep
+             ([@rac:call_id:83]
+              (Array__Int__Standard__character.get
+                 ([@rac:call_id:82] (temp___String_Literal_327 __void_param))
+                 (1 : int)))))
+           = (97 : int)) /\
+          (([@rac:call_id:87]
+            (Standard__character__rep.to_rep
+               ([@rac:call_id:86]
+                (Array__Int__Standard__character.get
+                   ([@rac:call_id:85]
+                    (temp___String_Literal_327 __void_param))
+                   (2 : int)))))
+             = (117 : int))) /\
+         (((((([@rac:call_id:90]
+               (Standard__character__rep.to_rep
+                  ([@rac:call_id:89]
+                   (Array__Int__Standard__character.get
+                      ([@rac:call_id:88]
+                       (temp___String_Literal_327 __void_param))
+                      (3 : int)))))
+                = (100 : int)) /\
+               (([@rac:call_id:93]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:92]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:91]
+                         (temp___String_Literal_327 __void_param))
+                        (4 : int)))))
+                  = (105 : int))) /\
+              ((([@rac:call_id:96]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:95]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:94]
+                         (temp___String_Literal_327 __void_param))
+                        (5 : int)))))
+                  = (116 : int)) /\
+                 (([@rac:call_id:99]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:98]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:97]
+                           (temp___String_Literal_327 __void_param))
+                          (6 : int)))))
+                    = (32 : int)))) /\
+             (((([@rac:call_id:102]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:101]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:100]
+                         (temp___String_Literal_327 __void_param))
+                        (7 : int)))))
+                  = (45 : int)) /\
+                 (([@rac:call_id:105]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:104]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:103]
+                           (temp___String_Literal_327 __void_param))
+                          (8 : int)))))
+                    = (45 : int))) /\
+                (([@rac:call_id:108]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:107]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:106]
+                          (temp___String_Literal_327 __void_param))
+                         (9 : int)))))
+                   = (108 : int)))) /\
+            ((((([@rac:call_id:111]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:110]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:109]
+                         (temp___String_Literal_327 __void_param))
+                        (10 : int)))))
+                  = (97 : int)) /\
+                 (([@rac:call_id:114]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:113]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:112]
+                           (temp___String_Literal_327 __void_param))
+                          (11 : int)))))
+                    = (115 : int))) /\
+                (([@rac:call_id:117]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:116]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:115]
+                          (temp___String_Literal_327 __void_param))
+                         (12 : int)))))
+                   = (116 : int))) /\
+               (((([@rac:call_id:120]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:119]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:118]
+                           (temp___String_Literal_327 __void_param))
+                          (13 : int)))))
+                    = (32 : int)) /\
+                   (([@rac:call_id:123]
+                     (Standard__character__rep.to_rep
+                        ([@rac:call_id:122]
+                         (Array__Int__Standard__character.get
+                            ([@rac:call_id:121]
+                             (temp___String_Literal_327 __void_param))
+                            (14 : int)))))
+                      = (49 : int))) /\
+                  (([@rac:call_id:126]
+                    (Standard__character__rep.to_rep
+                       ([@rac:call_id:125]
+                        (Array__Int__Standard__character.get
+                           ([@rac:call_id:124]
+                            (temp___String_Literal_327 __void_param))
+                           (15 : int)))))
+                     = (48 : int))))))
+  
+  meta "remove_unused:dependency" axiom temp___String_Literal_327__def_axiom [@useraxiom], function temp___String_Literal_327
+end
+
+module Temp___String_Literal_330 [@GNAT-comment:Module for defining a value for string literal  defined at policy_monitor.adb:60, created in Gnat2Why.Expr.Transform_String_Literal]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val function temp___String_Literal_330 (__void_param: unit) : Array__Int__Standard__character.map
+  
+  axiom temp___String_Literal_330__def_axiom:
+    forall __void_param : unit
+          [[@rac:call_id:127] (temp___String_Literal_330 __void_param)].
+      (((([@rac:call_id:130]
+          (Standard__character__rep.to_rep
+             ([@rac:call_id:129]
+              (Array__Int__Standard__character.get
+                 ([@rac:call_id:128] (temp___String_Literal_330 __void_param))
+                 (1 : int)))))
+           = (97 : int)) /\
+          (([@rac:call_id:133]
+            (Standard__character__rep.to_rep
+               ([@rac:call_id:132]
+                (Array__Int__Standard__character.get
+                   ([@rac:call_id:131]
+                    (temp___String_Literal_330 __void_param))
+                   (2 : int)))))
+             = (117 : int))) /\
+         (((((([@rac:call_id:136]
+               (Standard__character__rep.to_rep
+                  ([@rac:call_id:135]
+                   (Array__Int__Standard__character.get
+                      ([@rac:call_id:134]
+                       (temp___String_Literal_330 __void_param))
+                      (3 : int)))))
+                = (100 : int)) /\
+               (([@rac:call_id:139]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:138]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:137]
+                         (temp___String_Literal_330 __void_param))
+                        (4 : int)))))
+                  = (105 : int))) /\
+              ((([@rac:call_id:142]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:141]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:140]
+                         (temp___String_Literal_330 __void_param))
+                        (5 : int)))))
+                  = (116 : int)) /\
+                 (([@rac:call_id:145]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:144]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:143]
+                           (temp___String_Literal_330 __void_param))
+                          (6 : int)))))
+                    = (32 : int)))) /\
+             (((([@rac:call_id:148]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:147]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:146]
+                         (temp___String_Literal_330 __void_param))
+                        (7 : int)))))
+                  = (45 : int)) /\
+                 (([@rac:call_id:151]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:150]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:149]
+                           (temp___String_Literal_330 __void_param))
+                          (8 : int)))))
+                    = (45 : int))) /\
+                (([@rac:call_id:154]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:153]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:152]
+                          (temp___String_Literal_330 __void_param))
+                         (9 : int)))))
+                   = (108 : int)))) /\
+            ((((([@rac:call_id:157]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:156]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:155]
+                         (temp___String_Literal_330 __void_param))
+                        (10 : int)))))
+                  = (97 : int)) /\
+                 (([@rac:call_id:160]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:159]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:158]
+                           (temp___String_Literal_330 __void_param))
+                          (11 : int)))))
+                    = (115 : int))) /\
+                (([@rac:call_id:163]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:162]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:161]
+                          (temp___String_Literal_330 __void_param))
+                         (12 : int)))))
+                   = (116 : int))) /\
+               (((([@rac:call_id:166]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:165]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:164]
+                           (temp___String_Literal_330 __void_param))
+                          (13 : int)))))
+                    = (32 : int)) /\
+                   (([@rac:call_id:169]
+                     (Standard__character__rep.to_rep
+                        ([@rac:call_id:168]
+                         (Array__Int__Standard__character.get
+                            ([@rac:call_id:167]
+                             (temp___String_Literal_330 __void_param))
+                            (14 : int)))))
+                      = (50 : int))) /\
+                  (([@rac:call_id:172]
+                    (Standard__character__rep.to_rep
+                       ([@rac:call_id:171]
+                        (Array__Int__Standard__character.get
+                           ([@rac:call_id:170]
+                            (temp___String_Literal_330 __void_param))
+                           (15 : int)))))
+                     = (48 : int))))))
+  
+  meta "remove_unused:dependency" axiom temp___String_Literal_330__def_axiom [@useraxiom], function temp___String_Literal_330
+end
+
+module Temp___String_Literal_341 [@GNAT-comment:Module for defining a value for string literal  defined at policy_monitor.adb:73, created in Gnat2Why.Expr.Transform_String_Literal]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val function temp___String_Literal_341 (__void_param: unit) : Array__Int__Standard__character.map
+  
+  axiom temp___String_Literal_341__def_axiom:
+    forall __void_param : unit
+          [[@rac:call_id:173] (temp___String_Literal_341 __void_param)].
+      (((([@rac:call_id:176]
+          (Standard__character__rep.to_rep
+             ([@rac:call_id:175]
+              (Array__Int__Standard__character.get
+                 ([@rac:call_id:174] (temp___String_Literal_341 __void_param))
+                 (1 : int)))))
+           = (112 : int)) /\
+          (([@rac:call_id:179]
+            (Standard__character__rep.to_rep
+               ([@rac:call_id:178]
+                (Array__Int__Standard__character.get
+                   ([@rac:call_id:177]
+                    (temp___String_Literal_341 __void_param))
+                   (2 : int)))))
+             = (111 : int))) /\
+         (((((([@rac:call_id:182]
+               (Standard__character__rep.to_rep
+                  ([@rac:call_id:181]
+                   (Array__Int__Standard__character.get
+                      ([@rac:call_id:180]
+                       (temp___String_Literal_341 __void_param))
+                      (3 : int)))))
+                = (108 : int)) /\
+               (([@rac:call_id:185]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:184]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:183]
+                         (temp___String_Literal_341 __void_param))
+                        (4 : int)))))
+                  = (105 : int))) /\
+              (([@rac:call_id:188]
+                (Standard__character__rep.to_rep
+                   ([@rac:call_id:187]
+                    (Array__Int__Standard__character.get
+                       ([@rac:call_id:186]
+                        (temp___String_Literal_341 __void_param))
+                       (5 : int)))))
+                 = (99 : int))) /\
+             (((([@rac:call_id:191]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:190]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:189]
+                         (temp___String_Literal_341 __void_param))
+                        (6 : int)))))
+                  = (121 : int)) /\
+                 (([@rac:call_id:194]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:193]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:192]
+                           (temp___String_Literal_341 __void_param))
+                          (7 : int)))))
+                    = (32 : int))) /\
+                (([@rac:call_id:197]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:196]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:195]
+                          (temp___String_Literal_341 __void_param))
+                         (8 : int)))))
+                   = (45 : int)))) /\
+            ((((([@rac:call_id:200]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:199]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:198]
+                         (temp___String_Literal_341 __void_param))
+                        (9 : int)))))
+                  = (45 : int)) /\
+                 (([@rac:call_id:203]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:202]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:201]
+                           (temp___String_Literal_341 __void_param))
+                          (10 : int)))))
+                    = (115 : int))) /\
+                (([@rac:call_id:206]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:205]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:204]
+                          (temp___String_Literal_341 __void_param))
+                         (11 : int)))))
+                   = (104 : int))) /\
+               ((([@rac:call_id:209]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:208]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:207]
+                          (temp___String_Literal_341 __void_param))
+                         (12 : int)))))
+                   = (111 : int)) /\
+                  (([@rac:call_id:212]
+                    (Standard__character__rep.to_rep
+                       ([@rac:call_id:211]
+                        (Array__Int__Standard__character.get
+                           ([@rac:call_id:210]
+                            (temp___String_Literal_341 __void_param))
+                           (13 : int)))))
+                     = (119 : int))))))
+  
+  meta "remove_unused:dependency" axiom temp___String_Literal_341__def_axiom [@useraxiom], function temp___String_Literal_341
+end
+
+module Temp___String_Literal_344 [@GNAT-comment:Module for defining a value for string literal  defined at policy_monitor.adb:75, created in Gnat2Why.Expr.Transform_String_Literal]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  use Standard__character__rep as Standard__character__rep
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  
+  val function temp___String_Literal_344 (__void_param: unit) : Array__Int__Standard__character.map
+  
+  axiom temp___String_Literal_344__def_axiom:
+    forall __void_param : unit
+          [[@rac:call_id:213] (temp___String_Literal_344 __void_param)].
+      (((([@rac:call_id:216]
+          (Standard__character__rep.to_rep
+             ([@rac:call_id:215]
+              (Array__Int__Standard__character.get
+                 ([@rac:call_id:214] (temp___String_Literal_344 __void_param))
+                 (1 : int)))))
+           = (112 : int)) /\
+          (([@rac:call_id:219]
+            (Standard__character__rep.to_rep
+               ([@rac:call_id:218]
+                (Array__Int__Standard__character.get
+                   ([@rac:call_id:217]
+                    (temp___String_Literal_344 __void_param))
+                   (2 : int)))))
+             = (111 : int))) /\
+         (((((([@rac:call_id:222]
+               (Standard__character__rep.to_rep
+                  ([@rac:call_id:221]
+                   (Array__Int__Standard__character.get
+                      ([@rac:call_id:220]
+                       (temp___String_Literal_344 __void_param))
+                      (3 : int)))))
+                = (108 : int)) /\
+               (([@rac:call_id:225]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:224]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:223]
+                         (temp___String_Literal_344 __void_param))
+                        (4 : int)))))
+                  = (105 : int))) /\
+              ((([@rac:call_id:228]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:227]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:226]
+                         (temp___String_Literal_344 __void_param))
+                        (5 : int)))))
+                  = (99 : int)) /\
+                 (([@rac:call_id:231]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:230]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:229]
+                           (temp___String_Literal_344 __void_param))
+                          (6 : int)))))
+                    = (121 : int)))) /\
+             (((([@rac:call_id:234]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:233]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:232]
+                         (temp___String_Literal_344 __void_param))
+                        (7 : int)))))
+                  = (32 : int)) /\
+                 (([@rac:call_id:237]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:236]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:235]
+                           (temp___String_Literal_344 __void_param))
+                          (8 : int)))))
+                    = (45 : int))) /\
+                (([@rac:call_id:240]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:239]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:238]
+                          (temp___String_Literal_344 __void_param))
+                         (9 : int)))))
+                   = (45 : int)))) /\
+            ((((([@rac:call_id:243]
+                 (Standard__character__rep.to_rep
+                    ([@rac:call_id:242]
+                     (Array__Int__Standard__character.get
+                        ([@rac:call_id:241]
+                         (temp___String_Literal_344 __void_param))
+                        (10 : int)))))
+                  = (117 : int)) /\
+                 (([@rac:call_id:246]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:245]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:244]
+                           (temp___String_Literal_344 __void_param))
+                          (11 : int)))))
+                    = (112 : int))) /\
+                (([@rac:call_id:249]
+                  (Standard__character__rep.to_rep
+                     ([@rac:call_id:248]
+                      (Array__Int__Standard__character.get
+                         ([@rac:call_id:247]
+                          (temp___String_Literal_344 __void_param))
+                         (12 : int)))))
+                   = (100 : int))) /\
+               (((([@rac:call_id:252]
+                   (Standard__character__rep.to_rep
+                      ([@rac:call_id:251]
+                       (Array__Int__Standard__character.get
+                          ([@rac:call_id:250]
+                           (temp___String_Literal_344 __void_param))
+                          (13 : int)))))
+                    = (97 : int)) /\
+                   (([@rac:call_id:255]
+                     (Standard__character__rep.to_rep
+                        ([@rac:call_id:254]
+                         (Array__Int__Standard__character.get
+                            ([@rac:call_id:253]
+                             (temp___String_Literal_344 __void_param))
+                            (14 : int)))))
+                      = (116 : int))) /\
+                  (([@rac:call_id:258]
+                    (Standard__character__rep.to_rep
+                       ([@rac:call_id:257]
+                        (Array__Int__Standard__character.get
+                           ([@rac:call_id:256]
+                            (temp___String_Literal_344 __void_param))
+                           (15 : int)))))
+                     = (101 : int))))))
+  
+  meta "remove_unused:dependency" axiom temp___String_Literal_344__def_axiom [@useraxiom], function temp___String_Literal_344
+end
+
+module Standard__positive___axiom [@GNAT-comment:Module giving axioms for type "positive", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__positive as Standard__positive
+  
+  predicate dynamic_invariant (temp___expr_53: int) (temp___is_init_49: bool) (temp___skip_constant_50: bool) (temp___do_toplevel_51: bool) (temp___do_typ_inv_52: bool) =
+    [@rac:call_id:259]
+    (Standard__positive.dynamic_property
+       Standard__positive.first
+       Standard__positive.last
+       temp___expr_53)
+  
+  val dynamic_invariant (temp___expr_53: int) (temp___is_init_49: bool) (temp___skip_constant_50: bool) (temp___do_toplevel_51: bool) (temp___do_typ_inv_52: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_53 : int)
+                   (temp___is_init_49 : bool)
+                   (temp___skip_constant_50 : bool)
+                   (temp___do_toplevel_51 : bool)
+                   (temp___do_typ_inv_52 : bool)) }
+end
+
+module Standard__character___axiom [@GNAT-comment:Module giving axioms for type "character", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__character as Standard__character
+  
+  predicate dynamic_invariant (temp___expr_88: int) (temp___is_init_84: bool) (temp___skip_constant_85: bool) (temp___do_toplevel_86: bool) (temp___do_typ_inv_87: bool) =
+    [@rac:call_id:260]
+    (Standard__character.dynamic_property
+       Standard__character.first
+       Standard__character.last
+       temp___expr_88)
+  
+  val dynamic_invariant (temp___expr_88: int) (temp___is_init_84: bool) (temp___skip_constant_85: bool) (temp___do_toplevel_86: bool) (temp___do_typ_inv_87: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_88 : int)
+                   (temp___is_init_84 : bool)
+                   (temp___skip_constant_85 : bool)
+                   (temp___do_toplevel_86 : bool)
+                   (temp___do_typ_inv_87 : bool)) }
+end
+
+module Policy_monitor__matches_enum__TTblock_prefixSP1___axiom [@GNAT-comment:Module giving axioms for type "TTblock_prefixSP1" defined at policy_monitor.adb:51, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+end
+
+module Policy_monitor__matches_enum__block_prefix___axiom [@GNAT-comment:Module for defining the value of constant "block_prefix" defined at policy_monitor.adb:51, created in Gnat2Why.Decls.Translate_Constant_Value]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  use Policy_monitor__matches_enum__block_prefix as Policy_monitor__matches_enum__block_prefix
+  use Temp___String_Literal_175 as Temp___String_Literal_175
+  
+  axiom block_prefix__def_axiom:
+    (([@rac:call_id:261]
+      Policy_monitor__matches_enum__block_prefix.block_prefix)
+       = (let temp___176 [@mlw:proxy_symbol] [@introduced] =
+            [@rac:call_id:262]
+            (Temp___String_Literal_175.temp___String_Literal_175 ()) in
+          let temp___177 [@mlw:proxy_symbol] [@introduced] = temp___176 in
+          temp___177))
+  
+  meta "remove_unused:dependency" axiom block_prefix__def_axiom [@useraxiom], function 
+  Policy_monitor__matches_enum__block_prefix.block_prefix
+end
+
+module Policy_monitor__matches_enum__T18b___axiom [@GNAT-comment:Module giving axioms for type "T18b" defined at policy_monitor.adb:64, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+end
+
+module Policy_monitor__matches_enum__T20b___axiom [@GNAT-comment:Module giving axioms for type "T20b" defined at policy_monitor.adb:68, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+end
+
+module Policy_monitor__matches_enum__subprogram_def [@GNAT-comment:Module for checking contracts and absence of run-time errors in subprogram "matches_enum" defined at policy_monitor.ads:44, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram]
+  use _gnatprove_standard.Main
+  use int.Int
+  use _gnatprove_standard.Main as Main
+  use _gnatprove_standard.Boolean as Boolean
+  use Standard__integer as Standard__integer
+  use Array__Int__Standard__character as Array__Int__Standard__character
+  use Standard__string as Standard__string
+  use Standard__string___axiom as Standard__string___axiom
+  use Policy_monitor__matches_enum__raw_input as Policy_monitor__matches_enum__raw_input
+  use Policy_monitor__matches_enum__cmd as Policy_monitor__matches_enum__cmd
+  use Policy_monitor__matches_enum__opt as Policy_monitor__matches_enum__opt
+  use Policy_monitor__is_ipv4_address___axiom as Policy_monitor__is_ipv4_address___axiom
+  use Policy_monitor__matches_enum__block_prefix as Policy_monitor__matches_enum__block_prefix
+  use Policy_monitor__command___axiom as Policy_monitor__command___axiom
+  use Policy_monitor__command_option___axiom as Policy_monitor__command_option___axiom
+  use Policy_monitor__matches_enum__TTblock_prefixSP1 as Policy_monitor__matches_enum__TTblock_prefixSP1
+  use Policy_monitor__matches_enum__Tblock_prefixS___axiom as Policy_monitor__matches_enum__Tblock_prefixS___axiom
+  use Temp___String_Literal_175 as Temp___String_Literal_175
+  use Policy_monitor__matches_enum__T18b as Policy_monitor__matches_enum__T18b
+  use Policy_monitor__matches_enum__T20b as Policy_monitor__matches_enum__T20b
+  use Temp___String_Literal_324 as Temp___String_Literal_324
+  use Temp___String_Literal_327 as Temp___String_Literal_327
+  use Temp___String_Literal_330 as Temp___String_Literal_330
+  use Temp___String_Literal_341 as Temp___String_Literal_341
+  use Temp___String_Literal_344 as Temp___String_Literal_344
+  use Standard__positive as Standard__positive
+  use Standard__positive___axiom as Standard__positive___axiom
+  use Standard__character as Standard__character
+  use Standard__character___axiom as Standard__character___axiom
+  use Standard__character__rep as Standard__character__rep
+  use Standard__integer__rep as Standard__integer__rep
+  use Policy_monitor__is_ipv4_address as Policy_monitor__is_ipv4_address
+  use Policy_monitor__command as Policy_monitor__command
+  use Policy_monitor__command_option as Policy_monitor__command_option
+  use Policy_monitor__matches_enum__TTblock_prefixSP1___axiom as Policy_monitor__matches_enum__TTblock_prefixSP1___axiom
+  use Policy_monitor__matches_enum__block_prefix___axiom as Policy_monitor__matches_enum__block_prefix___axiom
+  use Policy_monitor__matches_enum__T18b___axiom as Policy_monitor__matches_enum__T18b___axiom
+  use Policy_monitor__matches_enum__T20b___axiom as Policy_monitor__matches_enum__T20b___axiom
+  
+  val policy_monitor__matches_enum__result [@model_projected] [@name:Matches_Enum] [@model_trace:1340@result] : 
+    bool__ref
+  
+  let def [#"policy_monitor.ads" 44 0 44 0] (__void_param : unit)
+    requires { [#"policy_monitor.ads" 44 0 44 0] true }
+  = [@vc:divergent]
+    (([@GNAT-comment:Assume dynamic invariants of inputs of the subprogram policy_monitor.ads:44]
+      ());
+     ([#"policy_monitor.ads" 44 0 44 0]
+      assume {
+        [#"policy_monitor.ads" 44 0 44 0]
+        [@rac:call_id:263]
+        (Standard__string___axiom.dynamic_invariant
+           Policy_monitor__matches_enum__raw_input.raw_input
+           True
+           False
+           True
+           True) });
+     ([#"policy_monitor.ads" 44 0 44 0]
+      assume {
+        [#"policy_monitor.ads" 44 0 44 0]
+        [@rac:call_id:264]
+        (Policy_monitor__command___axiom.dynamic_invariant
+           Policy_monitor__matches_enum__cmd.cmd
+           True
+           False
+           True
+           True) });
+     ([#"policy_monitor.ads" 44 0 44 0]
+      assume {
+        [#"policy_monitor.ads" 44 0 44 0]
+        [@rac:call_id:265]
+        (Policy_monitor__command_option___axiom.dynamic_invariant
+           Policy_monitor__matches_enum__opt.opt
+           True
+           False
+           True
+           True) });
+     ([@GNAT-comment:Assume moved pointers in outputs of the subprogram policy_monitor.ads:44]
+      ());
+     ([@GNAT-comment:Check for RTE in the Pre of the subprogram policy_monitor.ads:44]
+      ());
+     ([#"policy_monitor.ads" 44 0 44 0] ());
+     ([@GNAT-comment:Assume Pre of the subprogram policy_monitor.ads:44] ());
+     ([#"policy_monitor.ads" 44 0 44 0]
+      (try
+         ([#"policy_monitor.adb" 48 0 48 0] ());
+         ([#"policy_monitor.adb" 51 0 51 0] ());
+         ([#"policy_monitor.adb" 51 0 51 0]
+          (([#"policy_monitor.adb" 51 0 51 0]
+            (begin
+               ensures { true }
+               [@rac:call_id:267]
+               (let _ =
+                  let _ =
+                    let temp___322 [@mlw:proxy_symbol] [@introduced] =
+                      [@rac:call_id:266]
+                      (Temp___String_Literal_175.temp___String_Literal_175 ()) in
+                    let temp___323 [@mlw:proxy_symbol] [@introduced] =
+                      temp___322 in
+                    temp___323 in
+                  () in
+                ())
+             end));
+           ([#"policy_monitor.adb" 51 0 51 0]
+            assume {
+              [#"policy_monitor.adb" 51 0 51 0]
+              [@rac:call_id:268]
+              (Policy_monitor__matches_enum__Tblock_prefixS___axiom.dynamic_invariant
+                 Policy_monitor__matches_enum__block_prefix.block_prefix
+                 True
+                 False
+                 True
+                 True) })));
+         ([#"policy_monitor.adb" 53 0 53 0]
+          (if (([#"policy_monitor.adb" 54 0 54 0]
+                [#"policy_monitor.adb" 54 0 54 0]
+                (([@branch_id=1016] Main.spark__branch).bool__content <-
+                   (Policy_monitor__matches_enum__cmd.cmd = (0 : int))));
+               (([@branch_id=1016] Main.spark__branch).bool__content)) then
+             ([#"policy_monitor.adb" 55 0 55 0]
+              (([#"policy_monitor.adb" 55 0 55 0]
+                (policy_monitor__matches_enum__result.bool__content <-
+                   ((Policy_monitor__matches_enum__opt.opt = (0 : int))
+                     &&
+                      (let temp___326 [@mlw:proxy_symbol] [@introduced] =
+                         [@rac:call_id:269]
+                         (Temp___String_Literal_324.temp___String_Literal_324
+                            ()) in
+                       [@rac:call_id:273]
+                       (Array__Int__Standard__character.bool_eq
+                          ([@rac:call_id:270]
+                           (Standard__string.to_array
+                              Policy_monitor__matches_enum__raw_input.raw_input))
+                          ([@rac:call_id:271]
+                           (Standard__string.first
+                              Policy_monitor__matches_enum__raw_input.raw_input))
+                          ([@rac:call_id:272]
+                           (Standard__string.last
+                              Policy_monitor__matches_enum__raw_input.raw_input))
+                          temp___326
+                          (1 : int)
+                          (6 : int))))));
+               ([#"policy_monitor.adb" 55 0 55 0]
+                ((raise Return__exc) : unit))))
+           else
+             (if (([#"policy_monitor.adb" 56 0 56 0]
+                   [#"policy_monitor.adb" 56 0 56 0]
+                   (([@branch_id=1026] Main.spark__branch).bool__content <-
+                      (Policy_monitor__matches_enum__cmd.cmd = (1 : int))));
+                  (([@branch_id=1026] Main.spark__branch).bool__content)) then
+                ([#"policy_monitor.adb" 57 0 57 0]
+                 (([#"policy_monitor.adb" 57 0 57 0]
+                   (policy_monitor__matches_enum__result.bool__content <-
+                      (((Policy_monitor__matches_enum__opt.opt = (1 : int))
+                         &&
+                          (let temp___329 [@mlw:proxy_symbol] [@introduced] =
+                             [@rac:call_id:274]
+                             (Temp___String_Literal_327.temp___String_Literal_327
+                                ()) in
+                           [@rac:call_id:278]
+                           (Array__Int__Standard__character.bool_eq
+                              ([@rac:call_id:275]
+                               (Standard__string.to_array
+                                  Policy_monitor__matches_enum__raw_input.raw_input))
+                              ([@rac:call_id:276]
+                               (Standard__string.first
+                                  Policy_monitor__matches_enum__raw_input.raw_input))
+                              ([@rac:call_id:277]
+                               (Standard__string.last
+                                  Policy_monitor__matches_enum__raw_input.raw_input))
+                              temp___329
+                              (1 : int)
+                              (15 : int))))
+                        ||
+                         ((Policy_monitor__matches_enum__opt.opt = (2 : int))
+                           &&
+                            (let temp___332 [@mlw:proxy_symbol] [@introduced] =
+                               [@rac:call_id:279]
+                               (Temp___String_Literal_330.temp___String_Literal_330
+                                  ()) in
+                             [@rac:call_id:283]
+                             (Array__Int__Standard__character.bool_eq
+                                ([@rac:call_id:280]
+                                 (Standard__string.to_array
+                                    Policy_monitor__matches_enum__raw_input.raw_input))
+                                ([@rac:call_id:281]
+                                 (Standard__string.first
+                                    Policy_monitor__matches_enum__raw_input.raw_input))
+                                ([@rac:call_id:282]
+                                 (Standard__string.last
+                                    Policy_monitor__matches_enum__raw_input.raw_input))
+                                temp___332
+                                (1 : int)
+                                (15 : int)))))));
+                  ([#"policy_monitor.adb" 57 0 57 0]
+                   ((raise Return__exc) : unit))))
+              else
+                (if (([#"policy_monitor.adb" 61 0 61 0]
+                      [#"policy_monitor.adb" 61 0 61 0]
+                      (([@branch_id=1044] Main.spark__branch).bool__content <-
+                         (Policy_monitor__matches_enum__cmd.cmd = (2 : int))));
+                     (([@branch_id=1044] Main.spark__branch).bool__content)) then
+                   ([#"policy_monitor.adb" 62 0 62 0]
+                    (([#"policy_monitor.adb" 62 0 62 0]
+                      (policy_monitor__matches_enum__result.bool__content <-
+                         ((((Policy_monitor__matches_enum__opt.opt
+                               = (3 : int))
+                             &&
+                              (([@rac:call_id:284]
+                                (Standard__string.length
+                                   Policy_monitor__matches_enum__raw_input.raw_input))
+                                 > (11 : int)))
+                            &&
+                             (let temp___336 [@mlw:proxy_symbol] [@introduced] =
+                                let temp___334 [@mlw:proxy_symbol] [@introduced] =
+                                  [@rac:call_id:288]
+                                  (([#"policy_monitor.adb" 66 0 66 0]
+                                    [@GP_Shape:case__return__andthen__andthen__cmp__slice__range__sub__add]
+                                    [@vc:annotation]
+                                    [@GP_Check:3:VC_OVERFLOW_CHECK:policy_monitor.adb:66:36]
+                                    [@rac:call_id:287]
+                                    (Standard__integer.range_check_
+                                       ([@rac:call_id:286]
+                                        (([@rac:call_id:285]
+                                          (Standard__string.first
+                                             Policy_monitor__matches_enum__raw_input.raw_input))
+                                           + (11 : int)))))
+                                     - (1 : int)) in
+                                let temp___333 [@mlw:proxy_symbol] [@introduced] =
+                                  [@rac:call_id:289]
+                                  (Standard__string.first
+                                     Policy_monitor__matches_enum__raw_input.raw_input) in
+                                [@rac:call_id:295]
+                                (Policy_monitor__matches_enum__T18b.of_array
+                                   (assert {
+                                      [#"policy_monitor.adb" 64 0 64 0]
+                                      [@vc:annotation]
+                                      [@GP_Check:4:VC_RANGE_CHECK:policy_monitor.adb:64:24]
+                                      [@GP_Shape:case__return__andthen__andthen__cmp__slice]
+                                      ((temp___333 <= temp___334) ->
+                                         (((([@rac:call_id:290]
+                                             (Standard__string.first
+                                                Policy_monitor__matches_enum__raw_input.raw_input))
+                                              <= temp___333) /\
+                                             (temp___333
+                                                <= ([@rac:call_id:291]
+                                                    (Standard__string.last
+                                                       Policy_monitor__matches_enum__raw_input.raw_input)))) /\
+                                            ((([@rac:call_id:292]
+                                               (Standard__string.first
+                                                  Policy_monitor__matches_enum__raw_input.raw_input))
+                                                <= temp___334) /\
+                                               (temp___334
+                                                  <= ([@rac:call_id:293]
+                                                      (Standard__string.last
+                                                         Policy_monitor__matches_enum__raw_input.raw_input)))))) };
+                                    ([@rac:call_id:294]
+                                     (Standard__string.to_array
+                                        Policy_monitor__matches_enum__raw_input.raw_input)))
+                                   temp___333
+                                   temp___334) in
+                              [@rac:call_id:299]
+                              (Array__Int__Standard__character.bool_eq
+                                 ([@rac:call_id:296]
+                                  (Policy_monitor__matches_enum__T18b.to_array
+                                     temp___336))
+                                 ([@rac:call_id:297]
+                                  (Policy_monitor__matches_enum__T18b.first
+                                     temp___336))
+                                 ([@rac:call_id:298]
+                                  (Policy_monitor__matches_enum__T18b.last
+                                     temp___336))
+                                 Policy_monitor__matches_enum__block_prefix.block_prefix
+                                 Policy_monitor__matches_enum__TTblock_prefixSP1.first
+                                 Policy_monitor__matches_enum__TTblock_prefixSP1.last)))
+                           &&
+                            ([@rac:call_id:314]
+                             (Policy_monitor__is_ipv4_address___axiom.is_ipv4_address
+                                (let temp___339 [@mlw:proxy_symbol] [@introduced] =
+                                   let temp___338 [@mlw:proxy_symbol] [@introduced] =
+                                     [@rac:call_id:300]
+                                     (Standard__string.last
+                                        Policy_monitor__matches_enum__raw_input.raw_input) in
+                                   let temp___337 [@mlw:proxy_symbol] [@introduced] =
+                                     [#"policy_monitor.adb" 69 0 69 0]
+                                     [@vc:annotation]
+                                     [@GP_Check:5:VC_OVERFLOW_CHECK:policy_monitor.adb:69:37]
+                                     [@GP_Shape:case__return__andthen__call_is_ipv4_address__slice__range__add]
+                                     [@rac:call_id:303]
+                                     (Standard__integer.range_check_
+                                        ([@rac:call_id:302]
+                                         (([@rac:call_id:301]
+                                           (Standard__string.first
+                                              Policy_monitor__matches_enum__raw_input.raw_input))
+                                            + (11 : int)))) in
+                                   [@rac:call_id:309]
+                                   (Policy_monitor__matches_enum__T20b.of_array
+                                      (assert {
+                                         [#"policy_monitor.adb" 68 0 68 0]
+                                         [@GP_Check:6:VC_RANGE_CHECK:policy_monitor.adb:68:18]
+                                         [@vc:annotation]
+                                         [@GP_Shape:case__return__andthen__call_is_ipv4_address__slice]
+                                         ((temp___337 <= temp___338) ->
+                                            (((([@rac:call_id:304]
+                                                (Standard__string.first
+                                                   Policy_monitor__matches_enum__raw_input.raw_input))
+                                                 <= temp___337) /\
+                                                (temp___337
+                                                   <= ([@rac:call_id:305]
+                                                       (Standard__string.last
+                                                          Policy_monitor__matches_enum__raw_input.raw_input)))) /\
+                                               ((([@rac:call_id:306]
+                                                  (Standard__string.first
+                                                     Policy_monitor__matches_enum__raw_input.raw_input))
+                                                   <= temp___338) /\
+                                                  (temp___338
+                                                     <= ([@rac:call_id:307]
+                                                         (Standard__string.last
+                                                            Policy_monitor__matches_enum__raw_input.raw_input)))))) };
+                                       ([@rac:call_id:308]
+                                        (Standard__string.to_array
+                                           Policy_monitor__matches_enum__raw_input.raw_input)))
+                                      temp___337
+                                      temp___338) in
+                                 let temp___340 [@mlw:proxy_symbol] [@introduced] =
+                                   [@rac:call_id:310]
+                                   (Policy_monitor__matches_enum__T20b.to_array
+                                      temp___339) in
+                                 [@rac:call_id:313]
+                                 (Standard__string.of_array
+                                    temp___340
+                                    ([@rac:call_id:311]
+                                     (Policy_monitor__matches_enum__T20b.first
+                                        temp___339))
+                                    ([@rac:call_id:312]
+                                     (Policy_monitor__matches_enum__T20b.last
+                                        temp___339)))))))));
+                     ((raise Return__exc) : unit)))
+                 else
+                   (if (([#"policy_monitor.adb" 71 0 71 0]
+                         [#"policy_monitor.adb" 71 0 71 0]
+                         (([@branch_id=1092] Main.spark__branch).bool__content <-
+                            (Policy_monitor__matches_enum__cmd.cmd
+                               = (3 : int))));
+                        (([@branch_id=1092] Main.spark__branch).bool__content)) then
+                      ([#"policy_monitor.adb" 72 0 72 0]
+                       (([#"policy_monitor.adb" 72 0 72 0]
+                         (policy_monitor__matches_enum__result.bool__content <-
+                            (((Policy_monitor__matches_enum__opt.opt
+                                 = (4 : int))
+                               &&
+                                (let temp___343 [@mlw:proxy_symbol] [@introduced] =
+                                   [@rac:call_id:315]
+                                   (Temp___String_Literal_341.temp___String_Literal_341
+                                      ()) in
+                                 [@rac:call_id:319]
+                                 (Array__Int__Standard__character.bool_eq
+                                    ([@rac:call_id:316]
+                                     (Standard__string.to_array
+                                        Policy_monitor__matches_enum__raw_input.raw_input))
+                                    ([@rac:call_id:317]
+                                     (Standard__string.first
+                                        Policy_monitor__matches_enum__raw_input.raw_input))
+                                    ([@rac:call_id:318]
+                                     (Standard__string.last
+                                        Policy_monitor__matches_enum__raw_input.raw_input))
+                                    temp___343
+                                    (1 : int)
+                                    (13 : int))))
+                              ||
+                               ((Policy_monitor__matches_enum__opt.opt
+                                   = (5 : int))
+                                 &&
+                                  (let temp___346 [@mlw:proxy_symbol] [@introduced] =
+                                     [@rac:call_id:320]
+                                     (Temp___String_Literal_344.temp___String_Literal_344
+                                        ()) in
+                                   [@rac:call_id:324]
+                                   (Array__Int__Standard__character.bool_eq
+                                      ([@rac:call_id:321]
+                                       (Standard__string.to_array
+                                          Policy_monitor__matches_enum__raw_input.raw_input))
+                                      ([@rac:call_id:322]
+                                       (Standard__string.first
+                                          Policy_monitor__matches_enum__raw_input.raw_input))
+                                      ([@rac:call_id:323]
+                                       (Standard__string.last
+                                          Policy_monitor__matches_enum__raw_input.raw_input))
+                                      temp___346
+                                      (1 : int)
+                                      (15 : int)))))));
+                        ([#"policy_monitor.adb" 72 0 72 0]
+                         ((raise Return__exc) : unit))))
+                    else
+                      ([#"policy_monitor.adb" 77 0 77 0]
+                       (([#"policy_monitor.adb" 77 0 77 0]
+                         (policy_monitor__matches_enum__result.bool__content <-
+                            ([@rac:call_id:325] (Boolean.of_int (0 : int)))));
+                        ([#"policy_monitor.adb" 77 0 77 0]
+                         ((raise Return__exc) : unit)))))))));
+         (raise Return__exc)
+       with Return__exc -> ()
+       end));
+     (policy_monitor__matches_enum__result.bool__content))
+end
