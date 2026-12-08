@@ -1,0 +1,37 @@
+﻿Empty input: ACCEPT
+Allowed input: ACCEPT
+Exactly 256 characters: ACCEPT
+257 characters: REJECT
+Disallowed semicolon: REJECT
+Admin status: ALLOW
+Viewer status: ALLOW
+Operator status: ALLOW
+Admin audit last 10: ALLOW
+Viewer audit last 10: ALLOW
+Operator audit last 20: ALLOW
+Admin audit last 20: ALLOW
+Admin block IP: ALLOW
+Admin block zero-octet IP: ALLOW
+Operator block IP: ALLOW
+Viewer block IP denied: DENY
+Admin policy update: ALLOW
+Admin policy show: ALLOW
+Operator policy show denied: DENY
+Operator policy update denied: DENY
+Viewer policy update denied: DENY
+Status with wrong option denied: DENY
+Unknown command denied: DENY
+Unknown audit option denied: DENY
+Mismatched audit mapping denied: DENY
+Mismatched command mapping denied: DENY
+Malformed block IP denied: DENY
+Malformed block syntax denied: DENY
+Leading-zero IPv4 octet denied: DENY
+Invalid characters denied first: DENY
+Overlong request denied first: DENY
+R7 denial remains effective: DENY
+Audit queue: 256 entries retained; 257th append signaled overflow.
+Client A request 11 in the window: DENY (rate-limit reason logged)
+Client B request in the same interval: ALLOW (separate quota)
+Client A after one-second window: ALLOW (quota reset)
+M1-M4 monitor tests passed.
