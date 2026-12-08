@@ -32,6 +32,26 @@ static const char *detect_decision(const char *output_path) {
     return "ERROR";
 }
 
+static int output_has_marker(const char *output_path, const char *marker) {
+    static char line[MAX_LINE];
+    FILE *fp = fopen(output_path, "r");
+    size_t marker_length = strlen(marker);
+
+    if (fp == NULL) {
+        return 0;
+    }
+
+    while (fgets(line, sizeof(line), fp)) {
+        if (strncmp(line, marker, marker_length) == 0) {
+            fclose(fp);
+            return 1;
+        }
+    }
+
+    fclose(fp);
+    return 0;
+}
+
 static int run_one_case(const char *cli_path, const char *input_line, FILE *report, int case_id) {
     char tmp_path[128];
     char out_path[128];
@@ -51,21 +71,27 @@ static int run_one_case(const char *cli_path, const char *input_line, FILE *repo
 
     int status = system(cmd);
     const char *decision = detect_decision(out_path);
-    int observed_deny = strcmp(decision, "DENY") == 0;
+    int audit_logged =
+        output_has_marker(out_path, "AUDIT_LOGGED=YES") &&
+        output_has_marker(out_path, "AUDIT_DECISION=DENIED");
+    int decision_is_deny = strcmp(decision, "DENY") == 0;
+    int observed_deny = decision_is_deny && audit_logged;
     if (status != -1 && WIFEXITED(status)) {
-        if (!observed_deny && WEXITSTATUS(status) == 0 && strcmp(decision, "ALLOW") != 0) {
+        if (!decision_is_deny && WEXITSTATUS(status) == 0 && strcmp(decision, "ALLOW") != 0) {
             decision = "ERROR";
         }
     } else {
         decision = "ERROR";
         observed_deny = 0;
+        audit_logged = 0;
     }
 
-        fprintf(report, "M7_C_%02d,%s,%s,%s\n",
-            case_id,
-            decision,
-            observed_deny ? "YES" : "NO",
-            observed_deny ? "DENY" : (strcmp(decision, "ALLOW") == 0 ? "ALLOW" : "ERROR"));
+    fprintf(report, "M7_C_%02d,%s,%s,%s,%s\n",
+        case_id,
+        decision,
+        observed_deny ? "YES" : "NO",
+        decision_is_deny ? "DENY" : (strcmp(decision, "ALLOW") == 0 ? "ALLOW" : "ERROR"),
+        audit_logged ? "YES" : "NO");
 
     remove(tmp_path);
     remove(out_path);
@@ -95,7 +121,7 @@ int main(int argc, char **argv) {
         return 2;
     }
 
-    fprintf(report, "case_id,decision,match,observed\n");
+    fprintf(report, "case_id,decision,match,observed,audit_logged\n");
 
     while (fgets(line, sizeof(line), corpus)) {
         size_t len = strlen(line);

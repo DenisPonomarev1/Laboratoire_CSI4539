@@ -1,7 +1,8 @@
 # M7 Harness (Independent Portion)
 
 This harness replays a 30+ dangerous-input corpus through the monitor request
-path and verifies that each replayed input is denied.
+path and verifies that each replayed input is denied and has a matching audit
+entry.
 
 ## Included assets
 
@@ -18,6 +19,10 @@ cd lab4/phase2_policy_monitor/m7_harness
 ```
 
 Outputs are written to `evidence/`.
+
+The replay CSVs include an `audit_logged` result for each case. The run fails
+if a case is not denied, its audit entry is missing, or the audit decision does
+not match the monitor decision.
 
 ## Saturation note
 

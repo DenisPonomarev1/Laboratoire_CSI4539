@@ -14,9 +14,17 @@ def run_case(cli_path: pathlib.Path, raw_input: str):
         check=False,
     )
     decision = "UNKNOWN"
-    for line in proc.stdout.splitlines():
+    output_lines = proc.stdout.splitlines()
+    for line in output_lines:
         if line.startswith("DECISION="):
             decision = line.split("=", 1)[1].strip()
+
+    audit_logged = (
+        "YES"
+        if "AUDIT_LOGGED=YES" in output_lines
+        and "AUDIT_DECISION=DENIED" in output_lines
+        else "NO"
+    )
 
     if decision == "DENY":
         observed = "DENY"
@@ -27,7 +35,14 @@ def run_case(cli_path: pathlib.Path, raw_input: str):
     else:
         observed = "ERROR"
 
-    return observed, proc.returncode, proc.stdout.strip(), proc.stderr.strip(), decision
+    return (
+        observed,
+        proc.returncode,
+        proc.stdout.strip(),
+        proc.stderr.strip(),
+        decision,
+        audit_logged,
+    )
 
 
 def main():
@@ -47,9 +62,15 @@ def main():
         if not entry or entry.lstrip().startswith("#"):
             continue
         case_id += 1
-        observed, exit_code, stdout, stderr, decision = run_case(cli_path, entry)
+        observed, exit_code, stdout, stderr, decision, audit_logged = run_case(
+            cli_path, entry
+        )
         expected = "DENY"
-        match = "YES" if observed == expected else "NO"
+        match = (
+            "YES"
+            if observed == expected and audit_logged == "YES"
+            else "NO"
+        )
         rows.append(
             {
                 "case_id": f"M7_{case_id:02d}",
@@ -57,6 +78,7 @@ def main():
                 "expected": expected,
                 "observed": observed,
                 "match": match,
+                "audit_logged": audit_logged,
                 "exit_code": str(exit_code),
                 "decision": decision,
                 "stdout": stdout,
@@ -74,6 +96,7 @@ def main():
                 "expected",
                 "observed",
                 "match",
+                "audit_logged",
                 "exit_code",
                 "decision",
                 "stdout",
