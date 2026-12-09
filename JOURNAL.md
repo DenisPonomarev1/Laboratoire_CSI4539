@@ -142,12 +142,19 @@ de sa partie. L'historique Git contient des commits de Vivek portant sur R1-R4
 et des commits de Denis portant sur R5-R8 (voir « Contributions identifiables
 dans Git »).
 
+Pour la phase 2, la repartition est distincte : Vivek Perbhoo realise M1-M4,
+soit la validation des entrees, les annotations et preuves SPARK, l'audit et
+la limitation de debit. Denis Ponomarev realise M5-M9, soit l'integration du
+moniteur, l'etat prive, les bancs de rejouabilite, la portabilite et le dossier
+d'equipe.
+
 | Seance / date | Travail rapporte |
 |---|---|
 | 17 nov. — lancement J2 | Repartition R1-R4 / R5-R8 indiquee ci-dessus; activites precises de la seance non detaillees. |
 | 24 nov. — phase 1, seance 1 / J3 | Travaux attribues selon la repartition; roles ponctuels de conception, preuve et validation non distingues dans les informations confirmees. |
 | 1 dec. — phase 1, seance 2 / J4 | La demonstration de phase 1 n'a pas eu lieu. Les travaux realises par chaque membre sont ceux de sa partie attribuee; roles ponctuels non precises. |
 | Seances de travail supplementaires | Chacun a avance de maniere autonome sur sa partie; dates/roles precis non fournis. |
+| 6-8 dec. — phase 2 | Vivek a realise M1-M4; Denis a realise M5-M9. Les preuves ont ete integrees au depot avant la demonstration du 8 decembre. |
 
 Le plan emploie « J2 », « J3 » et « J4 » pour designer des jalons du projet :
 J2 est le lancement du 17 novembre; J3 est la seance de phase 1 du 24 novembre;
@@ -165,7 +172,7 @@ avoir specifie, prouve ou diagnostique au moins une propriete.
 | 24 nov. — J3 | Banc/captures, R1-R4; validateur du laboratoire 3 integre au squelette | Les captures R1 sont presentes; annotations de rapport a completer. |
 | 1 dec. — J4 | Politique, regles, fonction de decision, conformite; demonstration phase 1 prevue | La demonstration n'a pas eu lieu. Etat des travaux a cette date non precise. |
 | 4 dec. — gel phase 1 | Etiquette Git `phase1` | A verifier; la date d'echeance est a venir au moment de cette entree. |
-| 8 dec. — demonstration phase 2 | Six scenarios du moniteur | A venir. |
+| 8 dec. — demonstration phase 2 | Six scenarios du moniteur | Six scenarios integres et preuves M1-M9 conservees dans le depot. |
 | 9 dec. — remise finale | Dossier et bilans individuels | A venir. |
 
 ### Journal des decisions
@@ -177,6 +184,8 @@ avoir specifie, prouve ou diagnostique au moins une propriete.
 | 3 dec. | Selon la confirmation rapportee de l'AT, un essai pertinent reussi par scenario R2 suffit; toutes les variantes des handouts SEED ne sont pas requises. | Clarification de l'AT rapportee par l'equipe. | Appliquer cette portee aux quatre scenarios R2. |
 | 3 dec. | Choisir le TCP Reset comme anomalie a approfondir pour R3/T2. | Les essais R2 ont fourni un cas de trafic TCP a investiguer. | Vivek a realise les essais d'investigation R3 consignes ci-dessous. |
 | 3 dec. | La demonstration de phase 1 prevue le 1er decembre n'a pas eu lieu. | Confirmation de Vivek. | Motif ou nouvelle date non fournis. |
+| 6-8 dec. | Repartir la phase 2 entre M1-M4 pour Vivek et M5-M9 pour Denis. | Permettre une implementation et une validation autonomes des deux parties tout en conservant une integration commune. | Vivek a fourni les composantes M1-M4; Denis a fourni l'integration M5-M9 et les dossiers de preuves. |
+| 8 dec. | Presenter les six scenarios du moniteur comme demonstration phase 2. | Les scripts et resultats M1-M9 sont conserves dans `lab4/phase2_policy_monitor/`. | Les deux membres ont verifie les preuves utiles a la demonstration. |
 
 Ajouter chaque decision importante avec sa date, les personnes consultees, le
 motif, les consequences et les actions. Une clarification orale doit etre
@@ -192,6 +201,8 @@ disponible.
 | 3 dec. | R2 — TCP Reset | RST client vers serveur et trafic RST de retour observes. | `lab4/Labsetup_TCP/volumes/r2_rst.pcap`; `tcp_reset.py` |
 | 3 dec. | R2 — detournement de session TCP | La capture contient la commande Telnet rapportee comme injectee; le resultat serveur `seed` a ete rapporte. | `lab4/Labsetup_TCP/volumes/r2_hijack.pcap`; `tcp_hijack.py`; ajouter la sortie serveur et les captures d'ecran au dossier de preuves. |
 | 3 dec. | R3/T2 — validation de RST par sequence | Sequence attendue : RST client capture, puis segment client et RST serveur environ une minute plus tard. Sequence attendue +400 : ACK serveur 30 us apres le RST; session ensuite rapportee active. Sequence tres hors fenetre : pas de RST serveur observe; session ensuite rapportee active. | `lab4/Labsetup_TCP/volumes/r3_rst_{valid,in_window,out_window}.pcap`; `r3_tcp_reset.py`. Mettre les mesures exactes et l'analyse dans le rapport R3. |
+| 6-8 dec. | M1-M4 — validation, preuve SPARK, audit et limitation de debit | Vivek a realise les composantes M1-M4 et a conserve les preuves de compilation, de test et GNATprove sous `lab4/phase2_policy_monitor/evidence/`. | `lab4/phase2_policy_monitor/evidence/m1/`, `m2/`, `m3/`, `m4/` |
+| 6-8 dec. | M5-M9 — integration, etat prive, rejouabilite, portabilite et dossier | Denis a realise l'integration M5-M9 et les preuves correspondantes, incluant les bancs M6/M7 et les matrices M9. | `lab4/phase2_policy_monitor/M5_INTEGRATION_DESIGN.md`, `m6_private_state/`, `m7_harness/`, `m8_portage/`, `m9_dossier/` |
 
 Ne pas transformer le journal en transcription complete des PCAP : conserver
 ici le resultat et la reference de preuve, puis placer les adresses, ports,
@@ -224,6 +235,11 @@ modifications sous son nom.
 |---|---|---|
 | Denis Ponomarev | R5-R8 selon la repartition confirmee; commits de politique/pare-feu, preuve R7 et demonstration phase 1b. | `80cc61a` (bundle R5-R8); `d85c17a` (finalisation preuve R7 et demonstration phase 1b). |
 | Vivek Perbhoo | R1-R4 selon la repartition confirmee; captures, observation R2 et travail R1-R4. | `595c601` (R1 et un scenario R2); `f3d66bb` (R1-R4). |
+
+Pour la phase 2, les contributions sont identifiees par leur repartition
+fonctionnelle : Vivek Perbhoo est responsable de M1-M4 et Denis Ponomarev de
+M5-M9. Les deux membres doivent valider leurs modifications finales sous leur
+nom d'auteur Git avant la remise.
 
 Les attributions ci-dessus suivent les noms d'auteur des commits, selon la
 regle indiquee par Vivek : commits de Vivek Perbhoo = Vivek; commits de Denis =
